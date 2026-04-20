@@ -1,0 +1,37 @@
+<div class="section">
+  <div class="section-header">
+    <h2><%= pageTitle %></h2>
+  </div>
+
+  <% if (featured && featured.length > 0) { %>
+  <div class="cards" style="margin-bottom:32px;">
+    <% featured.forEach(f => { %>
+    <a href="<%= f.url %>" class="card card-featured" style="text-decoration:none;color:inherit;">
+      <div style="margin-bottom:12px;"><span class="tag" style="background:rgba(88,166,255,0.2);font-weight:700;"><%= f.badge %></span></div>
+      <h3><%= f.title %></h3>
+      <p><%= f.desc[lang] || f.desc.en %></p>
+      <div class="card-tags"><% f.tags.forEach(tag => { %><span class="tag"><%= tag %></span><% }); %></div>
+    </a>
+    <% }); %>
+  </div>
+  <% } %>
+
+  <% if (articles.length > 0) { %>
+  <div class="cards">
+    <% articles.forEach(a => { %>
+    <a href="/<%= a.category %>/<%= a.slug %>?lang=<%= lang %>" class="card" style="text-decoration:none;color:inherit;">
+      <% if (a.thumbnail) { %><img class="card-thumbnail" src="<%= a.thumbnail %>" alt=""><% } %>
+      <h3><%= lang === 'ko' ? a.title_ko : (a['title_' + lang] || a.title_ko) %></h3>
+      <p><%= (lang === 'ko' ? a.content_ko : (a['content_' + lang] || a.content_ko)).replace(/[#*`\[\]]/g, '').substring(0, 150) %>...</p>
+      <div class="card-tags"><% JSON.parse(a.tags || '[]').forEach(tag => { %><span class="tag"><%= tag %></span><% }); %></div>
+      <div class="card-meta">
+        <span><%= t.common.views %> <%= a.views %></span>
+        <span><%= new Date(a.created_at).toLocaleDateString() %></span>
+      </div>
+    </a>
+    <% }); %>
+  </div>
+  <% } else if (!featured || featured.length === 0) { %>
+  <div class="empty-state"><div class="icon">📚</div><p><%= t.common.no_results %></p></div>
+  <% } %>
+</div>

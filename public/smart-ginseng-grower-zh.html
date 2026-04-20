@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Ginseng Grower v4 — 智能人参芽培育器</title>
+<meta name="description" content="基于ESP32-S3的智能人参芽培育器。LED光谱研究、作物收益对比、硬件设计。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Smart Ginseng Grower v4 — Master Stylesheet
+   Dark theme matching sy-baek.shop
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #21262d;
+  --bg-card: #1c2128;
+  --bg-card-hover: #242a33;
+  --border: #30363d;
+  --border-light: #3d444d;
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --text-heading: #e6edf3;
+  --text-bright: #f0f6fc;
+  --accent-blue: #58a6ff;
+  --accent-green: #7ee787;
+  --accent-green-dim: #238636;
+  --accent-orange: #f0883e;
+  --accent-red: #f85149;
+  --accent-purple: #bc8cff;
+  --accent-yellow: #e3b341;
+  --accent-gold: #D4AF37;
+  --font-main: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-card-hover: 0 8px 24px rgba(0,0,0,0.4);
+  --transition: 0.25s ease;
+  --container-max: 1200px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; font-size: 16px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+h1, h2, h3, h4 { color: var(--text-heading); font-weight: 700; line-height: 1.3; }
+h1 { font-size: 2.8rem; letter-spacing: -0.02em; }
+h2 { font-size: 2rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.4rem; }
+a { color: var(--accent-blue); text-decoration: none; transition: color var(--transition); }
+a:hover { text-decoration: underline; }
+strong { color: var(--text-heading); font-weight: 700; }
+
+.section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: none; }
+.section-label { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-green); background: rgba(126,231,135,0.1); border: 1px solid rgba(126,231,135,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.section-title { font-size: 2rem; margin-bottom: 12px; }
+.section-desc { color: var(--text-secondary); font-size: 1.05rem; max-width: 700px; margin-bottom: 40px; }
+
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+.badge-green { color: var(--accent-green); background: rgba(126,231,135,0.12); border: 1px solid rgba(126,231,135,0.3); }
+.badge-blue { color: var(--accent-blue); background: rgba(88,166,255,0.12); border: 1px solid rgba(88,166,255,0.3); }
+.badge-orange { color: var(--accent-orange); background: rgba(240,136,62,0.12); border: 1px solid rgba(240,136,62,0.3); }
+.badge-red { color: var(--accent-red); background: rgba(248,81,73,0.12); border: 1px solid rgba(248,81,73,0.3); }
+.badge-purple { color: var(--accent-purple); background: rgba(188,140,255,0.12); border: 1px solid rgba(188,140,255,0.3); }
+
+/* Tables */
+.data-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+.data-table th { background: var(--bg-tertiary); color: var(--accent-green); font-weight: 600; padding: 12px 16px; text-align: left; border: 1px solid var(--border); font-size: 13px; white-space: nowrap; }
+.data-table td { padding: 10px 16px; border: 1px solid var(--border); vertical-align: top; }
+.data-table tr:hover td { background: var(--bg-card-hover); }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .center { text-align: center; }
+.data-table .highlight { color: var(--accent-green); font-weight: 600; }
+.data-table .rank-1 { color: var(--accent-gold); font-weight: 700; }
+.data-table .rank-2 { color: #C0C0C0; font-weight: 600; }
+.data-table .rank-3 { color: #CD7F32; font-weight: 600; }
+
+/* Cards Grid */
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 32px 0; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; transition: all var(--transition); }
+.card:hover { border-color: var(--accent-green); box-shadow: 0 0 20px rgba(126,231,135,0.1); transform: translateY(-2px); }
+.card-icon { font-size: 2rem; margin-bottom: 12px; }
+.card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Spec Items */
+.spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+.spec-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+.spec-label { color: var(--text-secondary); font-size: 0.9rem; }
+.spec-value { color: var(--accent-green); font-weight: 600; font-size: 0.95rem; }
+
+/* Block Diagram */
+.diagram-box { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 32px; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.5; overflow-x: auto; white-space: pre; color: var(--text-primary); }
+
+/* Roadmap */
+.timeline { position: relative; padding-left: 40px; }
+.timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--accent-green), var(--accent-blue), var(--accent-purple)); }
+.timeline-item { position: relative; margin-bottom: 40px; }
+.timeline-dot { position: absolute; left: -33px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; }
+.timeline-dot.green { border-color: var(--accent-green); background: rgba(126,231,135,0.3); }
+.timeline-dot.blue { border-color: var(--accent-blue); background: rgba(88,166,255,0.3); }
+.timeline-dot.purple { border-color: var(--accent-purple); background: rgba(188,140,255,0.3); }
+.timeline-dot.active { box-shadow: 0 0 12px rgba(126,231,135,0.5); background: var(--accent-green); }
+.timeline-date { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 4px; }
+.timeline-title { color: var(--text-heading); font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+.timeline-desc { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Password Modal */
+.pw-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+.pw-modal { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; max-width: 400px; width: 90%; text-align: center; }
+.pw-modal h3 { margin-bottom: 16px; }
+.pw-modal input { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-tertiary); color: var(--text-primary); font-size: 16px; margin: 12px 0; outline: none; }
+.pw-modal input:focus { border-color: var(--accent-green); }
+.pw-modal button { padding: 12px 32px; background: var(--accent-green-dim); color: #fff; border: none; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; cursor: pointer; transition: background var(--transition); }
+.pw-modal button:hover { background: var(--accent-green); color: #000; }
+.pw-error { color: var(--accent-red); font-size: 0.85rem; min-height: 20px; margin-top: 8px; }
+.pw-close { position: absolute; top: 12px; right: 16px; color: var(--text-secondary); font-size: 24px; cursor: pointer; background: none; border: none; }
+
+/* Unlock Button */
+.unlock-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; background: linear-gradient(135deg, rgba(126,231,135,0.1), rgba(88,166,255,0.1)); border: 1px solid var(--accent-green); border-radius: var(--radius-md); color: var(--accent-green); font-weight: 600; font-size: 1rem; cursor: pointer; transition: all var(--transition); }
+.unlock-btn:hover { background: rgba(126,231,135,0.15); box-shadow: 0 0 20px rgba(126,231,135,0.2); transform: translateY(-1px); }
+
+/* Hidden pricing section */
+#pricing-section { display: none; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .section { padding: 48px 0; }
+  .data-table { font-size: 12px; }
+  .data-table th, .data-table td { padding: 8px 10px; }
+}
+
+/* Lang switcher */
+.lang-bar { position: fixed; top: 12px; right: 16px; display: flex; gap: 8px; z-index: 100; }
+.lang-bar a { color: var(--text-secondary); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-secondary); transition: all var(--transition); text-decoration: none; }
+.lang-bar a:hover, .lang-bar a.active { color: var(--accent-green); border-color: var(--accent-green); }
+
+/* Back link */
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px; transition: color var(--transition); text-decoration: none; }
+.back-link:hover { color: var(--accent-green); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="lang-bar">
+  <a href="/smart-ginseng-grower.html">KO</a>
+  <a href="/smart-ginseng-grower-en.html">EN</a>
+  <a href="/smart-ginseng-grower-zh.html" class="active">ZH</a>
+  <a href="/smart-ginseng-grower-hi.html">HI</a>
+</div>
+
+<div style="max-width:1200px; margin:0 auto;">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section style="padding:100px 24px 60px; text-align:center;">
+  <a href="https://sy-baek.shop" class="back-link">&larr; sy-baek.shop</a>
+  <div style="margin-bottom:20px;">
+    <span class="badge badge-green">NEW PROJECT</span>
+    <span class="badge badge-blue">ESP32-S3</span>
+    <span class="badge badge-orange">KiCad EDA</span>
+  </div>
+  <h1 style="margin-bottom:16px;">Smart Ginseng Grower <span style="color:var(--accent-green);">v4</span></h1>
+  <p style="color:var(--text-secondary); font-size:1.2rem; max-width:600px; margin:0 auto 32px;">
+    基于ESP32-S3的智能人参芽培育器<br>
+    <span style="color:var(--accent-green);">自动环境控制</span> &middot; LED光谱优化 &middot; 远程监控
+  </p>
+  <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+    <span class="badge badge-green">51个零件</span>
+    <span class="badge badge-blue">16个GPIO</span>
+    <span class="badge badge-orange">3通道继电器</span>
+    <span class="badge badge-purple">WiFi + BLE</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     1. PROJECT OVERVIEW
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Overview</span>
+    <h2 class="section-title">项目概述</h2>
+    <p class="section-desc">这是一款基于IoT的智能培育器，可在高湿度种植环境中自动控制人参芽的温度、湿度和光照。</p>
+
+    <!-- 型号对比 -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:40px;">
+      <div style="background:var(--bg-card); border:2px solid var(--accent-green); border-radius:var(--radius-md); padding:28px; text-align:center;">
+        <div style="font-size:0.75rem; font-weight:700; color:var(--accent-green); letter-spacing:0.1em; margin-bottom:8px;">STANDARD</div>
+        <h3 style="font-size:1.6rem; margin-bottom:4px;">SGG-200</h3>
+        <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:16px;">3层 × 5排 (15排) · 108W</p>
+        <div style="display:flex; flex-direction:column; gap:8px; text-align:left; font-size:0.85rem;">
+          <span style="color:var(--text-secondary);">LED SMPS: <strong style="color:var(--accent-green);">GT200 (200W/16.7A)</strong></span>
+          <span style="color:var(--text-secondary);">负载率: <strong style="color:var(--accent-green);">54%</strong></span>
+          <span style="color:var(--text-secondary);">余量: 52W (最多22排)</span>
+          <span style="color:var(--text-secondary);">用途: 小规模 · 家庭 · 原型机</span>
+        </div>
+      </div>
+      <div style="background:var(--bg-card); border:2px solid var(--accent-orange); border-radius:var(--radius-md); padding:28px; text-align:center;">
+        <div style="font-size:0.75rem; font-weight:700; color:var(--accent-orange); letter-spacing:0.1em; margin-bottom:8px;">EXPANDED</div>
+        <h3 style="font-size:1.6rem; margin-bottom:4px;">SGG-300</h3>
+        <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:16px;">3层 × 5排 (15排) · 108W</p>
+        <div style="display:flex; flex-direction:column; gap:8px; text-align:left; font-size:0.85rem;">
+          <span style="color:var(--text-secondary);">LED SMPS: <strong style="color:var(--accent-orange);">GT300 (300W/25A)</strong></span>
+          <span style="color:var(--text-secondary);">负载率: <strong style="color:var(--accent-orange);">36%</strong></span>
+          <span style="color:var(--text-secondary);">余量: 132W (最多30排扩展)</span>
+          <span style="color:var(--text-secondary);">用途: 商业 · 大型栽培 · 可扩展</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h3>ESP32-S3 DevKitC-1</h3>
+        <p>N8R2U（外置天线），双核240MHz，WiFi+BLE，36 GPIO。SMA天线安装在防水外壳外部。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌡️</div>
+        <h3>环境传感</h3>
+        <p>DHT22温湿度传感器，DS3231 RTC实时时钟。3个TM1637 FND同时显示日期/温度/湿度。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>继电器控制</h3>
+        <p>G5LE-1继电器3通道（LED灯、电机、备用）。2N7002 MOSFET驱动器。直接切换AC 220V。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📡</div>
+        <h3>防水设计</h3>
+        <p>Boxco ABS/PC防水外壳（IP65）。ESP32-S3 N8R2U外置天线确保WiFi/BLE信号质量。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎮</div>
+        <h3>红外遥控</h3>
+        <p>VS1838B红外接收器实现物理遥控操作。除Web UI外也可离线操控。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💡</div>
+        <h3>LED生长灯</h3>
+        <p>3层 × 5排 = 15排 R:B:W LED BAR。GT200/GT300 SMPS（DC12V）稳定供电。定时自动开关。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     2. SYSTEM ARCHITECTURE
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Architecture</span>
+    <h2 class="section-title">系统架构</h2>
+    <p class="section-desc">2-PCB架构：主PCB（电源+MCU+继电器）和子PCB（FND+LED+IR+按钮）通过12针排针连接。</p>
+
+    <div class="diagram-box">
+  ┌─ 主PCB (外壳底部) ─────────────────────────────────────┐
+  │                                                         │
+  │  AC 220V ── IEC C14 [开关+保险丝+指示灯] ── RV1(压敏)  │
+  │              ├── HLK-10M05 SMPS ── 5V/2A ──┬── ESP32-S3│
+  │              │                              │           │
+  │              │   ├── DHT22 ───── GPIO6      │           │
+  │              │   ├── DS3231 ─── GPIO8,9     │           │
+  │              │   ├── SW1 复位              │           │
+  │              │   │                          │           │
+  │              │   ├── K1(LED) ── GPIO10 ─ Q1 │           │
+  │              │   ├── K2(电机)── GPIO11 ─ Q2 │           │
+  │              │   └── K3(备用)── GPIO16 ─ Q3 │           │
+  │              │                              │           │
+  │              └── [J5] 12针排针 ─────────────┘           │
+  └──────────────────────┬──────────────────────────────────┘
+                         │ 12针扁平电缆
+  ┌─ 子PCB (外壳盖板) ─────────────────────────────────────┐
+  │                      │                                   │
+  │              [J1] 12针排针                                │
+  │              ├── FND×3 (CLK共享) ─── GPIO3/4/14/15      │
+  │              ├── VS1838B IR ──────── GPIO5               │
+  │              ├── LED ×3 (G/R/B) ─── GPIO7/12/13         │
+  │              └── MODE 按钮(IP67) ── GPIO2               │
+  └──────────────────────────────────────────────────────────┘
+
+  SGG-200: GT200 (DC12V/200W) ──── LED灯条 15根 (3×5, 108W)
+  SGG-300: GT300 (DC12V/300W) ──── LED灯条 15根 (可扩展至30根)
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. HARDWARE SPEC (BOM)
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Hardware</span>
+    <h2 class="section-title">硬件规格</h2>
+    <p class="section-desc">共51个零件 — 主PCB 30个 + 子PCB 21个 (2-PCB架构)。</p>
+
+    <h3 style="color:var(--accent-green); margin-bottom:16px;">主PCB (30个)</h3>
+    <table class="data-table">
+      <thead><tr><th>类别</th><th>组件</th><th>规格</th><th>数量</th><th>功能</th></tr></thead>
+      <tbody>
+        <tr><td><strong>AC输入</strong></td><td>IEC C14插座</td><td>250V/10A 面板安装</td><td class="center">1</td><td>开关+保险丝+指示灯内置</td></tr>
+        <tr><td><strong>电源</strong></td><td>HLK-10M05</td><td>AC220V→5V 2A</td><td class="center">1</td><td>SMPS主电源</td></tr>
+        <tr><td><strong>MCU</strong></td><td>ESP32-S3-DevKitC-1</td><td>N8R2U, DIP-40 25.4mm</td><td class="center">1</td><td>主控制器</td></tr>
+        <tr><td><strong>继电器</strong></td><td>G5LE-1 5VDC</td><td>SPDT 10A</td><td class="center">3</td><td>LED/电机/备用 AC切换</td></tr>
+        <tr><td><strong>MOSFET</strong></td><td>2N7002</td><td>N-ch SOT-23</td><td class="center">3</td><td>继电器驱动器</td></tr>
+        <tr><td><strong>传感器</strong></td><td>DHT22 + DS3231</td><td>温湿度 + I2C RTC</td><td class="center">2</td><td>环境监测 + 实时时钟</td></tr>
+        <tr><td><strong>保护</strong></td><td>RV1 压敏电阻</td><td>14D471</td><td class="center">1</td><td>浪涌保护</td></tr>
+        <tr><td><strong>复位</strong></td><td>SW1</td><td>触控开关</td><td class="center">1</td><td>MCU复位</td></tr>
+        <tr><td><strong>去耦</strong></td><td>100µF + 100nF</td><td>电解+陶瓷</td><td class="center">5</td><td>电源侧噪声消除</td></tr>
+        <tr><td><strong>电阻</strong></td><td>4.7KΩ + 10KΩ</td><td>上拉</td><td class="center">4</td><td>DHT22/I2C/复位上拉</td></tr>
+        <tr><td><strong>连接器</strong></td><td>J5 12针排针</td><td>2.54mm 公头</td><td class="center">1</td><td>子PCB连接（排线）</td></tr>
+        <tr><td></td><td></td><td></td><td class="center highlight">30</td><td></td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="color:var(--accent-blue); margin-top:32px; margin-bottom:16px;">子PCB (21个)</h3>
+    <table class="data-table">
+      <thead><tr><th>类别</th><th>组件</th><th>规格</th><th>数量</th><th>功能</th></tr></thead>
+      <tbody>
+        <tr><td><strong>FND</strong></td><td>TM1637</td><td>7-seg 4digit</td><td class="center">3</td><td>日期/温度/湿度显示</td></tr>
+        <tr><td><strong>IR</strong></td><td>VS1838B</td><td>38KHz</td><td class="center">1</td><td>遥控接收</td></tr>
+        <tr><td><strong>LED</strong></td><td>LED ×3</td><td>Green/Red/Blue</td><td class="center">3</td><td>状态/电机/电源指示</td></tr>
+        <tr><td><strong>按钮</strong></td><td>防水按钮 IP67</td><td>面板安装</td><td class="center">1</td><td>MODE切换</td></tr>
+        <tr><td><strong>电阻</strong></td><td>220Ω + 10KΩ</td><td>LED限流 + 上拉</td><td class="center">4</td><td>LED ×3 + 按钮上拉</td></tr>
+        <tr><td><strong>去耦</strong></td><td>100µF + 100nF</td><td>电解+陶瓷</td><td class="center">8</td><td>FND ×3 + IR模块</td></tr>
+        <tr><td><strong>连接器</strong></td><td>J1 12针排针</td><td>2.54mm 母头</td><td class="center">1</td><td>主PCB连接（排线）</td></tr>
+        <tr><td></td><td></td><td></td><td class="center highlight">21</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. GPIO ASSIGNMENT
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">GPIO Map</span>
+    <h2 class="section-title">GPIO分配表</h2>
+    <p class="section-desc">ESP32-S3的36个GPIO中使用了16个。</p>
+
+    <table class="data-table">
+      <thead><tr><th>GPIO</th><th>网络名</th><th>功能</th><th>方向</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td class="center"><strong>2</strong></td><td>MODE_SW</td><td>TEST/RUN开关</td><td class="center">IN</td><td>10K上拉</td></tr>
+        <tr><td class="center"><strong>3</strong></td><td>FND_CLK</td><td>TM1637 CLK共享</td><td class="center">OUT</td><td>3个FND共享</td></tr>
+        <tr><td class="center"><strong>4</strong></td><td>FND1_DIO</td><td>日期FND</td><td class="center">I/O</td><td>01d~30d</td></tr>
+        <tr><td class="center"><strong>5</strong></td><td>IR_OUT</td><td>VS1838B</td><td class="center">IN</td><td>38KHz</td></tr>
+        <tr><td class="center"><strong>6</strong></td><td>DHT_DATA</td><td>DHT22</td><td class="center">I/O</td><td>4.7K上拉</td></tr>
+        <tr><td class="center"><strong>7</strong></td><td>LED_STATUS</td><td>Green LED</td><td class="center">OUT</td><td>灯光状态</td></tr>
+        <tr><td class="center"><strong>8</strong></td><td>I2C_SDA</td><td>DS3231</td><td class="center">I/O</td><td>I2C数据</td></tr>
+        <tr><td class="center"><strong>9</strong></td><td>I2C_SCL</td><td>DS3231</td><td class="center">OUT</td><td>I2C时钟</td></tr>
+        <tr><td class="center"><strong>10</strong></td><td style="color:var(--accent-green);">RELAY1_DRV</td><td>CH1 LED灯</td><td class="center">OUT</td><td>Q1 → K1</td></tr>
+        <tr><td class="center"><strong>11</strong></td><td style="color:var(--accent-orange);">RELAY2_DRV</td><td>CH2电机</td><td class="center">OUT</td><td>Q2 → K2</td></tr>
+        <tr><td class="center"><strong>12</strong></td><td>LED_MOTOR</td><td>Red LED</td><td class="center">OUT</td><td>电机状态</td></tr>
+        <tr><td class="center"><strong>13</strong></td><td>LED_POWER</td><td>Blue LED</td><td class="center">OUT</td><td>电源正常</td></tr>
+        <tr><td class="center"><strong>14</strong></td><td>FND2_DIO</td><td>温度FND</td><td class="center">I/O</td><td>°C</td></tr>
+        <tr><td class="center"><strong>15</strong></td><td>FND3_DIO</td><td>湿度FND</td><td class="center">I/O</td><td>%RH</td></tr>
+        <tr><td class="center"><strong>16</strong></td><td style="color:var(--accent-purple);">RELAY3_DRV</td><td>CH3备用</td><td class="center">OUT</td><td>Q3 → K3</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+     4-B. KiCad SCHEMATIC
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Schematic</span>
+    <h2 class="section-title">KiCad 电路图 (v4)</h2>
+    <p class="section-desc">使用 KiCad 10.0.1 设计的 2-PCB 电路图。点击查看原始 SVG。</p>
+
+    <!-- Main PCB Schematic -->
+    <h4 style="color:var(--accent-green); margin-bottom:8px;">主板 PCB — 电源 + MCU + 继电器 (30个)</h4>
+    <div style="background:var(--bg-secondary); border:1px solid var(--border); border-radius:12px; padding:16px; overflow:hidden;">
+      <a href="/images/ginseng/kicad-schematic-v4-main.svg" target="_blank">
+        <img src="/images/ginseng/kicad-schematic-v4-main.svg" alt="Main PCB Schematic" style="width:100%; border-radius:8px; background:#fff;">
+      </a>
+    </div>
+    <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:8px; text-align:center;">IEC C14 → RV1 → HLK-10M05 SMPS | ESP32-S3 DevKitC-1 | G5LE-1 Relay×3 + 2N7002 | DS3231 + DHT22 | J5 12P Header</p>
+
+    <!-- Sub PCB Schematic -->
+    <h4 style="color:var(--accent-blue); margin-top:32px; margin-bottom:8px;">子板 PCB — 前面板显示 (21个)</h4>
+    <div style="background:var(--bg-secondary); border:1px solid var(--border); border-radius:12px; padding:16px; overflow:hidden;">
+      <a href="/images/ginseng/kicad-schematic-v4-sub.svg" target="_blank">
+        <img src="/images/ginseng/kicad-schematic-v4-sub.svg" alt="Sub PCB Schematic" style="width:100%; border-radius:8px; background:#fff;">
+      </a>
+    </div>
+    <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:8px; text-align:center;">TM1637 FND×3 (日期/温度/湿度) | VS1838B IR | LED×3 (绿/红/蓝) | MODE 防水按钮 | J1 12P Header</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. WATERPROOF ENCLOSURE
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Enclosure</span>
+    <h2 class="section-title">防水外壳</h2>
+    <p class="section-desc">为在高湿度种植环境中保护电子元件而设计的防水方案。</p>
+
+    <!-- 2.5D Enclosure Rendering -->
+    <div style="background:var(--bg-secondary); border:1px solid var(--border); border-radius:12px; padding:16px; overflow:hidden; margin-bottom:24px;">
+      <img src="/images/ginseng/enclosure-boxco-2.5d.png" alt="Boxco BC-AGS-192810 Enclosure 2.5D" style="width:100%; border-radius:8px;">
+      <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:8px; text-align:center;">Boxco BC-AGS-192810 (190×280×100mm, IP65) — OpenSCAD 3D 渲染</p>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec-item"><span class="spec-label">外壳</span><span class="spec-value">Boxco BC-AGS-192810</span></div>
+      <div class="spec-item"><span class="spec-label">尺寸</span><span class="spec-value">190 × 280 × 100mm</span></div>
+      <div class="spec-item"><span class="spec-label">材质</span><span class="spec-value">ABS / PC</span></div>
+      <div class="spec-item"><span class="spec-label">防水等级</span><span class="spec-value">IP65</span></div>
+      <div class="spec-item"><span class="spec-label">AC输入</span><span class="spec-value">IEC C14 (开关+保险丝+指示灯)</span></div>
+      <div class="spec-item"><span class="spec-label">天线</span><span class="spec-value">SMA Bulkhead (IP67)</span></div>
+      <div class="spec-item"><span class="spec-label">MCU</span><span class="spec-value">ESP32-S3 N8R2U (U.FL)</span></div>
+      <div class="spec-item"><span class="spec-label">WiFi衰减</span><span class="spec-value">~1-2dB (ABS穿透)</span></div>
+      <div class="spec-item"><span class="spec-label">外置天线</span><span class="spec-value">2.4GHz SMA Whip</span></div>
+    </div>
+
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:24px; margin-top:24px;">
+      <h4 style="color:var(--accent-green); margin-bottom:12px;">2-PCB安装结构</h4>
+      <p style="color:var(--text-secondary); font-size:0.9rem;">
+        <strong>主PCB</strong>（外壳底部）: IEC C14 + SMPS + ESP32-S3 + 继电器×3 — 螺丝固定于底板支柱<br>
+        <strong>子PCB</strong>（外壳盖板）: FND×3 + LED×3 + IR + MODE按钮 — 安装于盖板内侧<br>
+        两块PCB通过<strong>12针排线</strong>（J5↔J1）连接，开盖时排线可断开便于维护<br>
+        <span style="color:var(--accent-blue);">* IEC C14插座：开关 + 保险丝座 + 指示灯内置，面板螺丝安装 (48×28mm开孔)</span>
+      </p>
+    </div>
+
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:24px; margin-top:24px;">
+      <h4 style="color:var(--accent-green); margin-bottom:12px;">外置天线配置</h4>
+      <p style="color:var(--text-secondary); font-size:0.9rem;">
+        ESP32-S3 <strong>N8R2U</strong>（U.FL连接器）→ U.FL转SMA跳线电缆 →
+        SMA防水穿壁连接器（穿过外壳，IP67）→ 外置2.4GHz SMA天线<br>
+        <span style="color:var(--accent-blue);">* 在保持外壳防水等级的同时确保WiFi/BLE信号</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. LED SPECTRUM RESEARCH
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">LED Research</span>
+    <h2 class="section-title">LED光谱研究</h2>
+    <p class="section-desc">针对人参芽（阴性植物）优化的LED光谱比例和光量研究成果。</p>
+
+    <h3 style="color:var(--accent-green); margin-bottom:16px;">最佳光谱比例</h3>
+    <table class="data-table">
+      <thead><tr><th>波长</th><th>颜色</th><th>比例</th><th>功能</th></tr></thead>
+      <tbody>
+        <tr><td>620-660nm</td><td style="color:#ff4444;">Red</td><td class="center highlight">40%</td><td>光合作用核心，促进茎生长</td></tr>
+        <tr><td>440-470nm</td><td style="color:#4488ff;">Blue</td><td class="center highlight">25%</td><td>皂苷合成，叶片发育，形态形成</td></tr>
+        <tr><td>4000-5000K</td><td style="color:#ffffff;">White</td><td class="center highlight">30%</td><td>全光谱补充</td></tr>
+        <tr><td>720-740nm</td><td style="color:#990033;">Far-red</td><td class="center highlight">5%</td><td>茎伸长，开花调控</td></tr>
+      </tbody>
+    </table>
+
+    <div class="spec-grid" style="margin-top:32px;">
+      <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">50-120 µmol/m²/s</span></div>
+      <div class="spec-item"><span class="spec-label">最大PPFD</span><span class="spec-value">200 µmol/m²/s</span></div>
+      <div class="spec-item"><span class="spec-label">日照时长</span><span class="spec-value">12-16小时/天</span></div>
+      <div class="spec-item"><span class="spec-label">DLI</span><span class="spec-value">11-20 mol/m²/d</span></div>
+    </div>
+
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:24px; margin-top:24px;">
+      <h4 style="color:var(--accent-orange); margin-bottom:8px;">人参是阴性植物</h4>
+      <p style="color:var(--text-secondary); font-size:0.9rem;">人参（Panax ginseng）在自然状态下生长于林下阴处，属于阴性植物。PPFD超过200 µmol/m²/s反而会引起光抑制（photoinhibition），导致生长受到抑制。需要控制在一般叶菜类（300-500）的1/3~1/2水平。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7. LED TYPE COMPARISON
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">LED Comparison</span>
+    <h2 class="section-title">LED类型对比</h2>
+    <p class="section-desc">对比5种植物种植用LED类型的效率、适合度和性价比。</p>
+
+    <table class="data-table">
+      <thead><tr><th>LED类型</th><th>效率 (µmol/J)</th><th>人参适合度</th><th>单价</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Samsung LM301H</strong></td><td class="center">3.10</td><td class="center rank-1">S</td><td>高</td><td>最高效率，专业种植用，全光谱</td></tr>
+        <tr><td><strong>Full Spectrum</strong></td><td class="center">2.2-2.8</td><td class="center rank-2">A</td><td>中</td><td>性价比好，适合研究用</td></tr>
+        <tr><td><strong style="color:var(--accent-green);">R+B+W (2:1:1)</strong></td><td class="center">1.8-2.2</td><td class="center rank-3">B+</td><td>低</td><td>性价比实用 <span class="badge badge-green" style="font-size:11px;">采用</span></td></tr>
+        <tr><td>R+B (2:1)</td><td class="center">1.5-2.0</td><td class="center">B</td><td>低</td><td>无白光，光谱不均衡</td></tr>
+        <tr><td>单色 R / B</td><td class="center">1.2-1.8</td><td class="center">C</td><td>低</td><td>仅推荐用于研究目的</td></tr>
+      </tbody>
+    </table>
+
+    <div style="background:var(--bg-card); border-left:3px solid var(--accent-green); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:20px 24px; margin-top:24px;">
+      <strong style="color:var(--accent-green);">采用：R:B:W = 2:1:1类型</strong><br>
+      <span style="color:var(--text-secondary); font-size:0.9rem;">
+        与Samsung LM301H相比效率较低，但价格仅为1/5~1/10，在人参芽较低的PPFD需求（50-120）下能够发挥足够的性能。50cm BAR类型，IP65防水。
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     8. SMPS CALCULATION
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Power</span>
+    <h2 class="section-title">SMPS容量计算</h2>
+    <p class="section-desc">基于15排LED BAR (108W)，对比两种型号的SMPS负载率。</p>
+
+    <!-- 通用LED规格 -->
+    <div class="spec-grid" style="margin-bottom:24px;">
+      <div class="spec-item"><span class="spec-label">LED配置</span><span class="spec-value">3层 × 5排 = 15排</span></div>
+      <div class="spec-item"><span class="spec-label">单排LED</span><span class="spec-value">50cm / 7.2W</span></div>
+      <div class="spec-item"><span class="spec-label">总功耗</span><span class="spec-value" style="color:var(--accent-orange);">108W</span></div>
+      <div class="spec-item"><span class="spec-label">80%安全标准</span><span class="spec-value">160W (SGG-200) / 240W (SGG-300)</span></div>
+    </div>
+
+    <!-- 型号对比 -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+      <div style="background:var(--bg-card); border:2px solid var(--accent-green); border-radius:var(--radius-md); padding:24px;">
+        <div style="text-align:center; margin-bottom:16px;">
+          <span style="font-size:0.75rem; font-weight:700; color:var(--accent-green); letter-spacing:0.1em;">STANDARD</span>
+          <h4 style="font-size:1.3rem; margin-top:4px;">SGG-200</h4>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
+          <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-secondary);">SMPS</span><strong style="color:var(--accent-green);">GT200 (IP67)</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-secondary);">输出</span><strong>DC 12V / 200W / 16.7A</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-secondary);">负载率</span><strong style="color:var(--accent-green);">54% (108/200)</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-secondary);">余量</span><strong>52W (最多22排)</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-secondary);">判定</span><strong style="color:var(--accent-green);">✓ 充足</strong></div>
+        </div>
+      </div>
+      <div style="background:var(--bg-card); border:2px solid var(--accent-orange); border-radius:var(--radius-md); padding:24px;">
+        <div style="text-align:center; margin-bottom:16px;">
+          <span style="font-size:0.75rem; font-weight:700; color:var(--accent-orange); letter-spacing:0.1em;">EXPANDED</span>
+          <h4 style="font-size:1.3rem; margin-top:4px;">SGG-300</h4>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
+          <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-secondary);">SMPS</span><strong style="color:var(--accent-orange);">GT300 (IP67)</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-secondary);">输出</span><strong>DC 12V / 300W / 25A</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-secondary);">负载率</span><strong style="color:var(--accent-orange);">36% (108/300)</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-secondary);">余量</span><strong>132W (最多30排扩展)</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span style="color:var(--text-secondary);">判定</span><strong style="color:var(--accent-orange);">✓ 充裕</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg-card); border-left:3px solid var(--accent-green); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:20px 24px; margin-top:24px;">
+      <strong style="color:var(--accent-green);">选择指南</strong><br>
+      <span style="color:var(--text-secondary); font-size:0.9rem;">
+        <strong>SGG-200</strong>: 15排基本配置下充足。适合小规模·家庭·原型机。<br>
+        <strong>SGG-300</strong>: 未来LED排数可扩展至2倍。推荐商业·大型栽培使用。
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     9. CROP PROFITABILITY COMPARISON
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Crop Analysis</span>
+    <h2 class="section-title">室内种植作物收益对比</h2>
+    <p class="section-desc">基于多层LED植物工厂标准，每m²年收入排名TOP 10。</p>
+
+    <table class="data-table">
+      <thead><tr><th>#</th><th>作物</th><th>年收入/m²</th><th>生长周期</th><th>年周转</th><th>LED</th><th>难度</th><th>回收期</th></tr></thead>
+      <tbody>
+        <tr><td class="center rank-1">1</td><td><strong>微型蔬菜</strong></td><td class="num highlight">450~1,950万</td><td class="center">7~14天</td><td class="center">26~52</td><td class="center">中</td><td class="center">★★</td><td class="center">2~4个月</td></tr>
+        <tr><td class="center rank-2">2</td><td><strong>嫩叶菜</strong></td><td class="num">260~1,040万</td><td class="center">21~35天</td><td class="center">10~17</td><td class="center">中</td><td class="center">★</td><td class="center">6~12个月</td></tr>
+        <tr><td class="center rank-3">3</td><td><strong>猴头菇</strong></td><td class="num">200~400万</td><td class="center">30~45天</td><td class="center">8~10</td><td class="center">不需要</td><td class="center">★★</td><td class="center">3~6个月</td></tr>
+        <tr><td class="center">4</td><td>食用花</td><td class="num">65~390万</td><td class="center">30~60天</td><td class="center">6~9</td><td class="center">高</td><td class="center">★★★</td><td class="center">12~24个月</td></tr>
+        <tr><td class="center">5</td><td>罗勒/香草</td><td class="num">65~390万</td><td class="center">30~45天</td><td class="center">8~10</td><td class="center">中</td><td class="center">★★</td><td class="center">6~12个月</td></tr>
+        <tr><td class="center" style="color:var(--accent-green);">6</td><td><strong style="color:var(--accent-green);">人参芽</strong></td><td class="num highlight">150~350万</td><td class="center">45~60天</td><td class="center">5~6</td><td class="center">中</td><td class="center">★★★★</td><td class="center">6~12个月</td></tr>
+        <tr><td class="center">7</td><td>草莓</td><td class="num">195~390万</td><td class="center">40天+连续</td><td class="center">4~6</td><td class="center">高</td><td class="center">★★★★</td><td class="center">3~5年</td></tr>
+        <tr><td class="center">8</td><td>冰草</td><td class="num">45~150万</td><td class="center">50~70天</td><td class="center">5~6</td><td class="center">中</td><td class="center">★★</td><td class="center">12~18个月</td></tr>
+        <tr><td class="center">9</td><td>叶菜类</td><td class="num">80~180万</td><td class="center">25~35天</td><td class="center">10~12</td><td class="center">中</td><td class="center">★</td><td class="center">3~5年</td></tr>
+        <tr><td class="center">10</td><td>灵芝</td><td class="num">80~200万</td><td class="center">60~90天</td><td class="center">3~4</td><td class="center">不需要</td><td class="center">★★★</td><td class="center">2~3年</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:40px; margin-bottom:16px;">不适合室内种植的作物</h3>
+    <table class="data-table">
+      <thead><tr><th>作物</th><th>排除原因</th></tr></thead>
+      <tbody>
+        <tr><td>藏红花</td><td>世界最高价但每m²收获仅0.5~2g → 单位面积收入最低</td></tr>
+        <tr><td>山葵</td><td>18~24个月，需冷却流水，技术门槛极高</td></tr>
+        <tr><td>香草兰</td><td>开花需3~5年，热带环境能源成本过高</td></tr>
+        <tr><td>当归/川芎/甘草/黄芪</td><td>根长60cm~1m+，种植2~4年，室内种植物理上不可行</td></tr>
+        <tr><td>番茄/甜椒</td><td>光照需求极高 → 玻璃温室更经济</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+
+     10. RECOMMENDED COMBINATION
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Strategy</span>
+    <h2 class="section-title">推荐复合种植组合</h2>
+    <p class="section-desc">一台ESP32-S3控制器可管控的最佳3种作物组合。</p>
+
+    <div class="card-grid">
+      <div class="card" style="border-color:var(--accent-green); border-width:2px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span class="badge badge-green">主力</span>
+          <span style="color:var(--accent-green); font-weight:700;">Zone A</span>
+        </div>
+        <h3 style="color:var(--accent-green);">人参芽</h3>
+        <p>45~60天周期，韩国特色高端产品<br>18~22°C / 70~80% / LED R+B+W</p>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          <span style="color:var(--text-secondary); font-size:0.85rem;">净利润率 50~70%</span>
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--accent-blue); border-width:2px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span class="badge badge-blue">现金流</span>
+          <span style="color:var(--accent-blue); font-weight:700;">Zone B</span>
+        </div>
+        <h3 style="color:var(--accent-blue);">微型蔬菜</h3>
+        <p>7~14天超快周转，每m²收入第1名<br>18~24°C / 50~70% / LED 16h</p>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          <span style="color:var(--text-secondary); font-size:0.85rem;">投资回收 2~4个月</span>
+        </div>
+      </div>
+      <div class="card" style="border-color:var(--accent-purple); border-width:2px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span class="badge badge-purple">节省电费</span>
+          <span style="color:var(--accent-purple); font-weight:700;">Zone C</span>
+        </div>
+        <h3 style="color:var(--accent-purple);">猴头菇</h3>
+        <p>30~45天，不需要LED（暗室~弱光）<br>15~20°C / 85~95% / 必须通风</p>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          <span style="color:var(--text-secondary); font-size:0.85rem;">全球脑健康需求爆发式增长</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:28px; margin-top:32px; text-align:center;">
+      <h4 style="color:var(--text-heading); margin-bottom:8px;">100坪复合种植预估</h4>
+      <div style="display:flex; justify-content:center; gap:40px; flex-wrap:wrap; margin-top:16px;">
+        <div><span style="color:var(--text-secondary); font-size:0.85rem;">年收入</span><br><strong style="color:var(--accent-green); font-size:1.5rem;">2~4亿韩元</strong></div>
+        <div><span style="color:var(--text-secondary); font-size:0.85rem;">净利润率</span><br><strong style="color:var(--accent-blue); font-size:1.5rem;">40~60%</strong></div>
+        <div><span style="color:var(--text-secondary); font-size:0.85rem;">投资回收</span><br><strong style="color:var(--accent-orange); font-size:1.5rem;">1~2年</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     11. DEVELOPMENT ROADMAP
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Roadmap</span>
+    <h2 class="section-title">开发路线图</h2>
+    <p class="section-desc">从Arduino Nano到ESP32-S3的演进历程。</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot green"></div>
+        <div class="timeline-date">v1 — Arduino Nano</div>
+        <div class="timeline-title">基础定时器控制</div>
+        <div class="timeline-desc">简单的继电器ON/OFF定时器。DHT11温湿度读取。7-seg FND显示。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot blue"></div>
+        <div class="timeline-date">v3 — ESP32-C3</div>
+        <div class="timeline-title">WiFi连接 + Web UI</div>
+        <div class="timeline-desc">通过WiFi远程监控。Web仪表板。添加I2C RTC。智能手机控制。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot purple active"></div>
+        <div class="timeline-date">v4 — ESP32-S3（当前）</div>
+        <div class="timeline-title">全自动化 + 防水设计</div>
+        <div class="timeline-desc">
+          51个零件 (2-PCB)，16 GPIO，3通道继电器，3个FND，IR遥控。<br>
+          IEC C14电源插座。防水外壳 + 外置天线。KiCad EDA设计。LED光谱优化。<br>
+          <strong style="color:var(--accent-green);">→ PCB制造 → 组装 → 现场测试</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     12. PRICING UNLOCK BUTTON
+     ============================================================ -->
+<section class="section" style="text-align:center;">
+  <div class="container">
+    <span class="section-label" style="color:var(--accent-orange); background:rgba(240,136,62,0.1); border-color:rgba(240,136,62,0.25);">Restricted</span>
+    <h2 class="section-title">价格 / 成本分析</h2>
+    <p class="section-desc" style="margin:0 auto 32px;">LED供应商单价、人参芽实际售价、智能农场投资额、ROI分析等非公开数据。</p>
+    <button class="unlock-btn" onclick="openPwModal()">
+      🔒 输入密码解锁
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================
+     13. PRICING SECTION (HIDDEN)
+     ============================================================ -->
+<div id="pricing-section">
+
+  <!-- 13-A: LED 供应商价格 -->
+  <section class="section">
+    <div class="container">
+      <span class="section-label" style="color:var(--accent-orange); background:rgba(240,136,62,0.1); border-color:rgba(240,136,62,0.25);">Pricing</span>
+      <h2 class="section-title">LED国内供应商价格对比</h2>
+      <table class="data-table">
+        <thead><tr><th>产品</th><th>价格</th><th>W/50cm</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>R2:B1:W1 50cm BAR</td><td class="num">15,000원</td><td class="center">7.2W</td><td>IP65，单条</td></tr>
+          <tr><td>R2:B1 50cm BAR</td><td class="num">15,000원</td><td class="center">7.2W</td><td>无白光</td></tr>
+          <tr><td>SONQIN 5M卷</td><td class="num highlight">7,510원/5M (751원/50cm)</td><td class="center">~7.2W</td><td>60LED/m，裁切使用</td></tr>
+          <tr><td>GreenMax 50cm</td><td class="num">4,000원</td><td class="center">~5W</td><td>单条</td></tr>
+          <tr><td>R2:B1:W1 1m BAR</td><td class="num">28,000원</td><td class="center">14.4W</td><td>1m单条</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 13-B: 人参芽实际售价 -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">人参芽实际售价（乐天ON基准）</h2>
+      <table class="data-table">
+        <thead><tr><th>等级</th><th>50根</th><th>100根</th><th>单根价格</th><th>每kg换算</th></tr></thead>
+        <tbody>
+          <tr><td>小（15cm以下）</td><td class="num">17,900~25,900</td><td class="num">28,500~47,000</td><td class="num">285~470원</td><td class="num">1.9~4.7万</td></tr>
+          <tr><td><strong>中（15~20cm）</strong></td><td class="num highlight">28,900~33,600</td><td class="num highlight">42,900~53,700</td><td class="num highlight">430~540원</td><td class="num highlight">2.8~5.4万</td></tr>
+          <tr><td>大（20~25cm）</td><td class="num">31,900~37,400</td><td class="num">57,000~64,300</td><td class="num">445~638원</td><td class="num">3.0~6.4万</td></tr>
+          <tr><td>特（25cm以上）</td><td class="num">40,300~44,100</td><td class="num">66,200~71,000</td><td class="num">595~806원</td><td class="num">4.0~8.0万</td></tr>
+          <tr><td><strong>二年根</strong></td><td class="num">-</td><td class="num">119,300~152,460</td><td class="num" style="color:var(--accent-gold);">1,200~1,525원</td><td class="num" style="color:var(--accent-gold);">8.0~15.2万</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 13-C: 100坪智能农场模拟 -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">100坪智能农场收益模拟</h2>
+      <table class="data-table">
+        <thead><tr><th>项目</th><th>数值</th></tr></thead>
+        <tbody>
+          <tr><td>年产量</td><td class="num highlight">~140万根</td></tr>
+          <tr><td>批发收入（每根200원）</td><td class="num">~2.8亿원/年</td></tr>
+          <tr><td>零售直销收入（每根430원）</td><td class="num highlight">~6.0亿원/年</td></tr>
+          <tr><td>年运营费</td><td class="num">0.7~1.0亿원</td></tr>
+          <tr><td>净利润率（实际）</td><td class="num highlight">50~70%</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:32px; margin-bottom:16px;">初始投资额（100坪基准）</h3>
+      <table class="data-table">
+        <thead><tr><th>项目</th><th>费用</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>设施费（集装箱/专用设施）</td><td class="num">1,500~5,000万원</td><td>视规模而定</td></tr>
+          <tr><td>多层种植架（4~5层）</td><td class="num">300~800万원</td><td>钢/铝材质</td></tr>
+          <tr><td>LED灯具</td><td class="num">200~500万원</td><td>R:B:W类型</td></tr>
+          <tr><td>环境控制设备</td><td class="num">200~500万원</td><td>传感器、通风、空调</td></tr>
+          <tr><td>灌溉系统</td><td class="num">100~300万원</td><td>自动灌溉、营养液</td></tr>
+          <tr><td>人参种根（種根）</td><td class="num">150~300万원</td><td>1年根 × 900株（3层），全南长城芽参苗圃</td></tr>
+          <tr><td><strong>合计</strong></td><td class="num highlight">2,450~7,400万원</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 13-D: 全球ROI -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">全球ROI对比（USD基准）</h2>
+      <table class="data-table">
+        <thead><tr><th>作物</th><th>初始投资 ($/m²)</th><th>年运营费</th><th>年收入</th><th>净利润</th><th>回收期</th></tr></thead>
+        <tbody>
+          <tr><td><strong>微型蔬菜</strong></td><td class="num">200~800</td><td class="num">300~800</td><td class="num highlight">800~2,500</td><td class="num">400~1,200</td><td class="center rank-1">0.5~1年</td></tr>
+          <tr><td><strong>芽菜</strong></td><td class="num">100~400</td><td class="num">150~400</td><td class="num">250~800</td><td class="num">100~400</td><td class="center">0.5~1.5年</td></tr>
+          <tr><td>香草类</td><td class="num">500~1,500</td><td class="num">300~700</td><td class="num">400~1,200</td><td class="num">100~500</td><td class="center">1.5~3年</td></tr>
+          <tr><td>蘑菇类</td><td class="num">300~1,000</td><td class="num">200~400</td><td class="num">150~500</td><td class="num">50~200</td><td class="center">2~5年</td></tr>
+          <tr><td>叶菜类</td><td class="num">800~2,500</td><td class="num">400~1,000</td><td class="num">200~600</td><td class="num">-200~200</td><td class="center">3~7年+</td></tr>
+          <tr><td>草莓</td><td class="num">1,000~3,000</td><td class="num">500~1,200</td><td class="num">100~400</td><td class="num">-200~100</td><td class="center">5~10年+</td></tr>
+          <tr><td style="color:var(--text-secondary);">番茄</td><td class="num">1,000~3,000</td><td class="num">600~1,500</td><td class="num">80~250</td><td class="num" style="color:var(--accent-red);">亏损</td><td class="center" style="color:var(--accent-red);">无法盈利</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer style="background:var(--bg-secondary); border-top:1px solid var(--border); padding:48px 24px;">
+  <div style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:32px;">
+    <div>
+      <h4 style="color:var(--accent-green); font-size:14px; margin-bottom:16px; text-transform:uppercase; letter-spacing:1px;">Project</h4>
+      <div style="display:flex; flex-direction:column; gap:8px; font-size:13px; color:var(--text-secondary);">
+        <span><strong style="color:var(--accent-green);">Name</strong> — Smart Ginseng Grower v4</span>
+        <span><strong style="color:var(--accent-blue);">MCU</strong> — ESP32-S3-DevKitC-1 N8R2U</span>
+        <span><strong style="color:var(--accent-orange);">EDA</strong> — KiCad 10.0.1</span>
+        <span><strong style="color:var(--accent-purple);">Parts</strong> — 51 components (2-PCB)</span>
+      </div>
+    </div>
+    <div>
+      <h4 style="color:var(--accent-green); font-size:14px; margin-bottom:16px; text-transform:uppercase; letter-spacing:1px;">Stack</h4>
+      <div style="display:flex; flex-direction:column; gap:8px; font-size:13px; color:var(--text-secondary);">
+        <span>ESP32-S3 (Dual-Core 240MHz)</span>
+        <span>DHT22 + DS3231 + TM1637×3</span>
+        <span>G5LE-1 Relay × 3ch</span>
+        <span>HLK-10M05 SMPS (5V/2A)</span>
+        <span>SGG-200: GT200 (12V/200W) · SGG-300: GT300 (12V/300W)</span>
+      </div>
+    </div>
+    <div>
+      <h4 style="color:var(--accent-green); font-size:14px; margin-bottom:16px; text-transform:uppercase; letter-spacing:1px;">Links</h4>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <a href="https://sy-baek.shop" style="color:var(--accent-blue); font-size:13px;">sy-baek.shop</a>
+        <div style="color:#484f58; font-size:12px; margin-top:8px; padding-top:12px; border-top:1px solid #21262d;">
+          硬件设计遵循 <strong style="color:var(--accent-green);">CERN-OHL-S v2</strong> 协议发布
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid #21262d; padding-top:20px; margin-top:32px; text-align:center;">
+    <div style="margin-bottom:12px; color:#484f58; font-size:12px; line-height:1.8;">
+      <span style="color:#3fb950; font-weight:700;">승역원</span> · 대표 백유진 · 사업자등록번호 330-04-03191 · 업태 정보통신업<br>
+      경기도 시흥시 정왕현대2300번길 57 | ebaek2020@gmail.com | 010-3237-3855
+    </div>
+    <p style="color:#484f58; font-size:12px;">&copy; 2026 SY-BAEK &middot; Smart Ginseng Grower v4 &middot; <span style="color:var(--accent-green);">Open Hardware</span></p>
+  </div>
+</footer>
+
+</div>
+
+<!-- ============================================================
+     PASSWORD MODAL
+     ============================================================ -->
+<div class="pw-overlay" id="pw-modal">
+  <div class="pw-modal" style="position:relative;">
+    <button class="pw-close" onclick="closePwModal()">&times;</button>
+    <h3>🔒 受限内容</h3>
+    <p style="color:var(--text-secondary); font-size:0.9rem;">查看价格/成本分析数据<br>请输入密码。</p>
+    <input type="password" id="pw-input" placeholder="请输入密码" onkeydown="if(event.key==='Enter')checkPw()">
+    <button onclick="checkPw()">确认</button>
+    <div class="pw-error" id="pw-error"></div>
+  </div>
+</div>
+
+<script>
+const PW_HASH = '017108082ffa8d35b87859909afdcaaa553e48337a692978b079d048e926b93b';
+
+function openPwModal() {
+  document.getElementById('pw-modal').style.display = 'flex';
+  document.getElementById('pw-input').value = '';
+  document.getElementById('pw-error').textContent = '';
+  setTimeout(() => document.getElementById('pw-input').focus(), 100);
+}
+function closePwModal() {
+  document.getElementById('pw-modal').style.display = 'none';
+}
+async function checkPw() {
+  const val = document.getElementById('pw-input').value;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(val));
+  const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  if (hex === PW_HASH) {
+    document.getElementById('pricing-section').style.display = 'block';
+    closePwModal();
+    sessionStorage.setItem('sgg_pricing', '1');
+    document.getElementById('pricing-section').scrollIntoView({ behavior: 'smooth' });
+  } else {
+    document.getElementById('pw-error').textContent = '密码错误';
+    document.getElementById('pw-input').value = '';
+    document.getElementById('pw-input').focus();
+  }
+}
+// Auto-unlock if session active
+if (sessionStorage.getItem('sgg_pricing') === '1') {
+  document.getElementById('pricing-section').style.display = 'block';
+}
+</script>
+
+</body>
+</html>

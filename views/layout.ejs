@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' — ' : '' %><%= t.site_name %></title>
+  <meta name="description" content="<%= t.site_desc %>">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard-dynamic-subset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="/?lang=<%= lang %>" class="logo" style="color:#3fb950;">SY<span style="color:#3fb950;">·</span>BAEK</a>
+      <nav class="nav" id="main-nav">
+        <a href="/?lang=<%= lang %>" class="<%= currentPath === '/' ? 'active' : '' %>"><%= t.nav.home %></a>
+        <a href="/theory?lang=<%= lang %>" class="<%= currentPath.startsWith('/theory') ? 'active' : '' %>"><%= t.nav.theory %></a>
+        <a href="/practice?lang=<%= lang %>" class="<%= currentPath.startsWith('/practice') ? 'active' : '' %>"><%= t.nav.practice %></a>
+        <a href="/claude?lang=<%= lang %>" class="<%= currentPath.startsWith('/claude') ? 'active' : '' %>"><%= t.nav.claude %></a>
+        <a href="/portfolio?lang=<%= lang %>" class="<%= currentPath.startsWith('/portfolio') ? 'active' : '' %>"><%= t.nav.portfolio %></a>
+        <a href="/community?lang=<%= lang %>" class="<%= currentPath.startsWith('/community') ? 'active' : '' %>"><%= t.nav.community %></a>
+        <a href="/qna?lang=<%= lang %>" class="<%= currentPath.startsWith('/qna') ? 'active' : '' %>"><%= t.nav.qna %></a>
+        <a href="/about?lang=<%= lang %>" class="<%= currentPath.startsWith('/about') ? 'active' : '' %>"><%= t.nav.about %></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch">
+          <a href="?lang=ko" class="<%= lang === 'ko' ? 'active' : '' %>">KO</a>
+          <a href="?lang=en" class="<%= lang === 'en' ? 'active' : '' %>">EN</a>
+          <a href="?lang=zh" class="<%= lang === 'zh' ? 'active' : '' %>">中</a>
+          <a href="?lang=hi" class="<%= lang === 'hi' ? 'active' : '' %>">HI</a>
+        </div>
+        <button class="btn-icon" id="theme-toggle" title="Toggle theme">🌙</button>
+        <button class="mobile-toggle" id="mobile-toggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <%- body %>
+  </main>
+
+  <footer class="footer">
+    <div style="font-size:12px; color:var(--text-muted); line-height:1.8; margin-bottom:8px;">
+      <span style="color:#3fb950; font-weight:700;">승역원</span> · 대표 백유진 · 사업자등록번호 330-04-03191 · 업태 정보통신업<br>
+      경기도 시흥시 정왕현대2300번길 57 | ebaek2020@gmail.com | 010-3237-3855
+    </div>
+    <p><%= t.footer.copyright %></p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

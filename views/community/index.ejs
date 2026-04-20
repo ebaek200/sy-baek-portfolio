@@ -1,0 +1,22 @@
+<div class="section">
+  <div class="section-header">
+    <h2><%= t.nav.community %></h2>
+  </div>
+  <% if (threads.length > 0) { %>
+  <ul class="thread-list">
+    <% threads.forEach(th => { %>
+    <li class="thread-item">
+      <h3><%= th.title %></h3>
+      <div class="thread-meta">
+        <span>@<%= th.username %></span>
+        <span><%= t.common.views %> <%= th.views %></span>
+        <span><%= t.common.replies %> <%= th.replies_count %></span>
+        <span><%= new Date(th.created_at).toLocaleDateString() %></span>
+      </div>
+    </li>
+    <% }); %>
+  </ul>
+  <% } else { %>
+  <div class="empty-state"><div class="icon">💬</div><p><%= t.common.no_results %></p></div>
+  <% } %>
+</div>

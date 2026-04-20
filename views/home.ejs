@@ -1,0 +1,131 @@
+<div class="hero">
+  <!-- 承易院 현판 이미지 -->
+  <div style="display:inline-block; margin-bottom:32px;">
+    <img src="/images/hyeonpan.jpg" alt="承易院" style="max-width:960px; width:100%; border-radius:8px; border:3px solid #D4AF37; box-shadow:0 12px 40px rgba(0,0,0,0.6);">
+    <div style="font-size:34px; color:var(--text-secondary); margin-top:24px; letter-spacing:12px; text-indent:12px; font-weight:600;">승 역 원</div>
+  </div>
+  <h1><%= t.home.hero_title %></h1>
+  <p><%= t.home.hero_subtitle %></p>
+</div>
+
+<a href="/superpower-battery.html" class="featured-banner" style="text-decoration:none;">
+  <div class="featured-badge">FEATURED PROJECT</div>
+  <h2>SuperPower Battery</h2>
+  <p><%= lang === 'ko' ? '전동공구 차세대 배터리 — LTO + 슈퍼캡 하이브리드 설계' : lang === 'zh' ? '电动工具下一代电池 — LTO + 超级电容混合设计' : lang === 'hi' ? 'पावर टूल बैटरी — LTO + सुपरकैप हाइब्रिड' : 'Next-Gen Power Tool Battery — LTO + Supercap Hybrid Design' %></p>
+  <span class="featured-cta"><%= lang === 'ko' ? '프로젝트 보기' : lang === 'zh' ? '查看项目' : lang === 'hi' ? 'प्रोजेक्ट देखें' : 'View Project' %> →</span>
+</a>
+
+<a href="/imsak-jump-starter.html" class="featured-banner featured-banner-gold" style="text-decoration:none;">
+  <div class="featured-badge featured-badge-gold">PRODUCT SHOWCASE</div>
+  <h2>IMSAK POWER START</h2>
+  <p><%= lang === 'ko' ? '18V 하이브리드 점프 스타터 — 18650 리튬 + 슈퍼캡 설계' : lang === 'zh' ? '18V混合启动器 — 18650锂电 + 超级电容设计' : lang === 'hi' ? '18V हाइब्रिड जंप स्टार्टर — 18650 + सुपरकैप डिज़ाइन' : '18V Hybrid Jump Starter — 18650 Li-ion + Supercap Design' %></p>
+  <span class="featured-cta featured-cta-gold"><%= lang === 'ko' ? '제품 보기' : lang === 'zh' ? '查看产品' : lang === 'hi' ? 'उत्पाद देखें' : 'View Product' %> →</span>
+</a>
+
+<a href="/smart-ginseng-grower.html" class="featured-banner featured-banner-green" style="text-decoration:none;">
+  <div class="featured-badge featured-badge-green">NEW PROJECT</div>
+  <h2>Smart Ginseng Grower v4</h2>
+  <p><%= lang === 'ko' ? '새싹인삼 스마트 재배기 — ESP32-S3 + LED + 환경 자동 제어' : lang === 'zh' ? '智能人参种植器 — ESP32-S3 + LED + 自动环境控制' : lang === 'hi' ? 'स्मार्ट जिनसेंग ग्रोअर — ESP32-S3 + LED + ऑटो कंट्रोल' : 'Smart Ginseng Grower — ESP32-S3 + LED + Auto Environment Control' %></p>
+  <span class="featured-cta featured-cta-green"><%= lang === 'ko' ? '프로젝트 보기' : lang === 'zh' ? '查看项目' : lang === 'hi' ? 'प्रोजेक्ट देखें' : 'View Project' %> →</span>
+</a>
+
+<a href="/indoor-farm-guide.html" class="featured-banner featured-banner-teal" style="text-decoration:none;">
+  <div class="featured-badge featured-badge-teal">CROP GUIDE</div>
+  <h2>Smart Indoor Farm Guide</h2>
+  <p><%= lang === 'ko' ? '실내 수경재배 7대 작물 — 수익성·재배 조건·시장 분석 종합 가이드' : lang === 'zh' ? '室内水培7大作物 — 收益性·栽培条件·市场分析综合指南' : lang === 'hi' ? 'इनडोर हाइड्रोपोनिक्स 7 फसल — लाभप्रदता·खेती की शर्तें·बाजार विश्लेषण गाइड' : 'Indoor Hydroponics Top 7 Crops — Profitability, Growing Conditions & Market Analysis' %></p>
+  <span class="featured-cta featured-cta-teal"><%= lang === 'ko' ? '가이드 보기' : lang === 'zh' ? '查看指南' : lang === 'hi' ? 'गाइड देखें' : 'View Guide' %> →</span>
+</a>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num"><%= stats.articles %></span>
+    <span class="stat-label"><%= t.home.stat_articles %></span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num"><%= stats.projects %></span>
+    <span class="stat-label"><%= t.home.stat_projects %></span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num"><%= stats.categories %></span>
+    <span class="stat-label"><%= t.home.stat_categories %></span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">4</span>
+    <span class="stat-label"><%= t.home.stat_languages %></span>
+  </div>
+</div>
+
+<div class="tech-stack-section">
+  <h2><%= t.home.tech_stack %></h2>
+  <div class="tech-grid">
+    <div class="tech-item"><span class="tech-icon">JS</span>Node.js</div>
+    <div class="tech-item"><span class="tech-icon">Py</span>Python</div>
+    <div class="tech-item"><span class="tech-icon">DB</span>SQLite</div>
+    <div class="tech-item"><span class="tech-icon">AI</span>Claude</div>
+    <div class="tech-item"><span class="tech-icon">HW</span>Arduino</div>
+    <div class="tech-item"><span class="tech-icon">OC</span>OpenCore</div>
+    <div class="tech-item"><span class="tech-icon">NX</span>Nginx</div>
+    <div class="tech-item"><span class="tech-icon">PM</span>PM2</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2><%= t.home.latest %></h2>
+    <a href="/theory?lang=<%= lang %>" class="btn btn-sm"><%= t.home.view_all %> →</a>
+  </div>
+  <% if (articles.length > 0) { %>
+  <div class="cards">
+    <% articles.forEach(a => { %>
+    <a href="/<%= a.category %>/<%= a.slug %>?lang=<%= lang %>" class="card" style="text-decoration:none;color:inherit;">
+      <% if (a.thumbnail) { %>
+      <img class="card-thumbnail" src="<%= a.thumbnail %>" alt="">
+      <% } %>
+      <h3><%= lang === 'ko' ? a.title_ko : (a['title_' + lang] || a.title_ko) %></h3>
+      <p><%= (lang === 'ko' ? a.content_ko : (a['content_' + lang] || a.content_ko)).replace(/[#*`\[\]]/g, '').substring(0, 150) %>...</p>
+      <div class="card-tags">
+        <% JSON.parse(a.tags || '[]').forEach(tag => { %>
+        <span class="tag"><%= tag %></span>
+        <% }); %>
+      </div>
+      <div class="card-meta">
+        <span><%= t.common.views %> <%= a.views %></span>
+        <span><%= new Date(a.created_at).toLocaleDateString(lang === 'ko' ? 'ko-KR' : lang === 'zh' ? 'zh-CN' : lang === 'hi' ? 'hi-IN' : 'en-US') %></span>
+      </div>
+    </a>
+    <% }); %>
+  </div>
+  <% } else { %>
+  <div class="empty-state">
+    <div class="icon">📝</div>
+    <p><%= t.common.no_results %></p>
+  </div>
+  <% } %>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2><%= t.home.featured %></h2>
+    <a href="/portfolio?lang=<%= lang %>" class="btn btn-sm"><%= t.home.view_all %> →</a>
+  </div>
+  <% if (projects.length > 0) { %>
+  <div class="cards">
+    <% projects.forEach(p => { %>
+    <a href="/portfolio/<%= p.slug %>?lang=<%= lang %>" class="card" style="text-decoration:none;color:inherit;">
+      <h3><%= lang === 'ko' ? p.title_ko : (p['title_' + lang] || p.title_ko) %></h3>
+      <p><%= (lang === 'ko' ? p.content_ko : (p['content_' + lang] || p.content_ko)).replace(/[#*`\[\]]/g, '').substring(0, 150) %>...</p>
+      <div class="card-tags">
+        <% JSON.parse(p.tags || '[]').forEach(tag => { %>
+        <span class="tag"><%= tag %></span>
+        <% }); %>
+      </div>
+    </a>
+    <% }); %>
+  </div>
+  <% } else { %>
+  <div class="empty-state">
+    <div class="icon">🚀</div>
+    <p><%= t.common.no_results %></p>
+  </div>
+  <% } %>
+</div>

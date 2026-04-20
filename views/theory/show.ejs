@@ -1,0 +1,12 @@
+<div class="article-content">
+  <a href="/theory?lang=<%= lang %>" class="btn btn-sm" style="margin-bottom:24px;">← <%= t.common.back %></a>
+  <h1><%= lang === 'ko' ? article.title_ko : (article['title_' + lang] || article.title_ko) %></h1>
+  <div class="card-meta" style="margin:16px 0 32px;">
+    <span><%= t.common.views %> <%= article.views %></span>
+    <span><%= new Date(article.created_at).toLocaleDateString() %></span>
+  </div>
+  <div class="card-tags" style="margin-bottom:32px;">
+    <% JSON.parse(article.tags || '[]').forEach(tag => { %><span class="tag"><%= tag %></span><% }); %>
+  </div>
+  <%- marked(lang === 'ko' ? article.content_ko : (article['content_' + lang] || article.content_ko)) %>
+</div>

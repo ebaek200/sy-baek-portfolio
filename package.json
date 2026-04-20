@@ -1,0 +1,20 @@
+{
+  "name": "sy-baek",
+  "version": "1.0.0",
+  "description": "Engineering & Technology Community Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "ejs": "^3.1.10",
+    "better-sqlite3": "^11.3.0",
+    "marked": "^14.1.0",
+    "highlight.js": "^11.10.0",
+    "express-session": "^1.18.0",
+    "compression": "^1.7.4",
+    "helmet": "^8.0.0"
+  }
+}

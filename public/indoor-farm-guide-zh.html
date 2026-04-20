@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Indoor Farm Guide — 室内水培作物指南</title>
+<meta name="description" content="LED植物工厂+水培环境中经过验证的7大作物档案、收益性比较、栽培方式、市场分析指南。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Smart Indoor Farm Guide — Master Stylesheet
+   Dark theme matching sy-baek.shop · Teal accent
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #21262d;
+  --bg-card: #1c2128;
+  --bg-card-hover: #242a33;
+  --border: #30363d;
+  --border-light: #3d444d;
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --text-heading: #e6edf3;
+  --text-bright: #f0f6fc;
+  --accent-teal: #2dd4bf;
+  --accent-teal-dim: #0d9488;
+  --accent-blue: #58a6ff;
+  --accent-green: #7ee787;
+  --accent-orange: #f0883e;
+  --accent-red: #f85149;
+  --accent-purple: #bc8cff;
+  --accent-yellow: #e3b341;
+  --accent-gold: #D4AF37;
+  --font-main: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-card-hover: 0 8px 24px rgba(0,0,0,0.4);
+  --transition: 0.25s ease;
+  --container-max: 1200px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; font-size: 16px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+h1, h2, h3, h4 { color: var(--text-heading); font-weight: 700; line-height: 1.3; }
+h1 { font-size: 2.8rem; letter-spacing: -0.02em; }
+h2 { font-size: 2rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.4rem; }
+a { color: var(--accent-blue); text-decoration: none; transition: color var(--transition); }
+a:hover { text-decoration: underline; }
+strong { color: var(--text-heading); font-weight: 700; }
+
+.section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: none; }
+.section-label { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-teal); background: rgba(45,212,191,0.1); border: 1px solid rgba(45,212,191,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.section-title { font-size: 2rem; margin-bottom: 12px; }
+.section-desc { color: var(--text-secondary); font-size: 1.05rem; max-width: 700px; margin-bottom: 40px; }
+
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+.badge-teal { color: var(--accent-teal); background: rgba(45,212,191,0.12); border: 1px solid rgba(45,212,191,0.3); }
+.badge-green { color: var(--accent-green); background: rgba(126,231,135,0.12); border: 1px solid rgba(126,231,135,0.3); }
+.badge-blue { color: var(--accent-blue); background: rgba(88,166,255,0.12); border: 1px solid rgba(88,166,255,0.3); }
+.badge-orange { color: var(--accent-orange); background: rgba(240,136,62,0.12); border: 1px solid rgba(240,136,62,0.3); }
+.badge-red { color: var(--accent-red); background: rgba(248,81,73,0.12); border: 1px solid rgba(248,81,73,0.3); }
+.badge-purple { color: var(--accent-purple); background: rgba(188,140,255,0.12); border: 1px solid rgba(188,140,255,0.3); }
+
+/* Tables */
+.data-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+.data-table th { background: var(--bg-tertiary); color: var(--accent-teal); font-weight: 600; padding: 12px 16px; text-align: left; border: 1px solid var(--border); font-size: 13px; white-space: nowrap; }
+.data-table td { padding: 10px 16px; border: 1px solid var(--border); vertical-align: top; }
+.data-table tr:hover td { background: var(--bg-card-hover); }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .center { text-align: center; }
+.data-table .highlight { color: var(--accent-teal); font-weight: 600; }
+.data-table .rank-1 { color: var(--accent-gold); font-weight: 700; }
+.data-table .rank-2 { color: #C0C0C0; font-weight: 600; }
+.data-table .rank-3 { color: #CD7F32; font-weight: 600; }
+
+/* Cards Grid */
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 32px 0; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; transition: all var(--transition); }
+.card:hover { border-color: var(--accent-teal); box-shadow: 0 0 20px rgba(45,212,191,0.1); transform: translateY(-2px); }
+.card-icon { font-size: 2rem; margin-bottom: 12px; }
+.card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Spec Items */
+.spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+.spec-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+.spec-label { color: var(--text-secondary); font-size: 0.9rem; }
+.spec-value { color: var(--accent-teal); font-weight: 600; font-size: 0.95rem; }
+
+/* Crop Card */
+.crop-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; margin-bottom: 24px; transition: all var(--transition); }
+.crop-card:hover { border-color: var(--accent-teal); box-shadow: 0 0 16px rgba(45,212,191,0.08); }
+.crop-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+.crop-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.difficulty { color: var(--accent-gold); font-size: 0.85rem; letter-spacing: 2px; }
+.best-for { display: inline-block; font-size: 0.8rem; color: var(--accent-teal); background: rgba(45,212,191,0.08); border: 1px solid rgba(45,212,191,0.2); padding: 3px 10px; border-radius: 12px; margin-top: 8px; }
+.crop-detail { margin-top: 16px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8; }
+
+/* Callout */
+.callout { background: linear-gradient(135deg, rgba(45,212,191,0.08), rgba(88,166,255,0.06)); border: 1px solid rgba(45,212,191,0.3); border-left: 4px solid var(--accent-teal); border-radius: var(--radius-sm); padding: 20px 24px; margin: 32px 0; }
+.callout p { color: var(--text-primary); font-size: 0.95rem; }
+.callout strong { color: var(--accent-teal); }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 40px; }
+.timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--accent-teal), var(--accent-blue), var(--accent-purple)); }
+.timeline-item { position: relative; margin-bottom: 40px; }
+.timeline-dot { position: absolute; left: -33px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; }
+.timeline-dot.teal { border-color: var(--accent-teal); background: rgba(45,212,191,0.3); }
+.timeline-dot.blue { border-color: var(--accent-blue); background: rgba(88,166,255,0.3); }
+.timeline-dot.green { border-color: var(--accent-green); background: rgba(126,231,135,0.3); }
+.timeline-dot.purple { border-color: var(--accent-purple); background: rgba(188,140,255,0.3); }
+.timeline-date { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 4px; }
+.timeline-title { color: var(--text-heading); font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+.timeline-desc { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Hero stat badges */
+.hero-stats { display: flex; gap: 16px; margin-top: 24px; justify-content: center; flex-wrap: wrap; }
+.hero-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 20px; text-align: center; min-width: 130px; }
+.hero-stat-num { font-size: 1.6rem; font-weight: 800; color: var(--accent-teal); display: block; }
+.hero-stat-label { font-size: 0.8rem; color: var(--text-secondary); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .section { padding: 48px 0; }
+  .data-table { font-size: 12px; }
+  .data-table th, .data-table td { padding: 8px 10px; }
+  .hero-stats { gap: 10px; }
+  .hero-stat { min-width: 100px; padding: 10px 14px; }
+  .hero-stat-num { font-size: 1.3rem; }
+}
+
+/* Lang switcher */
+.lang-bar { position: fixed; top: 12px; right: 16px; display: flex; gap: 8px; z-index: 100; }
+.lang-bar a { color: var(--text-secondary); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-secondary); transition: all var(--transition); text-decoration: none; }
+.lang-bar a:hover, .lang-bar a.active { color: var(--accent-teal); border-color: var(--accent-teal); }
+
+/* Back link */
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px; transition: color var(--transition); text-decoration: none; }
+.back-link:hover { color: var(--accent-teal); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="lang-bar">
+  <a href="/indoor-farm-guide.html">KO</a>
+  <a href="/indoor-farm-guide-en.html">EN</a>
+  <a href="/indoor-farm-guide-zh.html" class="active">ZH</a>
+  <a href="/indoor-farm-guide-hi.html">HI</a>
+</div>
+
+<div style="min-height:100vh; display:flex; flex-direction:column;">
+<main class="container" style="flex:1;">
+
+<!-- ============================================================
+     0. HERO
+     ============================================================ -->
+<section class="section" style="text-align:center; padding-top:60px;">
+  <a href="/" class="back-link" style="justify-content:center;">← sy-baek.shop</a>
+  <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;">
+    <span class="badge badge-teal">CROP GUIDE</span>
+    <span class="badge badge-blue">HYDROPONICS</span>
+    <span class="badge badge-green">LED FARMING</span>
+  </div>
+  <h1 style="background:linear-gradient(135deg, var(--accent-teal), var(--accent-blue)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Smart Indoor Farm Guide</h1>
+  <p style="color:var(--text-secondary); font-size:1.15rem; max-width:650px; margin:16px auto 0;">LED植物工厂+水培环境中经过验证的各作物收益性、栽培条件、市场分析综合指南</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="hero-stat-num">7</span><span class="hero-stat-label">作物档案</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">4</span><span class="hero-stat-label">水培方式</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">25%+</span><span class="hero-stat-label">市场 CAGR</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">2030</span><span class="hero-stat-label">200亿美元展望</span></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     1. WHY INDOOR FARMING
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Background</span>
+    <h2 class="section-title">为什么选择室内农业</h2>
+    <p class="section-desc">在气候变化、城市化、粮食安全危机的背景下，室内农业（Indoor Farming）正在成为下一代农业的核心解决方案。</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🌡️</div>
+        <h3>气候独立</h3>
+        <p>不受极端天气、酷暑、暴雨影响，<strong>365天稳定生产</strong>。精确控制温度、湿度、CO2，实现作物品质均一化。相比露天种植，产量提高10~40倍。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏙️</div>
+        <h3>城市近邻（零里程）</h3>
+        <p>在消费地附近生产，<strong>物流成本降低80%</strong>。收获后2小时内即可配送。碳足迹最小化，符合ESG经营趋势。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>自动控制（IoT + AI）</h3>
+        <p>基于传感器的环境自动控制，<strong>人工成本降低70%</strong>。通过数据积累获得最优栽培配方。可实现1人运营的小型农场。</p>
+      </div>
+    </div>
+
+    <!-- 比较表 -->
+    <h3 style="color:var(--accent-teal); margin:40px 0 16px;">栽培环境比较</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>项目</th><th>室内植物工厂</th><th>玻璃温室</th><th>露天栽培</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>单位面积产量</strong></td><td class="highlight">10~40倍</td><td>3~5倍</td><td>1倍（基准）</td></tr>
+        <tr><td><strong>气候依赖度</strong></td><td class="highlight">无</td><td>部分依赖</td><td>完全依赖</td></tr>
+        <tr><td><strong>用水量</strong></td><td class="highlight">节约90~95%</td><td>节约50~70%</td><td>100%（基准）</td></tr>
+        <tr><td><strong>农药使用</strong></td><td class="highlight">零农药</td><td>低农药</td><td>常规使用</td></tr>
+        <tr><td><strong>年周转次数</strong></td><td class="highlight">6~52次</td><td>3~8次</td><td>1~3次</td></tr>
+        <tr><td><strong>初始投资</strong></td><td style="color:var(--accent-orange);">高</td><td>中等</td><td>低</td></tr>
+        <tr><td><strong>电费</strong></td><td style="color:var(--accent-orange);">高（LED）</td><td>中等</td><td>无</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+     2. CROP PROFILES
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Crop Profiles</span>
+    <h2 class="section-title">7大作物档案</h2>
+    <p class="section-desc">分析室内水培环境中经过商业验证的7大作物的收益性、栽培条件和市场性。</p>
+
+    <!-- 1. 微型蔬菜 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-green); margin:0;">1. 微型蔬菜 (Microgreens)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">难度 ★☆☆☆☆</span>
+            <span class="best-for">推荐初创者</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-green">每m²销售额第1</span>
+          <span class="badge badge-blue">超高速周转</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">生长周期</span><span class="spec-value">7~14天</span></div>
+        <div class="spec-item"><span class="spec-label">年周转次数</span><span class="spec-value">26~52次</span></div>
+        <div class="spec-item"><span class="spec-label">每m²年销售额</span><span class="spec-value" style="color:var(--accent-gold);">450~1,950万원</span></div>
+        <div class="spec-item"><span class="spec-label">投资回收</span><span class="spec-value">2~4个月</span></div>
+        <div class="spec-item"><span class="spec-label">栽培方式</span><span class="spec-value">托盘 + 椰糠</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">200~400 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">代表品种</strong>：向日葵、萝卜苗、西兰花、豌豆、紫甘蓝、芥菜<br>
+        <strong style="color:var(--text-heading);">销售渠道</strong>：高端餐厅·酒店B2B、健康食品网店、本地市集、沙拉专卖店<br>
+        <strong style="color:var(--text-heading);">市场趋势</strong>：美国微型蔬菜市场年增长12%（2024~2030）。韩国高端沙拉市场持续扩大。每100g零售价5,000~15,000원。向日葵微型蔬菜最受欢迎，单价也最高。<br>
+        <strong style="color:var(--text-heading);">核心优势</strong>：技术门槛最低，投资回收最快。可从小规模（1坪）开始，验证后再扩展。<br>
+        <strong style="color:var(--accent-red);">风险</strong>：进入门槛低，可能导致竞争过热。保质期短（3~5天）。夏季霉菌管理不可忽视。
+      </div>
+    </div>
+
+    <!-- 2. 嫩叶菜 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-blue); margin:0;">2. 嫩叶菜 (Baby Leaf)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">难度 ★★☆☆☆</span>
+            <span class="best-for">B2B大量供货型</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-blue">需求稳定</span>
+          <span class="badge badge-green">大量供货</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">生长周期</span><span class="spec-value">21~35天</span></div>
+        <div class="spec-item"><span class="spec-label">年周转次数</span><span class="spec-value">10~17次</span></div>
+        <div class="spec-item"><span class="spec-label">每m²年销售额</span><span class="spec-value" style="color:var(--accent-gold);">260~1,040万원</span></div>
+        <div class="spec-item"><span class="spec-label">投资回收</span><span class="spec-value">6~12个月</span></div>
+        <div class="spec-item"><span class="spec-label">栽培方式</span><span class="spec-value">NFT / DWC 水培</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">200~350 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">代表品种</strong>：罗马生菜、芝麻菜、红叶芥菜、维生素菜、青菜、红菊苣<br>
+        <strong style="color:var(--text-heading);">销售渠道</strong>：团餐企业、便利店沙拉、大型超市自有品牌、沙拉连锁店<br>
+        <strong style="color:var(--text-heading);">市场趋势</strong>：便利店沙拉市场年增长20%以上。与农协、CJ、圃美多等大企业的合同种植增加。每公斤批发价8,000~15,000원，零售价20,000~35,000원。<br>
+        <strong style="color:var(--text-heading);">核心优势</strong>：通过大量供货合同获得稳定收益。NFT水培可比传统方式节约90%用水量。<br>
+        <strong style="color:var(--accent-red);">风险</strong>：过度依赖大企业合同会削弱价格谈判能力。露天沙拉供应季（春·秋）面临价格竞争。
+      </div>
+    </div>
+
+    <!-- 3. 猴头菇 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-purple); margin:0;">3. 猴头菇 (Lion's Mane)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">难度 ★★☆☆☆</span>
+            <span class="best-for">低电耗高收益型</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-purple">脑健康超级食品</span>
+          <span class="badge badge-orange">无需LED</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">生长周期</span><span class="spec-value">30~45天</span></div>
+        <div class="spec-item"><span class="spec-label">年周转次数</span><span class="spec-value">8~10次</span></div>
+        <div class="spec-item"><span class="spec-label">每m²年销售额</span><span class="spec-value" style="color:var(--accent-gold);">200~400万원</span></div>
+        <div class="spec-item"><span class="spec-label">投资回收</span><span class="spec-value">3~6个月</span></div>
+        <div class="spec-item"><span class="spec-label">栽培方式</span><span class="spec-value">基质栽培（暗室~弱光）</span></div>
+        <div class="spec-item"><span class="spec-label">温湿度</span><span class="spec-value">15~20°C / 85~95%</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">特点</strong>：无需LED照明，大幅节省电费。在暗室或极弱光（50 lux以下）环境中栽培。<br>
+        <strong style="color:var(--text-heading);">销售渠道</strong>：保健食品企业、高端食材、中药材商、线上健康食品商城<br>
+        <strong style="color:var(--text-heading);">市场趋势</strong>：全球猴头菇市场年增长8.5%（2024~2030）。因NGF（神经生长因子）促进效果而受到痴呆预防领域关注。韩国鲜菇每公斤15,000~25,000원，干燥品每100g 30,000~50,000원。<br>
+        <strong style="color:var(--text-heading);">核心优势</strong>：LED电费为零，只需维持高湿度环境，与芽参设施环境相似，最适合复合栽培。<br>
+        <strong style="color:var(--accent-red);">风险</strong>：湿度管理失败会导致杂菌污染。基质品质不同会造成产量差异大。鲜菇保质期5~7天。
+      </div>
+    </div>
+
+    <!-- 4. 罗勒/香草 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-orange); margin:0;">4. 罗勒 / 香草类 (Basil &amp; Herbs)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">难度 ★★☆☆☆</span>
+            <span class="best-for">酒店/餐厅 B2B</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-orange">B2B需求</span>
+          <span class="badge badge-green">全年生产</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">生长周期</span><span class="spec-value">30~45天</span></div>
+        <div class="spec-item"><span class="spec-label">年周转次数</span><span class="spec-value">8~10次</span></div>
+        <div class="spec-item"><span class="spec-label">每m²年销售额</span><span class="spec-value" style="color:var(--accent-gold);">65~390万원</span></div>
+        <div class="spec-item"><span class="spec-label">投资回收</span><span class="spec-value">6~12个月</span></div>
+        <div class="spec-item"><span class="spec-label">栽培方式</span><span class="spec-value">DWC / NFT 水培</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">250~400 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">代表品种</strong>：甜罗勒、泰国罗勒、胡椒薄荷、留兰香、莳萝、细香葱、意大利欧芹<br>
+        <strong style="color:var(--text-heading);">销售渠道</strong>：酒店·餐厅B2B、鸡尾酒吧、食品加工企业、高端超市<br>
+        <strong style="color:var(--text-heading);">市场趋势</strong>：韩国香草进口依赖度超过80%。新鲜香草国产化需求持续增长。罗勒零售价每50g 3,000~5,000원。全年均一品质供应是核心竞争力。<br>
+        <strong style="color:var(--text-heading);">核心优势</strong>：最适合水培种植。与酒店/餐厅签订定期合同可获得稳定营收。冬季露天供应断档期可享受溢价。<br>
+        <strong style="color:var(--accent-red);">风险</strong>：小规模时单价相对物流成本压力大。面临大规模水培企业（如Farm8等）的竞争。
+      </div>
+    </div>
+
+    <!-- 5. 食用花卉 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-red); margin:0;">5. 食用花卉 (Edible Flowers)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">难度 ★★★★☆</span>
+            <span class="best-for">甜品/婚礼特供</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-red">高附加值</span>
+          <span class="badge badge-purple">技术门槛高</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">生长周期</span><span class="spec-value">30~60天</span></div>
+        <div class="spec-item"><span class="spec-label">年周转次数</span><span class="spec-value">6~9次</span></div>
+        <div class="spec-item"><span class="spec-label">每m²年销售额</span><span class="spec-value" style="color:var(--accent-gold);">65~390万원</span></div>
+        <div class="spec-item"><span class="spec-label">投资回收</span><span class="spec-value">12~24个月</span></div>
+        <div class="spec-item"><span class="spec-label">栽培方式</span><span class="spec-value">基质 + LED（高光量）</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">300~500 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">代表品种</strong>：三色堇、角堇、旱金莲、琉璃苣、金盏花、玫瑰花瓣<br>
+        <strong style="color:var(--text-heading);">销售渠道</strong>：甜品咖啡馆、高级餐厅、婚礼/活动、食品装饰企业<br>
+        <strong style="color:var(--text-heading);">市场趋势</strong>：Instagram时代甜品装饰需求爆发。花期调控是核心技术。三色堇一盒（20朵）零售价5,000~8,000원。能全年稳定供应的企业极少，因此溢价持续。<br>
+        <strong style="color:var(--accent-red);">风险</strong>：光照需求高导致电费压力大。花期控制难度最高。绝对禁止使用农药（食用）。保质期仅1~3天。
+      </div>
+    </div>
+
+    <!-- 6. 草莓 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-red); margin:0;">6. 草莓 (Strawberry)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">难度 ★★★☆☆</span>
+            <span class="best-for">采摘农场+直销</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-red">采摘农场</span>
+          <span class="badge badge-orange">长期投资</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">首次采收</span><span class="spec-value">定植后40~60天</span></div>
+        <div class="spec-item"><span class="spec-label">采收期</span><span class="spec-value">连续4~6个月</span></div>
+        <div class="spec-item"><span class="spec-label">每m²年销售额</span><span class="spec-value" style="color:var(--accent-gold);">195~390万원</span></div>
+        <div class="spec-item"><span class="spec-label">投资回收</span><span class="spec-value">3~5年</span></div>
+        <div class="spec-item"><span class="spec-label">栽培方式</span><span class="spec-value">高架水培（椰糠）</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">300~500 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">代表品种</strong>：雪香（설향）、金丝（금실）、维塔莓（비타베리）、King's Berry、Albion（四季性）<br>
+        <strong style="color:var(--text-heading);">销售渠道</strong>：采摘农场直销、线上直销、甜品咖啡馆、大型超市<br>
+        <strong style="color:var(--text-heading);">市场趋势</strong>：韩国草莓市场规模达1.2万亿원。采摘农场收入是直销的2~3倍。夏季草莓（四季性）淡季溢价。500g零售价8,000~15,000원（冬季）、15,000~25,000원（夏季）。<br>
+        <strong style="color:var(--accent-red);">风险</strong>：初期设施投入高（高架苗床、冷暖设备）。光照需求高导致LED电费负担重。病虫害管理不可缺少。投资回收周期长。
+      </div>
+    </div>
+
+    <!-- 7. 芽参 -->
+    <div class="crop-card" style="border: 2px solid var(--accent-green);">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-green); margin:0;">7. 芽参 (Ginseng Sprouts)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">难度 ★★★☆☆</span>
+            <span class="best-for">韩国特色高端品</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-green">本项目</span>
+          <span class="badge badge-orange">韩国特色</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">生长周期</span><span class="spec-value">45~60天</span></div>
+        <div class="spec-item"><span class="spec-label">年周转次数</span><span class="spec-value">5~6次</span></div>
+        <div class="spec-item"><span class="spec-label">每m²年销售额</span><span class="spec-value" style="color:var(--accent-gold);">150~350万원</span></div>
+        <div class="spec-item"><span class="spec-label">投资回收</span><span class="spec-value">6~12个月</span></div>
+        <div class="spec-item"><span class="spec-label">栽培方式</span><span class="spec-value">基质栽培（珍珠岩/蛭石）</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">50~120 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">特点</strong>：属于阴性植物，LED电费仅为其他作物的1/3~1/5。皂苷含量是6年根人参的3~5倍。<br>
+        <strong style="color:var(--text-heading);">销售渠道</strong>：线上直销（Naver SmartStore、Coupang）、中药材商、保健院、百货商场食品馆<br>
+        <strong style="color:var(--text-heading);">市场趋势</strong>：芽参100根零售价28,500~71,000원（按等级）。2年根溢价2倍以上。随着保健食品趋势，需求持续增长。全南长城·锦山产地直送人气旺盛。<br>
+        <strong style="color:var(--text-heading);">核心优势</strong>：韩国特色高端作物。净利润率50~70%。种根（1年根）的采购是关键——与全南长城种苗场交易。<br>
+        <strong style="color:var(--accent-red);">风险</strong>：种根供应季节有限（11~3月）。高湿度维持失败会导致根腐。相比6年根，认知度较低。
+      </div>
+      <p style="margin-top:16px; text-align:center;">
+        <a href="/smart-ginseng-grower.html" style="color:var(--accent-green); font-weight:600; font-size:0.95rem;">查看 Smart Ginseng Grower v4 项目 →</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. CROP COMPARISON DASHBOARD
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Comparison</span>
+    <h2 class="section-title">作物收益性比较</h2>
+    <p class="section-desc">7种作物的核心指标一览比较。按每m²年销售额降序排列。</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>排名</th>
+          <th>作物</th>
+          <th>生长周期</th>
+          <th>年周转次数</th>
+          <th>每m²年销售额</th>
+          <th>投资回收</th>
+          <th>PPFD</th>
+          <th>难度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center rank-1">1</td><td><strong>微型蔬菜</strong></td><td>7~14天</td><td>26~52次</td><td class="rank-1">450~1,950万</td><td>2~4个月</td><td>200~400</td><td>★☆☆☆☆</td></tr>
+        <tr><td class="center rank-2">2</td><td><strong>嫩叶菜</strong></td><td>21~35天</td><td>10~17次</td><td class="rank-2">260~1,040万</td><td>6~12个月</td><td>200~350</td><td>★★☆☆☆</td></tr>
+        <tr><td class="center rank-3">3</td><td><strong>猴头菇</strong></td><td>30~45天</td><td>8~10次</td><td class="rank-3">200~400万</td><td>3~6个月</td><td>不需要</td><td>★★☆☆☆</td></tr>
+        <tr><td class="center">4</td><td><strong>罗勒/香草</strong></td><td>30~45天</td><td>8~10次</td><td>65~390万</td><td>6~12个月</td><td>250~400</td><td>★★☆☆☆</td></tr>
+        <tr><td class="center">5</td><td><strong>草莓</strong></td><td>连续4~6个月</td><td>1~2次</td><td>195~390万</td><td>3~5年</td><td>300~500</td><td>★★★☆☆</td></tr>
+        <tr><td class="center">6</td><td><strong>芽参</strong></td><td>45~60天</td><td>5~6次</td><td>150~350万</td><td>6~12个月</td><td>50~120</td><td>★★★☆☆</td></tr>
+        <tr><td class="center">7</td><td><strong>食用花卉</strong></td><td>30~60天</td><td>6~9次</td><td>65~390万</td><td>12~24个月</td><td>300~500</td><td>★★★★☆</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>核心洞察：</strong>微型蔬菜在每m²销售额和投资回收速度两方面均遥遥领先。但保质期短，需优先确保销路。猴头菇无需LED，电费负担最低；芽参PPFD需求最低（50~120），LED电费仅为其他作物的1/3~1/5。<strong>推荐初创者按照微型蔬菜 → 嫩叶菜的顺序起步</strong>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. HYDROPONICS METHODS
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Methods</span>
+    <h2 class="section-title">水培方式比较</h2>
+    <p class="section-desc">比较室内农业中使用的4种主要水培（Hydroponics）方式的原理、优缺点和适用作物。</p>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>方式</th><th>原理</th><th>适用作物</th><th>优点</th><th>缺点</th><th>初始投资</th><th>难度</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>NFT</strong><br><span style="font-size:11px; color:var(--text-secondary);">Nutrient Film Technique</span></td>
+          <td>浅层营养液流动<br>（倾斜水道）</td>
+          <td>嫩叶菜、罗勒、香草、生菜</td>
+          <td>节水90%、易自动化、根部氧气充足</td>
+          <td>水泵故障即刻枯死、水道清洁必须</td>
+          <td style="color:var(--accent-orange);">中~高</td>
+          <td>★★★</td>
+        </tr>
+        <tr>
+          <td><strong>DWC</strong><br><span style="font-size:11px; color:var(--text-secondary);">Deep Water Culture</span></td>
+          <td>根部浸入营养液<br>（气石供氧）</td>
+          <td>罗勒、生菜、香草类、羽衣甘蓝</td>
+          <td>结构简单、低成本、可DIY</td>
+          <td>供氧必须（气泵）、病原菌传播快</td>
+          <td style="color:var(--accent-green);">低</td>
+          <td>★★</td>
+        </tr>
+        <tr>
+          <td><strong>气雾培</strong><br><span style="font-size:11px; color:var(--text-secondary);">Aeroponics</span></td>
+          <td>营养液雾化喷射<br>（悬空根系）</td>
+          <td>草莓、叶菜、芽参、马铃薯</td>
+          <td>供氧最佳、生长速度快、节水极致</td>
+          <td>喷嘴堵塞、技术门槛高、断电致命</td>
+          <td style="color:var(--accent-red);">高</td>
+          <td>★★★★</td>
+        </tr>
+        <tr>
+          <td><strong>基质栽培</strong><br><span style="font-size:11px; color:var(--text-secondary);">Substrate Culture</span></td>
+          <td>椰糠/珍珠岩<br>滴灌浇溉</td>
+          <td>芽参、草莓、微型蔬菜、蘑菇</td>
+          <td>稳定、新手易上手、根系支撑好</td>
+          <td>基质更换成本、废弃物产生、病原菌残留</td>
+          <td style="color:var(--accent-green);">低</td>
+          <td>★★</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>推荐：</strong>初学者建议从<strong>DWC</strong>（结构简单、低成本）或<strong>基质栽培</strong>（稳定可靠）起步。NFT在商业规模下效率更高，气雾培建议在掌握技术后再挑战。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. LED LIGHTING GUIDE
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">LED Lighting</span>
+    <h2 class="section-title">LED光源指南</h2>
+    <p class="section-desc">作物最优LED光谱和光量（PPFD）设置是决定产量和品质的核心要素。</p>
+
+    <div class="card-grid">
+      <div class="card" style="border-top: 3px solid #ff4444;">
+        <div class="card-icon">🔴</div>
+        <h3 style="color:#ff6666;">红光 660nm</h3>
+        <p>光合作用效率最高的波长。叶绿素a的吸收峰值。促进叶面积扩展和果实发育。建议占整体光谱的<strong>40~60%</strong>。</p>
+      </div>
+      <div class="card" style="border-top: 3px solid #4488ff;">
+        <div class="card-icon">🔵</div>
+        <h3 style="color:#6699ff;">蓝光 450nm</h3>
+        <p>控制植物形态（抑制徒长）。调节气孔开闭。叶绿素b吸收峰值。罗勒·香草类提高蓝光比例可增强风味。占整体的<strong>20~30%</strong>。</p>
+      </div>
+      <div class="card" style="border-top: 3px solid #cc4488;">
+        <div class="card-icon">🟣</div>
+        <h3 style="color:#dd66aa;">远红外光 730nm</h3>
+        <p>诱导光敏色素转换，促进开花，促进茎伸长。芽参·草莓添加5~10%可使产量提高15~20%。Emerson效应。</p>
+      </div>
+    </div>
+
+    <h3 style="color:var(--accent-teal); margin:40px 0 16px;">各作物推荐光谱 & PPFD</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>作物</th><th>红光 (R)</th><th>蓝光 (B)</th><th>白光 (W)</th><th>远红外 (FR)</th><th>PPFD范围</th><th>日照时间</th><th>DLI</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>微型蔬菜</strong></td><td>40%</td><td>25%</td><td>30%</td><td>5%</td><td>200~400</td><td>12~16h</td><td>8~23</td></tr>
+        <tr><td><strong>嫩叶菜</strong></td><td>45%</td><td>25%</td><td>25%</td><td>5%</td><td>200~350</td><td>14~16h</td><td>10~20</td></tr>
+        <tr><td><strong>猴头菇</strong></td><td colspan="4" style="text-align:center; color:var(--text-secondary);">无需LED（暗室或50 lux以下）</td><td>-</td><td>-</td><td>-</td></tr>
+        <tr><td><strong>罗勒/香草</strong></td><td>35%</td><td>30%</td><td>30%</td><td>5%</td><td>250~400</td><td>14~18h</td><td>12~26</td></tr>
+        <tr><td><strong>食用花卉</strong></td><td>40%</td><td>25%</td><td>25%</td><td>10%</td><td>300~500</td><td>14~16h</td><td>15~29</td></tr>
+        <tr><td><strong>草莓</strong></td><td>45%</td><td>20%</td><td>25%</td><td>10%</td><td>300~500</td><td>14~16h</td><td>15~29</td></tr>
+        <tr><td><strong>芽参</strong></td><td>40%</td><td>25%</td><td>30%</td><td>5%</td><td>50~120</td><td>12~14h</td><td>2~6</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>DLI（Daily Light Integral）</strong> = PPFD × 日照时间 × 3600 / 1,000,000 (mol/m²/day)。表示作物日总光量需求的指标。芽参DLI为2~6，LED耗电量仅为其他作物的<strong>1/3~1/5</strong>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. MARKET TRENDS
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Market Trends</span>
+    <h2 class="section-title">室内种植市场展望（2024~2030）</h2>
+    <p class="section-desc">全球植物工厂市场年均增长25%以上，预计到2030年将扩大至200亿美元规模。</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>全球植物工厂市场</h3>
+        <p>2024年约50亿美元 → 2030年预计200亿美元。CAGR 25%以上。日本·美国·荷兰主导。韩国凭借政府智慧农场投资正在快速追赶。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🥬</div>
+        <h3>本地食品·零里程</h3>
+        <p>城市内就近生产消费，降低物流成本。碳足迹最小化。符合ESG经营趋势。大企业智慧农场投资扩大。Coupang·MarketKurly开设本地农产品专区。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💊</div>
+        <h3>功能性食品需求</h3>
+        <p>猴头菇（NGF）、芽参（皂苷）、微型蔬菜（抗氧化）等健康功能性作物的高端价格加速形成。随着老龄化社会到来，需求激增。</p>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:0;">
+      <div class="card">
+        <div class="card-icon">🏛️</div>
+        <h3>政府扶持政策</h3>
+        <p>智慧农场创新谷4处运营中（全北金堤、庆北尚州、全南高兴、庆南密阳）。青年智慧农场创业孵化（最长3年免租）。设施现代化补贴50~70%。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>技术创新</h3>
+        <p>AI环境控制（温度·湿度·CO2·营养液自动优化）。自主采收机器人。垂直多层栽培面积效率提升3~10倍。LED效率每年提升5~8%，电费负担持续减轻。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌏</div>
+        <h3>出口潜力</h3>
+        <p>K-Food热潮下人参·草莓出口急增。草莓出口2023年达6,400万美元（历史新高）。清真认证室内种植蔬菜正在开拓中东出口市场。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7. GETTING STARTED
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Roadmap</span>
+    <h2 class="section-title">开始室内农业</h2>
+    <p class="section-desc">启动小型室内农场的4步路线图。</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot teal"></div>
+        <div class="timeline-date">Step 1 · 2~4周</div>
+        <div class="timeline-title">市场调研 & 作物选定</div>
+        <div class="timeline-desc">分析地区需求、把握竞争现状、预先确保销售渠道。初学者建议从微型蔬菜或嫩叶菜起步。先进行小规模试种（1~2m²）找到感觉是关键。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot blue"></div>
+        <div class="timeline-date">Step 2 · 4~8周</div>
+        <div class="timeline-title">设施设计 & 设备采购</div>
+        <div class="timeline-desc">确保栽培空间（闲置空间、集装箱、地下室）。配置LED照明、水培系统、温湿度传感器、通风系统。考虑利用政府补贴（设施现代化50~70%）。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot green"></div>
+        <div class="timeline-date">Step 3 · 3~6个月</div>
+        <div class="timeline-title">试种 & 数据采集</div>
+        <div class="timeline-desc">通过小规模试种确定最优环境条件。记录发芽率、生长速度、产量数据。进行收获物品质评估和试吃反馈。优化栽培配方。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot purple"></div>
+        <div class="timeline-date">Step 4 · 6~12个月</div>
+        <div class="timeline-title">销售渠道构建 & 扩展</div>
+        <div class="timeline-desc">入驻Naver SmartStore/Coupang，与本地餐厅·酒店签订B2B合同，参加农产品直销市集。确认稳定营收后扩大设施。引入复合栽培（2~3种）分散风险。</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:48px;">
+      <p><strong>核心策略：</strong>"从微型蔬菜起步，验证后再扩展"是最安全的策略。从小规模（1~2m²）10~30万원投资开始 → 确保销售渠道 → 扩大规模 → 通过复合栽培（微型蔬菜+猴头菇+芽参）同时实现风险分散和收益最大化。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer style="background:var(--bg-tertiary); border-top:1px solid var(--border); margin-top:auto; padding:32px 24px; text-align:center;">
+  <div style="font-size:12px; color:var(--text-secondary); line-height:1.8; margin-bottom:8px;">
+    <span style="color:#3fb950; font-weight:700;">승역원</span> · 대표 백유진 · 사업자등록번호 330-04-03191 · 업태 정보통신업<br>
+    경기도 시흥시 정왕현대2300번길 57 | ebaek2020@gmail.com | 010-3237-3855
+  </div>
+  <div style="font-size:12px; color:var(--text-secondary);">&copy; 2026 SY-BAEK. All rights reserved.</div>
+</footer>
+</div>
+</body>
+</html>

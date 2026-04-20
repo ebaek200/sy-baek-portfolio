@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Indoor Farm Guide — 실내 수경재배 작물 가이드</title>
+<meta name="description" content="LED 식물공장 + 수경재배 환경에서 검증된 7대 작물 프로파일, 수익성 비교, 재배 방식, 시장 분석 가이드.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Smart Indoor Farm Guide — Master Stylesheet
+   Dark theme matching sy-baek.shop · Teal accent
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #21262d;
+  --bg-card: #1c2128;
+  --bg-card-hover: #242a33;
+  --border: #30363d;
+  --border-light: #3d444d;
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --text-heading: #e6edf3;
+  --text-bright: #f0f6fc;
+  --accent-teal: #2dd4bf;
+  --accent-teal-dim: #0d9488;
+  --accent-blue: #58a6ff;
+  --accent-green: #7ee787;
+  --accent-orange: #f0883e;
+  --accent-red: #f85149;
+  --accent-purple: #bc8cff;
+  --accent-yellow: #e3b341;
+  --accent-gold: #D4AF37;
+  --font-main: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-card-hover: 0 8px 24px rgba(0,0,0,0.4);
+  --transition: 0.25s ease;
+  --container-max: 1200px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; font-size: 16px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+h1, h2, h3, h4 { color: var(--text-heading); font-weight: 700; line-height: 1.3; }
+h1 { font-size: 2.8rem; letter-spacing: -0.02em; }
+h2 { font-size: 2rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.4rem; }
+a { color: var(--accent-blue); text-decoration: none; transition: color var(--transition); }
+a:hover { text-decoration: underline; }
+strong { color: var(--text-heading); font-weight: 700; }
+
+.section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: none; }
+.section-label { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-teal); background: rgba(45,212,191,0.1); border: 1px solid rgba(45,212,191,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.section-title { font-size: 2rem; margin-bottom: 12px; }
+.section-desc { color: var(--text-secondary); font-size: 1.05rem; max-width: 700px; margin-bottom: 40px; }
+
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+.badge-teal { color: var(--accent-teal); background: rgba(45,212,191,0.12); border: 1px solid rgba(45,212,191,0.3); }
+.badge-green { color: var(--accent-green); background: rgba(126,231,135,0.12); border: 1px solid rgba(126,231,135,0.3); }
+.badge-blue { color: var(--accent-blue); background: rgba(88,166,255,0.12); border: 1px solid rgba(88,166,255,0.3); }
+.badge-orange { color: var(--accent-orange); background: rgba(240,136,62,0.12); border: 1px solid rgba(240,136,62,0.3); }
+.badge-red { color: var(--accent-red); background: rgba(248,81,73,0.12); border: 1px solid rgba(248,81,73,0.3); }
+.badge-purple { color: var(--accent-purple); background: rgba(188,140,255,0.12); border: 1px solid rgba(188,140,255,0.3); }
+
+/* Tables */
+.data-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+.data-table th { background: var(--bg-tertiary); color: var(--accent-teal); font-weight: 600; padding: 12px 16px; text-align: left; border: 1px solid var(--border); font-size: 13px; white-space: nowrap; }
+.data-table td { padding: 10px 16px; border: 1px solid var(--border); vertical-align: top; }
+.data-table tr:hover td { background: var(--bg-card-hover); }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .center { text-align: center; }
+.data-table .highlight { color: var(--accent-teal); font-weight: 600; }
+.data-table .rank-1 { color: var(--accent-gold); font-weight: 700; }
+.data-table .rank-2 { color: #C0C0C0; font-weight: 600; }
+.data-table .rank-3 { color: #CD7F32; font-weight: 600; }
+
+/* Cards Grid */
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 32px 0; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; transition: all var(--transition); }
+.card:hover { border-color: var(--accent-teal); box-shadow: 0 0 20px rgba(45,212,191,0.1); transform: translateY(-2px); }
+.card-icon { font-size: 2rem; margin-bottom: 12px; }
+.card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Spec Items */
+.spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+.spec-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+.spec-label { color: var(--text-secondary); font-size: 0.9rem; }
+.spec-value { color: var(--accent-teal); font-weight: 600; font-size: 0.95rem; }
+
+/* Crop Card */
+.crop-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; margin-bottom: 24px; transition: all var(--transition); }
+.crop-card:hover { border-color: var(--accent-teal); box-shadow: 0 0 16px rgba(45,212,191,0.08); }
+.crop-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+.crop-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.difficulty { color: var(--accent-gold); font-size: 0.85rem; letter-spacing: 2px; }
+.best-for { display: inline-block; font-size: 0.8rem; color: var(--accent-teal); background: rgba(45,212,191,0.08); border: 1px solid rgba(45,212,191,0.2); padding: 3px 10px; border-radius: 12px; margin-top: 8px; }
+.crop-detail { margin-top: 16px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8; }
+
+/* Callout */
+.callout { background: linear-gradient(135deg, rgba(45,212,191,0.08), rgba(88,166,255,0.06)); border: 1px solid rgba(45,212,191,0.3); border-left: 4px solid var(--accent-teal); border-radius: var(--radius-sm); padding: 20px 24px; margin: 32px 0; }
+.callout p { color: var(--text-primary); font-size: 0.95rem; }
+.callout strong { color: var(--accent-teal); }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 40px; }
+.timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--accent-teal), var(--accent-blue), var(--accent-purple)); }
+.timeline-item { position: relative; margin-bottom: 40px; }
+.timeline-dot { position: absolute; left: -33px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; }
+.timeline-dot.teal { border-color: var(--accent-teal); background: rgba(45,212,191,0.3); }
+.timeline-dot.blue { border-color: var(--accent-blue); background: rgba(88,166,255,0.3); }
+.timeline-dot.green { border-color: var(--accent-green); background: rgba(126,231,135,0.3); }
+.timeline-dot.purple { border-color: var(--accent-purple); background: rgba(188,140,255,0.3); }
+.timeline-date { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 4px; }
+.timeline-title { color: var(--text-heading); font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+.timeline-desc { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Hero stat badges */
+.hero-stats { display: flex; gap: 16px; margin-top: 24px; justify-content: center; flex-wrap: wrap; }
+.hero-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 20px; text-align: center; min-width: 130px; }
+.hero-stat-num { font-size: 1.6rem; font-weight: 800; color: var(--accent-teal); display: block; }
+.hero-stat-label { font-size: 0.8rem; color: var(--text-secondary); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .section { padding: 48px 0; }
+  .data-table { font-size: 12px; }
+  .data-table th, .data-table td { padding: 8px 10px; }
+  .hero-stats { gap: 10px; }
+  .hero-stat { min-width: 100px; padding: 10px 14px; }
+  .hero-stat-num { font-size: 1.3rem; }
+}
+
+/* Lang switcher */
+.lang-bar { position: fixed; top: 12px; right: 16px; display: flex; gap: 8px; z-index: 100; }
+.lang-bar a { color: var(--text-secondary); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-secondary); transition: all var(--transition); text-decoration: none; }
+.lang-bar a:hover, .lang-bar a.active { color: var(--accent-teal); border-color: var(--accent-teal); }
+
+/* Back link */
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px; transition: color var(--transition); text-decoration: none; }
+.back-link:hover { color: var(--accent-teal); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="lang-bar">
+  <a href="/indoor-farm-guide.html" class="active">KO</a>
+  <a href="/indoor-farm-guide-en.html">EN</a>
+  <a href="/indoor-farm-guide-zh.html">ZH</a>
+  <a href="/indoor-farm-guide-hi.html">HI</a>
+</div>
+
+<div style="min-height:100vh; display:flex; flex-direction:column;">
+<main class="container" style="flex:1;">
+
+<!-- ============================================================
+     0. HERO
+     ============================================================ -->
+<section class="section" style="text-align:center; padding-top:60px;">
+  <a href="/" class="back-link" style="justify-content:center;">← sy-baek.shop</a>
+  <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;">
+    <span class="badge badge-teal">CROP GUIDE</span>
+    <span class="badge badge-blue">HYDROPONICS</span>
+    <span class="badge badge-green">LED FARMING</span>
+  </div>
+  <h1 style="background:linear-gradient(135deg, var(--accent-teal), var(--accent-blue)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Smart Indoor Farm Guide</h1>
+  <p style="color:var(--text-secondary); font-size:1.15rem; max-width:650px; margin:16px auto 0;">LED 식물공장 + 수경재배 환경에서 검증된 작물별 수익성, 재배 조건, 시장 분석 종합 가이드</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="hero-stat-num">7</span><span class="hero-stat-label">작물 프로파일</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">4</span><span class="hero-stat-label">수경재배 방식</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">25%+</span><span class="hero-stat-label">시장 CAGR</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">2030</span><span class="hero-stat-label">200억$ 전망</span></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     1. WHY INDOOR FARMING
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Background</span>
+    <h2 class="section-title">왜 실내농업인가</h2>
+    <p class="section-desc">기후변화, 도시화, 식량안보 위기 속에서 실내농업(Indoor Farming)은 차세대 농업의 핵심 솔루션으로 부상하고 있습니다.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🌡️</div>
+        <h3>기후 독립</h3>
+        <p>이상기후·폭염·폭우와 무관하게 <strong>365일 안정 생산</strong>. 온도·습도·CO2를 정밀 제어하여 작물 품질 균일화. 노지 대비 생산성 10~40배.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏙️</div>
+        <h3>도시 근접 (제로마일)</h3>
+        <p>소비지 인근에서 생산하여 <strong>물류비 80% 절감</strong>. 수확 후 2시간 내 배송 가능. 탄소 발자국 최소화로 ESG 경영 트렌드 부합.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>자동 제어 (IoT + AI)</h3>
+        <p>센서 기반 환경 자동 제어로 <strong>인건비 70% 절감</strong>. 데이터 축적으로 최적 재배 레시피 도출. 1인 운영 가능한 소규모 팜.</p>
+      </div>
+    </div>
+
+    <!-- 비교표 -->
+    <h3 style="color:var(--accent-teal); margin:40px 0 16px;">재배 환경 비교</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>항목</th><th>실내 식물공장</th><th>유리온실</th><th>노지 재배</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>단위면적 생산성</strong></td><td class="highlight">10~40배</td><td>3~5배</td><td>1배 (기준)</td></tr>
+        <tr><td><strong>기후 의존도</strong></td><td class="highlight">없음</td><td>부분 의존</td><td>완전 의존</td></tr>
+        <tr><td><strong>물 사용량</strong></td><td class="highlight">90~95% 절감</td><td>50~70% 절감</td><td>100% (기준)</td></tr>
+        <tr><td><strong>농약 사용</strong></td><td class="highlight">무농약</td><td>저농약</td><td>일반 사용</td></tr>
+        <tr><td><strong>연간 회전수</strong></td><td class="highlight">6~52회</td><td>3~8회</td><td>1~3회</td></tr>
+        <tr><td><strong>초기 투자비</strong></td><td style="color:var(--accent-orange);">높음</td><td>중간</td><td>낮음</td></tr>
+        <tr><td><strong>전기료</strong></td><td style="color:var(--accent-orange);">높음 (LED)</td><td>중간</td><td>없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+     2. CROP PROFILES
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Crop Profiles</span>
+    <h2 class="section-title">작물 프로파일 7선</h2>
+    <p class="section-desc">실내 수경재배 환경에서 상업적으로 검증된 7대 작물의 수익성, 재배 조건, 시장성을 분석합니다.</p>
+
+    <!-- 1. 마이크로그린 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-green); margin:0;">1. 마이크로그린 (Microgreens)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">난이도 ★☆☆☆☆</span>
+            <span class="best-for">초보 창업자 추천</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-green">m²당 매출 1위</span>
+          <span class="badge badge-blue">초고속 회전</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">재배주기</span><span class="spec-value">7~14일</span></div>
+        <div class="spec-item"><span class="spec-label">연간 회전</span><span class="spec-value">26~52회</span></div>
+        <div class="spec-item"><span class="spec-label">m²당 연매출</span><span class="spec-value" style="color:var(--accent-gold);">450~1,950만원</span></div>
+        <div class="spec-item"><span class="spec-label">투자회수</span><span class="spec-value">2~4개월</span></div>
+        <div class="spec-item"><span class="spec-label">재배방식</span><span class="spec-value">트레이 + 코코넛 코이어</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">200~400 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">대표 품종</strong>: 해바라기, 무순, 브로콜리, 완두, 적양배추, 겨자<br>
+        <strong style="color:var(--text-heading);">판매처</strong>: 고급 레스토랑·호텔 B2B, 건강식품 온라인몰, 로컬 마켓, 샐러드 전문점<br>
+        <strong style="color:var(--text-heading);">시장 동향</strong>: 미국 마이크로그린 시장 연 12% 성장 (2024~2030). 국내 프리미엄 샐러드 시장 확대. 100g당 소매가 5,000~15,000원. 해바라기 마이크로그린이 가장 인기가 높고 단가도 높음.<br>
+        <strong style="color:var(--text-heading);">핵심 장점</strong>: 기술 장벽이 가장 낮고, 투자 회수가 가장 빠름. 소규모(1평)로 시작해 검증 후 확장 가능.<br>
+        <strong style="color:var(--accent-red);">리스크</strong>: 진입 장벽이 낮아 경쟁 과열 가능. 유통기한 짧음(3~5일). 여름철 곰팡이 관리 필수.
+      </div>
+    </div>
+
+    <!-- 2. 베이비리프 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-blue); margin:0;">2. 베이비리프 (Baby Leaf)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">난이도 ★★☆☆☆</span>
+            <span class="best-for">B2B 대량 납품형</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-blue">안정 수요</span>
+          <span class="badge badge-green">대량 납품</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">재배주기</span><span class="spec-value">21~35일</span></div>
+        <div class="spec-item"><span class="spec-label">연간 회전</span><span class="spec-value">10~17회</span></div>
+        <div class="spec-item"><span class="spec-label">m²당 연매출</span><span class="spec-value" style="color:var(--accent-gold);">260~1,040만원</span></div>
+        <div class="spec-item"><span class="spec-label">투자회수</span><span class="spec-value">6~12개월</span></div>
+        <div class="spec-item"><span class="spec-label">재배방식</span><span class="spec-value">NFT / DWC 수경재배</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">200~350 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">대표 품종</strong>: 로메인, 루꼴라, 적겨자, 비타민, 청경채, 적치커리<br>
+        <strong style="color:var(--text-heading);">판매처</strong>: 급식업체, 편의점 샐러드, 대형마트 PB, 샐러드 프랜차이즈<br>
+        <strong style="color:var(--text-heading);">시장 동향</strong>: 편의점 샐러드 시장 연 20%+ 성장. 농협·CJ·풀무원 등 대기업 계약 재배 증가. kg당 도매 8,000~15,000원, 소매 20,000~35,000원.<br>
+        <strong style="color:var(--text-heading);">핵심 장점</strong>: 대량 납품 계약으로 안정적 수익. NFT 수경재배 시 물 사용량 기존 대비 90% 절감.<br>
+        <strong style="color:var(--accent-red);">리스크</strong>: 대기업 계약 의존도 높으면 단가 협상력 약화. 노지 샐러드 공급 시즌(봄·가을)에 가격 경쟁.
+      </div>
+    </div>
+
+    <!-- 3. 노루궁뎅이버섯 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-purple); margin:0;">3. 노루궁뎅이버섯 (Lion's Mane)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">난이도 ★★☆☆☆</span>
+            <span class="best-for">저전력 고수익형</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-purple">뇌건강 슈퍼푸드</span>
+          <span class="badge badge-orange">LED 불필요</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">재배주기</span><span class="spec-value">30~45일</span></div>
+        <div class="spec-item"><span class="spec-label">연간 회전</span><span class="spec-value">8~10회</span></div>
+        <div class="spec-item"><span class="spec-label">m²당 연매출</span><span class="spec-value" style="color:var(--accent-gold);">200~400만원</span></div>
+        <div class="spec-item"><span class="spec-label">투자회수</span><span class="spec-value">3~6개월</span></div>
+        <div class="spec-item"><span class="spec-label">재배방식</span><span class="spec-value">배지 재배 (암실~약광)</span></div>
+        <div class="spec-item"><span class="spec-label">온습도</span><span class="spec-value">15~20°C / 85~95%</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">특징</strong>: LED 조명 비용이 들지 않아 전기료 대폭 절감. 암실 또는 극약광(50 lux 이하)에서 재배.<br>
+        <strong style="color:var(--text-heading);">판매처</strong>: 건강기능식품 업체, 고급 식재료, 한방 약재상, 온라인 건강식품몰<br>
+        <strong style="color:var(--text-heading);">시장 동향</strong>: 글로벌 노루궁뎅이 시장 연 8.5% 성장 (2024~2030). NGF(신경성장인자) 촉진 효과로 치매 예방 소재 주목. 국내 생버섯 kg당 15,000~25,000원, 건조 100g당 30,000~50,000원.<br>
+        <strong style="color:var(--text-heading);">핵심 장점</strong>: LED 전기료 제로, 고습도 환경만 유지하면 되므로 기존 새싹인삼 시설과 환경이 유사하여 복합재배에 최적.<br>
+        <strong style="color:var(--accent-red);">리스크</strong>: 습도 관리 실패 시 잡균 오염. 배지 품질에 따라 수율 편차 큼. 생버섯 유통기한 5~7일.
+      </div>
+    </div>
+
+    <!-- 4. 바질/허브 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-orange); margin:0;">4. 바질 / 허브류 (Basil &amp; Herbs)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">난이도 ★★☆☆☆</span>
+            <span class="best-for">호텔/레스토랑 B2B</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-orange">B2B 수요</span>
+          <span class="badge badge-green">연중 생산</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">재배주기</span><span class="spec-value">30~45일</span></div>
+        <div class="spec-item"><span class="spec-label">연간 회전</span><span class="spec-value">8~10회</span></div>
+        <div class="spec-item"><span class="spec-label">m²당 연매출</span><span class="spec-value" style="color:var(--accent-gold);">65~390만원</span></div>
+        <div class="spec-item"><span class="spec-label">투자회수</span><span class="spec-value">6~12개월</span></div>
+        <div class="spec-item"><span class="spec-label">재배방식</span><span class="spec-value">DWC / NFT 수경재배</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">250~400 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">대표 품종</strong>: 스위트 바질, 타이 바질, 페퍼민트, 스피어민트, 딜, 차이브, 이탈리안 파슬리<br>
+        <strong style="color:var(--text-heading);">판매처</strong>: 호텔·레스토랑 B2B, 칵테일바, 식품 가공업체, 프리미엄 마트<br>
+        <strong style="color:var(--text-heading);">시장 동향</strong>: 국내 허브 수입 의존도 80%+. 신선 허브 국산화 수요 증가. 바질 소매 50g 3,000~5,000원. 연중 균일 품질 납품이 핵심 경쟁력.<br>
+        <strong style="color:var(--text-heading);">핵심 장점</strong>: 수경재배 적합도 최상. 호텔/레스토랑 정기 계약 시 안정 매출. 겨울철 노지 공급 불가 시즌에 프리미엄.<br>
+        <strong style="color:var(--accent-red);">리스크</strong>: 소규모 시 단가 대비 물류비 부담. 대규모 수경재배 기업(팜에이트 등)과 경쟁.
+      </div>
+    </div>
+
+    <!-- 5. 식용꽃 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-red); margin:0;">5. 식용꽃 (Edible Flowers)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">난이도 ★★★★☆</span>
+            <span class="best-for">디저트/웨딩 특화</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-red">고부가가치</span>
+          <span class="badge badge-purple">기술 장벽 높음</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">재배주기</span><span class="spec-value">30~60일</span></div>
+        <div class="spec-item"><span class="spec-label">연간 회전</span><span class="spec-value">6~9회</span></div>
+        <div class="spec-item"><span class="spec-label">m²당 연매출</span><span class="spec-value" style="color:var(--accent-gold);">65~390만원</span></div>
+        <div class="spec-item"><span class="spec-label">투자회수</span><span class="spec-value">12~24개월</span></div>
+        <div class="spec-item"><span class="spec-label">재배방식</span><span class="spec-value">배지 + LED (높은 광량)</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">300~500 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">대표 품종</strong>: 비올라, 팬지, 한련화(나스터시움), 보리지, 캘린듈라, 장미 꽃잎<br>
+        <strong style="color:var(--text-heading);">판매처</strong>: 디저트 카페, 파인다이닝, 웨딩/이벤트, 식품 데코레이션 업체<br>
+        <strong style="color:var(--text-heading);">시장 동향</strong>: 인스타그램 시대 디저트 장식 수요 폭발. 개화 시점 조절이 핵심 기술. 비올라 팩(20송이) 소매 5,000~8,000원. 연중 안정 공급하는 업체가 극소수라 프리미엄 가격 유지.<br>
+        <strong style="color:var(--accent-red);">리스크</strong>: 광량 요구가 높아 전기료 부담. 개화 타이밍 제어 난이도 최상급. 농약 절대 불가(식용). 유통기한 1~3일.
+      </div>
+    </div>
+
+    <!-- 6. 딸기 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-red); margin:0;">6. 딸기 (Strawberry)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">난이도 ★★★☆☆</span>
+            <span class="best-for">체험농장 + 직판</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-red">체험농장</span>
+          <span class="badge badge-orange">장기 투자</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">첫 수확</span><span class="spec-value">정식 후 40~60일</span></div>
+        <div class="spec-item"><span class="spec-label">수확 기간</span><span class="spec-value">연속 4~6개월</span></div>
+        <div class="spec-item"><span class="spec-label">m²당 연매출</span><span class="spec-value" style="color:var(--accent-gold);">195~390만원</span></div>
+        <div class="spec-item"><span class="spec-label">투자회수</span><span class="spec-value">3~5년</span></div>
+        <div class="spec-item"><span class="spec-label">재배방식</span><span class="spec-value">고설 수경 (코코피트)</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">300~500 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">대표 품종</strong>: 설향, 금실, 비타베리, 킹스베리, 알비온(사계성)<br>
+        <strong style="color:var(--text-heading);">판매처</strong>: 체험농장 직판, 온라인 직거래, 디저트 카페, 대형마트<br>
+        <strong style="color:var(--text-heading);">시장 동향</strong>: 국내 딸기 시장 1.2조원. 체험농장 수입이 직판 대비 2~3배. 여름 딸기(사계성) 비수기 프리미엄. 500g 팩 소매 8,000~15,000원(겨울), 15,000~25,000원(여름).<br>
+        <strong style="color:var(--accent-red);">리스크</strong>: 초기 시설비 높음(고설 베드, 냉난방). 광요구량이 높아 LED 전기료 부담. 병해충 관리 필수. 투자 회수 기간이 김.
+      </div>
+    </div>
+
+    <!-- 7. 새싹인삼 -->
+    <div class="crop-card" style="border: 2px solid var(--accent-green);">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-green); margin:0;">7. 새싹인삼 (Ginseng Sprouts)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">난이도 ★★★☆☆</span>
+            <span class="best-for">한국 특화 프리미엄</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-green">본 프로젝트</span>
+          <span class="badge badge-orange">한국 특화</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">재배주기</span><span class="spec-value">45~60일</span></div>
+        <div class="spec-item"><span class="spec-label">연간 회전</span><span class="spec-value">5~6회</span></div>
+        <div class="spec-item"><span class="spec-label">m²당 연매출</span><span class="spec-value" style="color:var(--accent-gold);">150~350만원</span></div>
+        <div class="spec-item"><span class="spec-label">투자회수</span><span class="spec-value">6~12개월</span></div>
+        <div class="spec-item"><span class="spec-label">재배방식</span><span class="spec-value">배지 재배 (펄라이트/버미큘라이트)</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">50~120 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">특징</strong>: 음지식물이라 LED 전기료가 타 작물 대비 1/3~1/5 수준. 사포닌 함량이 6년근 인삼의 3~5배.<br>
+        <strong style="color:var(--text-heading);">판매처</strong>: 온라인 직판(네이버 스마트스토어, 쿠팡), 한방 약재상, 건강원, 백화점 식품관<br>
+        <strong style="color:var(--text-heading);">시장 동향</strong>: 새싹삼 100뿌리 소매 28,500~71,000원(등급별). 2년근 프리미엄 2배+. 건강기능식품 트렌드로 수요 증가. 전남 장성·금산 산지 직송 인기.<br>
+        <strong style="color:var(--text-heading);">핵심 장점</strong>: 한국 특화 프리미엄 작물. 순이익률 50~70%. 종근(1년근) 확보가 핵심 — 전남 장성 종묘장 거래.<br>
+        <strong style="color:var(--accent-red);">리스크</strong>: 종근 수급이 계절 한정(11~3월). 고습도 유지 실패 시 뿌리 부패. 6년근 대비 인지도 낮음.
+      </div>
+      <p style="margin-top:16px; text-align:center;">
+        <a href="/smart-ginseng-grower.html" style="color:var(--accent-green); font-weight:600; font-size:0.95rem;">Smart Ginseng Grower v4 프로젝트 보기 →</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. CROP COMPARISON DASHBOARD
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Comparison</span>
+    <h2 class="section-title">작물 수익성 비교</h2>
+    <p class="section-desc">7개 작물의 핵심 지표를 한눈에 비교합니다. m²당 연매출 기준 내림차순 정렬.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>순위</th>
+          <th>작물</th>
+          <th>재배주기</th>
+          <th>연간 회전</th>
+          <th>m²당 연매출</th>
+          <th>투자회수</th>
+          <th>PPFD</th>
+          <th>난이도</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center rank-1">1</td><td><strong>마이크로그린</strong></td><td>7~14일</td><td>26~52회</td><td class="rank-1">450~1,950만</td><td>2~4개월</td><td>200~400</td><td>★☆☆☆☆</td></tr>
+        <tr><td class="center rank-2">2</td><td><strong>베이비리프</strong></td><td>21~35일</td><td>10~17회</td><td class="rank-2">260~1,040만</td><td>6~12개월</td><td>200~350</td><td>★★☆☆☆</td></tr>
+        <tr><td class="center rank-3">3</td><td><strong>노루궁뎅이버섯</strong></td><td>30~45일</td><td>8~10회</td><td class="rank-3">200~400만</td><td>3~6개월</td><td>불필요</td><td>★★☆☆☆</td></tr>
+        <tr><td class="center">4</td><td><strong>바질/허브</strong></td><td>30~45일</td><td>8~10회</td><td>65~390만</td><td>6~12개월</td><td>250~400</td><td>★★☆☆☆</td></tr>
+        <tr><td class="center">5</td><td><strong>딸기</strong></td><td>연속 4~6개월</td><td>1~2회</td><td>195~390만</td><td>3~5년</td><td>300~500</td><td>★★★☆☆</td></tr>
+        <tr><td class="center">6</td><td><strong>새싹인삼</strong></td><td>45~60일</td><td>5~6회</td><td>150~350만</td><td>6~12개월</td><td>50~120</td><td>★★★☆☆</td></tr>
+        <tr><td class="center">7</td><td><strong>식용꽃</strong></td><td>30~60일</td><td>6~9회</td><td>65~390만</td><td>12~24개월</td><td>300~500</td><td>★★★★☆</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>핵심 인사이트:</strong> 마이크로그린은 m²당 매출과 투자 회수 속도 모두 압도적 1위입니다. 다만 유통기한이 짧아 판로 확보가 선행되어야 합니다. 노루궁뎅이버섯은 LED가 불필요하여 전기료 부담이 가장 적고, 새싹인삼은 PPFD 요구량이 최저(50~120)라 LED 전기료가 타 작물의 1/3~1/5 수준입니다. <strong>초보 창업자에게는 마이크로그린 → 베이비리프 순서를 권장</strong>합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. HYDROPONICS METHODS
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Methods</span>
+    <h2 class="section-title">수경재배 방식 비교</h2>
+    <p class="section-desc">실내 농업에서 사용되는 4가지 주요 수경재배(Hydroponics) 방식의 원리, 장단점, 적합 작물을 비교합니다.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>방식</th><th>원리</th><th>적합 작물</th><th>장점</th><th>단점</th><th>초기비</th><th>난이도</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>NFT</strong><br><span style="font-size:11px; color:var(--text-secondary);">Nutrient Film Technique</span></td>
+          <td>얕은 양액 흐름<br>(경사 채널)</td>
+          <td>베이비리프, 바질, 허브, 상추</td>
+          <td>물 90% 절감, 자동화 용이, 근권 산소 풍부</td>
+          <td>펌프 고장 시 즉사, 채널 청소 필수</td>
+          <td style="color:var(--accent-orange);">중~높음</td>
+          <td>★★★</td>
+        </tr>
+        <tr>
+          <td><strong>DWC</strong><br><span style="font-size:11px; color:var(--text-secondary);">Deep Water Culture</span></td>
+          <td>양액에 뿌리 침지<br>(에어스톤 산소 공급)</td>
+          <td>바질, 상추, 허브류, 케일</td>
+          <td>구조 단순, 저비용, DIY 가능</td>
+          <td>산소 공급 필수(에어펌프), 병원균 전파 빠름</td>
+          <td style="color:var(--accent-green);">낮음</td>
+          <td>★★</td>
+        </tr>
+        <tr>
+          <td><strong>에어로포닉스</strong><br><span style="font-size:11px; color:var(--text-secondary);">Aeroponics</span></td>
+          <td>양액 미스트 분사<br>(공중 뿌리)</td>
+          <td>딸기, 잎채소, 새싹인삼, 감자</td>
+          <td>산소 공급 최고, 생장 속도 빠름, 물 절감 극대</td>
+          <td>노즐 막힘, 기술 장벽 높음, 정전 시 치명</td>
+          <td style="color:var(--accent-red);">높음</td>
+          <td>★★★★</td>
+        </tr>
+        <tr>
+          <td><strong>배지 재배</strong><br><span style="font-size:11px; color:var(--text-secondary);">Substrate Culture</span></td>
+          <td>코코피트/펄라이트<br>에 점적 관수</td>
+          <td>새싹인삼, 딸기, 마이크로그린, 버섯</td>
+          <td>안정적, 초보 접근 쉬움, 뿌리 지지력 좋음</td>
+          <td>배지 교체 비용, 폐기물 발생, 병원균 잔류</td>
+          <td style="color:var(--accent-green);">낮음</td>
+          <td>★★</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>추천:</strong> 초보자는 <strong>DWC</strong>(구조 단순, 저비용) 또는 <strong>배지 재배</strong>(안정적)로 시작하세요. NFT는 상업 규모에서 효율이 좋고, 에어로포닉스는 기술력이 확보된 후 도전을 권장합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. LED LIGHTING GUIDE
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">LED Lighting</span>
+    <h2 class="section-title">LED 광원 가이드</h2>
+    <p class="section-desc">작물별 최적 LED 스펙트럼과 광량(PPFD) 설정은 수확량과 품질을 좌우하는 핵심 요소입니다.</p>
+
+    <div class="card-grid">
+      <div class="card" style="border-top: 3px solid #ff4444;">
+        <div class="card-icon">🔴</div>
+        <h3 style="color:#ff6666;">적색 660nm</h3>
+        <p>광합성 효율 최대 파장. 엽록소 a의 흡수 피크. 엽면적 확대와 과실 발달 촉진. 전체 스펙트럼의 <strong>40~60%</strong> 권장.</p>
+      </div>
+      <div class="card" style="border-top: 3px solid #4488ff;">
+        <div class="card-icon">🔵</div>
+        <h3 style="color:#6699ff;">청색 450nm</h3>
+        <p>식물 형태 제어(도장 억제). 기공 개폐 조절. 엽록소 b 흡수 피크. 바질·허브류는 청색 비율 높이면 향미 강화. 전체의 <strong>20~30%</strong>.</p>
+      </div>
+      <div class="card" style="border-top: 3px solid #cc4488;">
+        <div class="card-icon">🟣</div>
+        <h3 style="color:#dd66aa;">원적외선 730nm</h3>
+        <p>피토크롬 전환 유도, 개화 촉진, 줄기 신장. 새싹인삼·딸기에 5~10% 추가 시 수확량 15~20% 증가 보고. Emerson 효과.</p>
+      </div>
+    </div>
+
+    <h3 style="color:var(--accent-teal); margin:40px 0 16px;">작물별 추천 스펙트럼 & PPFD</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>작물</th><th>적색 (R)</th><th>청색 (B)</th><th>백색 (W)</th><th>원적외 (FR)</th><th>PPFD 범위</th><th>일조 시간</th><th>DLI</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>마이크로그린</strong></td><td>40%</td><td>25%</td><td>30%</td><td>5%</td><td>200~400</td><td>12~16h</td><td>8~23</td></tr>
+        <tr><td><strong>베이비리프</strong></td><td>45%</td><td>25%</td><td>25%</td><td>5%</td><td>200~350</td><td>14~16h</td><td>10~20</td></tr>
+        <tr><td><strong>노루궁뎅이버섯</strong></td><td colspan="4" style="text-align:center; color:var(--text-secondary);">LED 불필요 (암실 또는 50 lux 이하)</td><td>-</td><td>-</td><td>-</td></tr>
+        <tr><td><strong>바질/허브</strong></td><td>35%</td><td>30%</td><td>30%</td><td>5%</td><td>250~400</td><td>14~18h</td><td>12~26</td></tr>
+        <tr><td><strong>식용꽃</strong></td><td>40%</td><td>25%</td><td>25%</td><td>10%</td><td>300~500</td><td>14~16h</td><td>15~29</td></tr>
+        <tr><td><strong>딸기</strong></td><td>45%</td><td>20%</td><td>25%</td><td>10%</td><td>300~500</td><td>14~16h</td><td>15~29</td></tr>
+        <tr><td><strong>새싹인삼</strong></td><td>40%</td><td>25%</td><td>30%</td><td>5%</td><td>50~120</td><td>12~14h</td><td>2~6</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>DLI(Daily Light Integral)</strong> = PPFD × 일조시간 × 3600 / 1,000,000 (mol/m²/day). 작물의 일일 총 광량 요구를 나타내는 지표입니다. 새싹인삼은 DLI 2~6으로 LED 전력 소비가 타 작물 대비 <strong>1/3~1/5 수준</strong>입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. MARKET TRENDS
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Market Trends</span>
+    <h2 class="section-title">실내재배 시장 전망 (2024~2030)</h2>
+    <p class="section-desc">글로벌 식물공장 시장은 연평균 25%+ 성장하며, 2030년까지 200억 달러 규모로 확대될 전망입니다.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>글로벌 식물공장 시장</h3>
+        <p>2024년 약 50억 달러 → 2030년 200억 달러 예상. CAGR 25%+. 일본·미국·네덜란드 주도. 한국은 정부 스마트팜 투자 확대로 빠르게 추격 중.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🥬</div>
+        <h3>로컬푸드 · 제로마일</h3>
+        <p>도심 내 생산·소비로 물류비 절감. 탄소 발자국 최소화. ESG 경영 트렌드에 부합. 대기업 스마트팜 투자 확대. 쿠팡·마켓컬리 로컬 농산물 코너 신설.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💊</div>
+        <h3>기능성 식품 수요</h3>
+        <p>노루궁뎅이(NGF), 새싹인삼(사포닌), 마이크로그린(항산화) 등 건강기능성 작물의 프리미엄 가격 형성 가속. 고령화 사회 진입으로 수요 폭증.</p>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:0;">
+      <div class="card">
+        <div class="card-icon">🏛️</div>
+        <h3>정부 지원 정책</h3>
+        <p>스마트팜 혁신밸리 4개소 운영 중(전북 김제, 경북 상주, 전남 고흥, 경남 밀양). 청년 스마트팜 창업 보육(최대 3년 임대료 무상). 시설 현대화 보조금 50~70%.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>기술 혁신</h3>
+        <p>AI 환경 제어(온도·습도·CO2·양액 자동 최적화). 자율 수확 로봇. 수직 다단 재배로 면적 효율 3~10배. LED 효율 매년 5~8% 향상으로 전기료 부담 감소.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌏</div>
+        <h3>수출 잠재력</h3>
+        <p>K-Food 열풍으로 인삼·딸기 수출 급증. 딸기 수출 2023년 6,400만 달러(역대 최고). 할랄 인증 실내재배 채소 중동 수출 시장 개척 중.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7. GETTING STARTED
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Roadmap</span>
+    <h2 class="section-title">실내농업 시작하기</h2>
+    <p class="section-desc">소규모 실내 팜을 시작하기 위한 4단계 로드맵입니다.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot teal"></div>
+        <div class="timeline-date">Step 1 · 2~4주</div>
+        <div class="timeline-title">시장 조사 & 작물 선정</div>
+        <div class="timeline-desc">지역 수요 분석, 경쟁 현황 파악, 판매 채널 사전 확보. 초보자는 마이크로그린 또는 베이비리프로 시작 권장. 소규모 시험 재배(1~2m²)로 감을 잡는 것이 핵심.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot blue"></div>
+        <div class="timeline-date">Step 2 · 4~8주</div>
+        <div class="timeline-title">시설 설계 & 장비 구매</div>
+        <div class="timeline-desc">재배 공간 확보(유휴 공간, 컨테이너, 지하실). LED 조명, 수경재배 시스템, 온습도 센서, 환기 시스템 구성. 정부 보조금(시설 현대화 50~70%) 활용 검토.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot green"></div>
+        <div class="timeline-date">Step 3 · 3~6개월</div>
+        <div class="timeline-title">시험 재배 & 데이터 수집</div>
+        <div class="timeline-desc">소규모 시험 재배로 최적 환경 조건 도출. 발아율, 생육 속도, 수확량 데이터 기록. 수확물 품질 평가 및 시식 피드백. 재배 레시피 고도화.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot purple"></div>
+        <div class="timeline-date">Step 4 · 6~12개월</div>
+        <div class="timeline-title">판매 채널 구축 & 확장</div>
+        <div class="timeline-desc">네이버 스마트스토어/쿠팡 입점, 로컬 레스토랑·호텔 B2B 계약, 농산물 직거래 장터 참여. 안정적 매출 확인 후 시설 확장. 복합재배(2~3종) 도입으로 리스크 분산.</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:48px;">
+      <p><strong>핵심 전략:</strong> "마이크로그린부터 시작하여 검증 후 확장"이 가장 안전한 전략입니다. 소규모(1~2m²) 투자 10~30만원으로 시작 → 판매 채널 확보 → 규모 확장 → 복합재배(마이크로그린 + 노루궁뎅이 + 새싹인삼)로 리스크 분산과 수익 극대화를 동시에 달성할 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer style="background:var(--bg-tertiary); border-top:1px solid var(--border); margin-top:auto; padding:32px 24px; text-align:center;">
+  <div style="font-size:12px; color:var(--text-secondary); line-height:1.8; margin-bottom:8px;">
+    <span style="color:#3fb950; font-weight:700;">승역원</span> · 대표 백유진 · 사업자등록번호 330-04-03191 · 업태 정보통신업<br>
+    경기도 시흥시 정왕현대2300번길 57 | ebaek2020@gmail.com | 010-3237-3855
+  </div>
+  <div style="font-size:12px; color:var(--text-secondary);">&copy; 2026 SY-BAEK. All rights reserved.</div>
+</footer>
+</div>
+</body>
+</html>

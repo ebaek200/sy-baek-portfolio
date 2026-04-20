@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Indoor Farm Guide — Indoor Hydroponics Crop Guide</title>
+<meta name="description" content="Comprehensive guide to 7 proven crops for LED plant factories and hydroponic environments: profitability comparison, cultivation methods, and market analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Smart Indoor Farm Guide — Master Stylesheet
+   Dark theme matching sy-baek.shop · Teal accent
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #21262d;
+  --bg-card: #1c2128;
+  --bg-card-hover: #242a33;
+  --border: #30363d;
+  --border-light: #3d444d;
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --text-heading: #e6edf3;
+  --text-bright: #f0f6fc;
+  --accent-teal: #2dd4bf;
+  --accent-teal-dim: #0d9488;
+  --accent-blue: #58a6ff;
+  --accent-green: #7ee787;
+  --accent-orange: #f0883e;
+  --accent-red: #f85149;
+  --accent-purple: #bc8cff;
+  --accent-yellow: #e3b341;
+  --accent-gold: #D4AF37;
+  --font-main: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-card-hover: 0 8px 24px rgba(0,0,0,0.4);
+  --transition: 0.25s ease;
+  --container-max: 1200px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; font-size: 16px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+h1, h2, h3, h4 { color: var(--text-heading); font-weight: 700; line-height: 1.3; }
+h1 { font-size: 2.8rem; letter-spacing: -0.02em; }
+h2 { font-size: 2rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.4rem; }
+a { color: var(--accent-blue); text-decoration: none; transition: color var(--transition); }
+a:hover { text-decoration: underline; }
+strong { color: var(--text-heading); font-weight: 700; }
+
+.section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: none; }
+.section-label { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-teal); background: rgba(45,212,191,0.1); border: 1px solid rgba(45,212,191,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.section-title { font-size: 2rem; margin-bottom: 12px; }
+.section-desc { color: var(--text-secondary); font-size: 1.05rem; max-width: 700px; margin-bottom: 40px; }
+
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+.badge-teal { color: var(--accent-teal); background: rgba(45,212,191,0.12); border: 1px solid rgba(45,212,191,0.3); }
+.badge-green { color: var(--accent-green); background: rgba(126,231,135,0.12); border: 1px solid rgba(126,231,135,0.3); }
+.badge-blue { color: var(--accent-blue); background: rgba(88,166,255,0.12); border: 1px solid rgba(88,166,255,0.3); }
+.badge-orange { color: var(--accent-orange); background: rgba(240,136,62,0.12); border: 1px solid rgba(240,136,62,0.3); }
+.badge-red { color: var(--accent-red); background: rgba(248,81,73,0.12); border: 1px solid rgba(248,81,73,0.3); }
+.badge-purple { color: var(--accent-purple); background: rgba(188,140,255,0.12); border: 1px solid rgba(188,140,255,0.3); }
+
+/* Tables */
+.data-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+.data-table th { background: var(--bg-tertiary); color: var(--accent-teal); font-weight: 600; padding: 12px 16px; text-align: left; border: 1px solid var(--border); font-size: 13px; white-space: nowrap; }
+.data-table td { padding: 10px 16px; border: 1px solid var(--border); vertical-align: top; }
+.data-table tr:hover td { background: var(--bg-card-hover); }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .center { text-align: center; }
+.data-table .highlight { color: var(--accent-teal); font-weight: 600; }
+.data-table .rank-1 { color: var(--accent-gold); font-weight: 700; }
+.data-table .rank-2 { color: #C0C0C0; font-weight: 600; }
+.data-table .rank-3 { color: #CD7F32; font-weight: 600; }
+
+/* Cards Grid */
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 32px 0; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; transition: all var(--transition); }
+.card:hover { border-color: var(--accent-teal); box-shadow: 0 0 20px rgba(45,212,191,0.1); transform: translateY(-2px); }
+.card-icon { font-size: 2rem; margin-bottom: 12px; }
+.card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Spec Items */
+.spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+.spec-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+.spec-label { color: var(--text-secondary); font-size: 0.9rem; }
+.spec-value { color: var(--accent-teal); font-weight: 600; font-size: 0.95rem; }
+
+/* Crop Card */
+.crop-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; margin-bottom: 24px; transition: all var(--transition); }
+.crop-card:hover { border-color: var(--accent-teal); box-shadow: 0 0 16px rgba(45,212,191,0.08); }
+.crop-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+.crop-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.difficulty { color: var(--accent-gold); font-size: 0.85rem; letter-spacing: 2px; }
+.best-for { display: inline-block; font-size: 0.8rem; color: var(--accent-teal); background: rgba(45,212,191,0.08); border: 1px solid rgba(45,212,191,0.2); padding: 3px 10px; border-radius: 12px; margin-top: 8px; }
+.crop-detail { margin-top: 16px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8; }
+
+/* Callout */
+.callout { background: linear-gradient(135deg, rgba(45,212,191,0.08), rgba(88,166,255,0.06)); border: 1px solid rgba(45,212,191,0.3); border-left: 4px solid var(--accent-teal); border-radius: var(--radius-sm); padding: 20px 24px; margin: 32px 0; }
+.callout p { color: var(--text-primary); font-size: 0.95rem; }
+.callout strong { color: var(--accent-teal); }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 40px; }
+.timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--accent-teal), var(--accent-blue), var(--accent-purple)); }
+.timeline-item { position: relative; margin-bottom: 40px; }
+.timeline-dot { position: absolute; left: -33px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; }
+.timeline-dot.teal { border-color: var(--accent-teal); background: rgba(45,212,191,0.3); }
+.timeline-dot.blue { border-color: var(--accent-blue); background: rgba(88,166,255,0.3); }
+.timeline-dot.green { border-color: var(--accent-green); background: rgba(126,231,135,0.3); }
+.timeline-dot.purple { border-color: var(--accent-purple); background: rgba(188,140,255,0.3); }
+.timeline-date { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 4px; }
+.timeline-title { color: var(--text-heading); font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+.timeline-desc { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Hero stat badges */
+.hero-stats { display: flex; gap: 16px; margin-top: 24px; justify-content: center; flex-wrap: wrap; }
+.hero-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 20px; text-align: center; min-width: 130px; }
+.hero-stat-num { font-size: 1.6rem; font-weight: 800; color: var(--accent-teal); display: block; }
+.hero-stat-label { font-size: 0.8rem; color: var(--text-secondary); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .section { padding: 48px 0; }
+  .data-table { font-size: 12px; }
+  .data-table th, .data-table td { padding: 8px 10px; }
+  .hero-stats { gap: 10px; }
+  .hero-stat { min-width: 100px; padding: 10px 14px; }
+  .hero-stat-num { font-size: 1.3rem; }
+}
+
+/* Lang switcher */
+.lang-bar { position: fixed; top: 12px; right: 16px; display: flex; gap: 8px; z-index: 100; }
+.lang-bar a { color: var(--text-secondary); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-secondary); transition: all var(--transition); text-decoration: none; }
+.lang-bar a:hover, .lang-bar a.active { color: var(--accent-teal); border-color: var(--accent-teal); }
+
+/* Back link */
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px; transition: color var(--transition); text-decoration: none; }
+.back-link:hover { color: var(--accent-teal); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="lang-bar">
+  <a href="/indoor-farm-guide.html">KO</a>
+  <a href="/indoor-farm-guide-en.html" class="active">EN</a>
+  <a href="/indoor-farm-guide-zh.html">ZH</a>
+  <a href="/indoor-farm-guide-hi.html">HI</a>
+</div>
+
+<div style="min-height:100vh; display:flex; flex-direction:column;">
+<main class="container" style="flex:1;">
+
+<!-- ============================================================
+     0. HERO
+     ============================================================ -->
+<section class="section" style="text-align:center; padding-top:60px;">
+  <a href="/" class="back-link" style="justify-content:center;">&larr; sy-baek.shop</a>
+  <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;">
+    <span class="badge badge-teal">CROP GUIDE</span>
+    <span class="badge badge-blue">HYDROPONICS</span>
+    <span class="badge badge-green">LED FARMING</span>
+  </div>
+  <h1 style="background:linear-gradient(135deg, var(--accent-teal), var(--accent-blue)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Smart Indoor Farm Guide</h1>
+  <p style="color:var(--text-secondary); font-size:1.15rem; max-width:650px; margin:16px auto 0;">A comprehensive guide to profitability, growing conditions, and market analysis for crops proven in LED plant factory and hydroponic environments</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="hero-stat-num">7</span><span class="hero-stat-label">Crop Profiles</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">4</span><span class="hero-stat-label">Hydroponic Methods</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">25%+</span><span class="hero-stat-label">Market CAGR</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">2030</span><span class="hero-stat-label">$20B Forecast</span></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     1. WHY INDOOR FARMING
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Background</span>
+    <h2 class="section-title">Why Indoor Farming</h2>
+    <p class="section-desc">Amid climate change, urbanization, and food security crises, indoor farming is emerging as a core solution for next-generation agriculture.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🌡️</div>
+        <h3>Climate Independent</h3>
+        <p>Stable <strong>year-round production</strong> regardless of extreme weather, heatwaves, or floods. Precise control of temperature, humidity, and CO2 ensures uniform crop quality. 10&ndash;40x productivity compared to open-field farming.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏙️</div>
+        <h3>Urban Proximity (Zero-Mile)</h3>
+        <p>Growing near consumers <strong>cuts logistics costs by 80%</strong>. Delivery within 2 hours of harvest. Minimized carbon footprint aligns with ESG management trends.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>Automated Control (IoT + AI)</h3>
+        <p>Sensor-based automated environment control <strong>reduces labor costs by 70%</strong>. Data accumulation enables optimal growing recipes. Small-scale farms operable by a single person.</p>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <h3 style="color:var(--accent-teal); margin:40px 0 16px;">Growing Environment Comparison</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>Category</th><th>Indoor Plant Factory</th><th>Glass Greenhouse</th><th>Open-Field</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Productivity per Area</strong></td><td class="highlight">10&ndash;40x</td><td>3&ndash;5x</td><td>1x (baseline)</td></tr>
+        <tr><td><strong>Climate Dependency</strong></td><td class="highlight">None</td><td>Partial</td><td>Full</td></tr>
+        <tr><td><strong>Water Usage</strong></td><td class="highlight">90&ndash;95% reduction</td><td>50&ndash;70% reduction</td><td>100% (baseline)</td></tr>
+        <tr><td><strong>Pesticide Use</strong></td><td class="highlight">Pesticide-free</td><td>Low pesticide</td><td>Standard use</td></tr>
+        <tr><td><strong>Annual Turns</strong></td><td class="highlight">6&ndash;52 cycles</td><td>3&ndash;8 cycles</td><td>1&ndash;3 cycles</td></tr>
+        <tr><td><strong>Initial Investment</strong></td><td style="color:var(--accent-orange);">High</td><td>Medium</td><td>Low</td></tr>
+        <tr><td><strong>Electricity Cost</strong></td><td style="color:var(--accent-orange);">High (LED)</td><td>Medium</td><td>None</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+     2. CROP PROFILES
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Crop Profiles</span>
+    <h2 class="section-title">Top 7 Crop Profiles</h2>
+    <p class="section-desc">We analyze the profitability, growing conditions, and market potential of 7 commercially proven crops for indoor hydroponic environments.</p>
+
+    <!-- 1. Microgreens -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-green); margin:0;">1. Microgreens</h3>
+          <div class="crop-meta">
+            <span class="difficulty">Difficulty ★☆☆☆☆</span>
+            <span class="best-for">Best For Beginners</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-green">Annual Rev/m² #1</span>
+          <span class="badge badge-blue">Ultra-Fast Turnover</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">Growth Cycle</span><span class="spec-value">7&ndash;14 days</span></div>
+        <div class="spec-item"><span class="spec-label">Annual Turns</span><span class="spec-value">26&ndash;52 cycles</span></div>
+        <div class="spec-item"><span class="spec-label">Annual Rev/m²</span><span class="spec-value" style="color:var(--accent-gold);">450~1,950만원</span></div>
+        <div class="spec-item"><span class="spec-label">Payback Period</span><span class="spec-value">2&ndash;4 months</span></div>
+        <div class="spec-item"><span class="spec-label">Method</span><span class="spec-value">Tray + Coconut Coir</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">200&ndash;400 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">Key Varieties</strong>: Sunflower, radish, broccoli, pea shoots, red cabbage, mustard<br>
+        <strong style="color:var(--text-heading);">Sales Channels</strong>: Fine dining &amp; hotel B2B, health food e-commerce, local markets, salad specialty shops<br>
+        <strong style="color:var(--text-heading);">Market Trends</strong>: The U.S. microgreens market is growing at 12% annually (2024&ndash;2030). Korea's premium salad market is expanding. Retail price 5,000~15,000원 per 100g. Sunflower microgreens are the most popular and command the highest prices.<br>
+        <strong style="color:var(--text-heading);">Key Advantage</strong>: Lowest technical barrier with the fastest payback period. Start small (1 pyeong/3.3m²) to validate before scaling up.<br>
+        <strong style="color:var(--accent-red);">Risk</strong>: Low entry barrier may lead to market saturation. Short shelf life (3&ndash;5 days). Mold management essential in summer.
+      </div>
+    </div>
+
+    <!-- 2. Baby Leaf -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-blue); margin:0;">2. Baby Leaf</h3>
+          <div class="crop-meta">
+            <span class="difficulty">Difficulty ★★☆☆☆</span>
+            <span class="best-for">Best For B2B Bulk Supply</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-blue">Stable Demand</span>
+          <span class="badge badge-green">Bulk Supply</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">Growth Cycle</span><span class="spec-value">21&ndash;35 days</span></div>
+        <div class="spec-item"><span class="spec-label">Annual Turns</span><span class="spec-value">10&ndash;17 cycles</span></div>
+        <div class="spec-item"><span class="spec-label">Annual Rev/m²</span><span class="spec-value" style="color:var(--accent-gold);">260~1,040만원</span></div>
+        <div class="spec-item"><span class="spec-label">Payback Period</span><span class="spec-value">6&ndash;12 months</span></div>
+        <div class="spec-item"><span class="spec-label">Method</span><span class="spec-value">NFT / DWC Hydroponics</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">200&ndash;350 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">Key Varieties</strong>: Romaine, arugula, red mustard, vitamin greens, bok choy, red chicory<br>
+        <strong style="color:var(--text-heading);">Sales Channels</strong>: Food service companies, convenience store salads, supermarket PB lines, salad franchises<br>
+        <strong style="color:var(--text-heading);">Market Trends</strong>: The convenience store salad market is growing 20%+ annually. Contract farming with major companies like Nonghyup, CJ, and 풀무원 (Pulmuone) is increasing. Wholesale 8,000~15,000원/kg, retail 20,000~35,000원/kg.<br>
+        <strong style="color:var(--text-heading);">Key Advantage</strong>: Stable revenue through bulk supply contracts. NFT hydroponics reduces water usage by 90% compared to conventional methods.<br>
+        <strong style="color:var(--accent-red);">Risk</strong>: Heavy dependence on corporate contracts weakens pricing power. Price competition from open-field salad supply during spring and autumn.
+      </div>
+    </div>
+
+    <!-- 3. Lion's Mane Mushroom -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-purple); margin:0;">3. Lion's Mane Mushroom</h3>
+          <div class="crop-meta">
+            <span class="difficulty">Difficulty ★★☆☆☆</span>
+            <span class="best-for">Best For Low-Power High-Profit</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-purple">Brain Health Superfood</span>
+          <span class="badge badge-orange">No LED Required</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">Growth Cycle</span><span class="spec-value">30&ndash;45 days</span></div>
+        <div class="spec-item"><span class="spec-label">Annual Turns</span><span class="spec-value">8&ndash;10 cycles</span></div>
+        <div class="spec-item"><span class="spec-label">Annual Rev/m²</span><span class="spec-value" style="color:var(--accent-gold);">200~400만원</span></div>
+        <div class="spec-item"><span class="spec-label">Payback Period</span><span class="spec-value">3&ndash;6 months</span></div>
+        <div class="spec-item"><span class="spec-label">Method</span><span class="spec-value">Substrate (dark to low-light)</span></div>
+        <div class="spec-item"><span class="spec-label">Temp / Humidity</span><span class="spec-value">15&ndash;20°C / 85&ndash;95%</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">Characteristics</strong>: No LED lighting costs, drastically reducing electricity expenses. Grown in darkness or very low light (under 50 lux).<br>
+        <strong style="color:var(--text-heading);">Sales Channels</strong>: Health supplement companies, premium food ingredients, herbal medicine shops, online health food stores<br>
+        <strong style="color:var(--text-heading);">Market Trends</strong>: The global lion's mane market is growing at 8.5% annually (2024&ndash;2030). Gaining attention as a dementia prevention ingredient due to its NGF (Nerve Growth Factor) stimulation. Fresh mushrooms 15,000~25,000원/kg, dried 30,000~50,000원 per 100g in Korea.<br>
+        <strong style="color:var(--text-heading);">Key Advantage</strong>: Zero LED electricity cost. Only requires high-humidity maintenance, making it ideal for co-cultivation with ginseng sprouts in similar environments.<br>
+        <strong style="color:var(--accent-red);">Risk</strong>: Contamination from mold when humidity control fails. Yield variance depends heavily on substrate quality. Fresh mushroom shelf life is 5&ndash;7 days.
+      </div>
+    </div>
+
+    <!-- 4. Basil & Herbs -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-orange); margin:0;">4. Basil &amp; Herbs</h3>
+          <div class="crop-meta">
+            <span class="difficulty">Difficulty ★★☆☆☆</span>
+            <span class="best-for">Best For Hotel/Restaurant B2B</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-orange">B2B Demand</span>
+          <span class="badge badge-green">Year-Round Production</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">Growth Cycle</span><span class="spec-value">30&ndash;45 days</span></div>
+        <div class="spec-item"><span class="spec-label">Annual Turns</span><span class="spec-value">8&ndash;10 cycles</span></div>
+        <div class="spec-item"><span class="spec-label">Annual Rev/m²</span><span class="spec-value" style="color:var(--accent-gold);">65~390만원</span></div>
+        <div class="spec-item"><span class="spec-label">Payback Period</span><span class="spec-value">6&ndash;12 months</span></div>
+        <div class="spec-item"><span class="spec-label">Method</span><span class="spec-value">DWC / NFT Hydroponics</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">250&ndash;400 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">Key Varieties</strong>: Sweet basil, Thai basil, peppermint, spearmint, dill, chives, Italian parsley<br>
+        <strong style="color:var(--text-heading);">Sales Channels</strong>: Hotel &amp; restaurant B2B, cocktail bars, food processing companies, premium supermarkets<br>
+        <strong style="color:var(--text-heading);">Market Trends</strong>: Korea imports 80%+ of its herbs. Demand for domestically grown fresh herbs is rising. Retail price 3,000~5,000원 per 50g of basil. Year-round uniform quality delivery is the key competitive advantage.<br>
+        <strong style="color:var(--text-heading);">Key Advantage</strong>: Highly suited for hydroponics. Regular hotel/restaurant contracts ensure stable revenue. Premium pricing during winter when open-field supply is unavailable.<br>
+        <strong style="color:var(--accent-red);">Risk</strong>: Logistics cost burden at small scale. Competition from large hydroponic companies (e.g., Farm8).
+      </div>
+    </div>
+
+    <!-- 5. Edible Flowers -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-red); margin:0;">5. Edible Flowers</h3>
+          <div class="crop-meta">
+            <span class="difficulty">Difficulty ★★★★☆</span>
+            <span class="best-for">Best For Desserts/Weddings</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-red">High Value-Added</span>
+          <span class="badge badge-purple">High Technical Barrier</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">Growth Cycle</span><span class="spec-value">30&ndash;60 days</span></div>
+        <div class="spec-item"><span class="spec-label">Annual Turns</span><span class="spec-value">6&ndash;9 cycles</span></div>
+        <div class="spec-item"><span class="spec-label">Annual Rev/m²</span><span class="spec-value" style="color:var(--accent-gold);">65~390만원</span></div>
+        <div class="spec-item"><span class="spec-label">Payback Period</span><span class="spec-value">12&ndash;24 months</span></div>
+        <div class="spec-item"><span class="spec-label">Method</span><span class="spec-value">Substrate + LED (high intensity)</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">300&ndash;500 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">Key Varieties</strong>: Viola, pansy, nasturtium, borage, calendula, rose petals<br>
+        <strong style="color:var(--text-heading);">Sales Channels</strong>: Dessert cafes, fine dining, weddings/events, food decoration companies<br>
+        <strong style="color:var(--text-heading);">Market Trends</strong>: In the Instagram era, demand for dessert garnishes has surged. Bloom timing control is the core technical skill. Viola packs (20 blooms) retail at 5,000~8,000원. Very few suppliers can provide year-round stable supply, maintaining premium pricing.<br>
+        <strong style="color:var(--accent-red);">Risk</strong>: High light requirements increase electricity costs. Bloom timing control is extremely difficult. Absolutely no pesticides allowed (edible). Shelf life only 1&ndash;3 days.
+      </div>
+    </div>
+
+    <!-- 6. Strawberry -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-red); margin:0;">6. Strawberry</h3>
+          <div class="crop-meta">
+            <span class="difficulty">Difficulty ★★★☆☆</span>
+            <span class="best-for">Best For Pick-Your-Own + Direct Sales</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-red">Pick-Your-Own Farm</span>
+          <span class="badge badge-orange">Long-Term Investment</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">First Harvest</span><span class="spec-value">40&ndash;60 days after planting</span></div>
+        <div class="spec-item"><span class="spec-label">Harvest Period</span><span class="spec-value">Continuous 4&ndash;6 months</span></div>
+        <div class="spec-item"><span class="spec-label">Annual Rev/m²</span><span class="spec-value" style="color:var(--accent-gold);">195~390만원</span></div>
+        <div class="spec-item"><span class="spec-label">Payback Period</span><span class="spec-value">3&ndash;5 years</span></div>
+        <div class="spec-item"><span class="spec-label">Method</span><span class="spec-value">Elevated Hydroponics (coco peat)</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">300&ndash;500 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">Key Varieties</strong>: Seolhyang, Geumsil, Vitaberry, King's Berry, Albion (everbearing)<br>
+        <strong style="color:var(--text-heading);">Sales Channels</strong>: Pick-your-own farm direct sales, online direct trade, dessert cafes, supermarkets<br>
+        <strong style="color:var(--text-heading);">Market Trends</strong>: Korea's strawberry market is worth 1.2 trillion won. Pick-your-own farm revenue is 2&ndash;3x higher than direct sales. Summer strawberries (everbearing) command off-season premium. 500g pack retail 8,000~15,000원 (winter), 15,000~25,000원 (summer).<br>
+        <strong style="color:var(--accent-red);">Risk</strong>: High initial facility cost (elevated beds, HVAC). High light requirements increase LED electricity costs. Pest management is essential. Long payback period.
+      </div>
+    </div>
+
+    <!-- 7. Ginseng Sprouts -->
+    <div class="crop-card" style="border: 2px solid var(--accent-green);">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-green); margin:0;">7. Ginseng Sprouts</h3>
+          <div class="crop-meta">
+            <span class="difficulty">Difficulty ★★★☆☆</span>
+            <span class="best-for">Best For Korea-Specialized Premium</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-green">Our Project</span>
+          <span class="badge badge-orange">Korea Specialized</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">Growth Cycle</span><span class="spec-value">45&ndash;60 days</span></div>
+        <div class="spec-item"><span class="spec-label">Annual Turns</span><span class="spec-value">5&ndash;6 cycles</span></div>
+        <div class="spec-item"><span class="spec-label">Annual Rev/m²</span><span class="spec-value" style="color:var(--accent-gold);">150~350만원</span></div>
+        <div class="spec-item"><span class="spec-label">Payback Period</span><span class="spec-value">6&ndash;12 months</span></div>
+        <div class="spec-item"><span class="spec-label">Method</span><span class="spec-value">Substrate (perlite/vermiculite)</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">50&ndash;120 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">Characteristics</strong>: As a shade-loving plant, LED electricity costs are only 1/3 to 1/5 of other crops. Saponin content is 3&ndash;5x that of 6-year-old ginseng roots.<br>
+        <strong style="color:var(--text-heading);">Sales Channels</strong>: Online direct sales (Naver Smart Store, 쿠팡 [Coupang]), herbal medicine shops, health food stores, department store food halls<br>
+        <strong style="color:var(--text-heading);">Market Trends</strong>: Retail price 28,500~71,000원 per 100 sprouts (by grade). 2-year-old sprouts command 2x+ premium. Growing demand from the health food trend. Direct shipments from Jangseong Jeonnam and Geumsan production areas are popular.<br>
+        <strong style="color:var(--text-heading);">Key Advantage</strong>: Korea-specialized premium crop. Net profit margin of 50&ndash;70%. Securing seedling roots (1-year-old) is key &mdash; sourced from nurseries in Jangseong, Jeonnam.<br>
+        <strong style="color:var(--accent-red);">Risk</strong>: Seedling root supply is seasonal (Nov&ndash;Mar). Root rot from humidity control failure. Lower brand recognition compared to 6-year-old ginseng.
+      </div>
+      <p style="margin-top:16px; text-align:center;">
+        <a href="/smart-ginseng-grower.html" style="color:var(--accent-green); font-weight:600; font-size:0.95rem;">View Smart Ginseng Grower v4 Project &rarr;</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. CROP COMPARISON DASHBOARD
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Comparison</span>
+    <h2 class="section-title">Crop Profitability Comparison</h2>
+    <p class="section-desc">Compare the key metrics of all 7 crops at a glance. Sorted by annual revenue per m² in descending order.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Crop</th>
+          <th>Growth Cycle</th>
+          <th>Annual Turns</th>
+          <th>Annual Rev/m²</th>
+          <th>Payback Period</th>
+          <th>PPFD</th>
+          <th>Difficulty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center rank-1">1</td><td><strong>Microgreens</strong></td><td>7&ndash;14 days</td><td>26&ndash;52 cycles</td><td class="rank-1">450~1,950만</td><td>2&ndash;4 months</td><td>200&ndash;400</td><td>★☆☆☆☆</td></tr>
+        <tr><td class="center rank-2">2</td><td><strong>Baby Leaf</strong></td><td>21&ndash;35 days</td><td>10&ndash;17 cycles</td><td class="rank-2">260~1,040만</td><td>6&ndash;12 months</td><td>200&ndash;350</td><td>★★☆☆☆</td></tr>
+        <tr><td class="center rank-3">3</td><td><strong>Lion's Mane</strong></td><td>30&ndash;45 days</td><td>8&ndash;10 cycles</td><td class="rank-3">200~400만</td><td>3&ndash;6 months</td><td>Not required</td><td>★★☆☆☆</td></tr>
+        <tr><td class="center">4</td><td><strong>Basil/Herbs</strong></td><td>30&ndash;45 days</td><td>8&ndash;10 cycles</td><td>65~390만</td><td>6&ndash;12 months</td><td>250&ndash;400</td><td>★★☆☆☆</td></tr>
+        <tr><td class="center">5</td><td><strong>Strawberry</strong></td><td>Continuous 4&ndash;6 months</td><td>1&ndash;2 cycles</td><td>195~390만</td><td>3&ndash;5 years</td><td>300&ndash;500</td><td>★★★☆☆</td></tr>
+        <tr><td class="center">6</td><td><strong>Ginseng Sprouts</strong></td><td>45&ndash;60 days</td><td>5&ndash;6 cycles</td><td>150~350만</td><td>6&ndash;12 months</td><td>50&ndash;120</td><td>★★★☆☆</td></tr>
+        <tr><td class="center">7</td><td><strong>Edible Flowers</strong></td><td>30&ndash;60 days</td><td>6&ndash;9 cycles</td><td>65~390만</td><td>12&ndash;24 months</td><td>300&ndash;500</td><td>★★★★☆</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>Key Insight:</strong> Microgreens dominate both in revenue per m² and payback speed. However, their short shelf life means sales channels must be secured first. Lion's mane mushroom has the lowest electricity burden since no LED is needed, and ginseng sprouts have the lowest PPFD requirement (50&ndash;120), keeping LED electricity costs at 1/3 to 1/5 of other crops. <strong>For beginners, we recommend starting with microgreens, then moving to baby leaf.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. HYDROPONICS METHODS
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Methods</span>
+    <h2 class="section-title">Hydroponic Methods Comparison</h2>
+    <p class="section-desc">Comparing the principles, pros &amp; cons, and suitable crops for the 4 major hydroponic methods used in indoor farming.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Method</th><th>Principle</th><th>Suitable Crops</th><th>Advantages</th><th>Disadvantages</th><th>Initial Cost</th><th>Difficulty</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>NFT</strong><br><span style="font-size:11px; color:var(--text-secondary);">Nutrient Film Technique</span></td>
+          <td>Shallow nutrient flow<br>(sloped channels)</td>
+          <td>Baby leaf, basil, herbs, lettuce</td>
+          <td>90% water savings, easy automation, ample root-zone oxygen</td>
+          <td>Crop death on pump failure, channel cleaning required</td>
+          <td style="color:var(--accent-orange);">Medium&ndash;High</td>
+          <td>★★★</td>
+        </tr>
+        <tr>
+          <td><strong>DWC</strong><br><span style="font-size:11px; color:var(--text-secondary);">Deep Water Culture</span></td>
+          <td>Roots submerged in nutrient solution<br>(airstone for oxygenation)</td>
+          <td>Basil, lettuce, herbs, kale</td>
+          <td>Simple structure, low cost, DIY-friendly</td>
+          <td>Air pump required for oxygen, rapid pathogen spread</td>
+          <td style="color:var(--accent-green);">Low</td>
+          <td>★★</td>
+        </tr>
+        <tr>
+          <td><strong>Aeroponics</strong><br><span style="font-size:11px; color:var(--text-secondary);">Aeroponics</span></td>
+          <td>Nutrient mist sprayed<br>(aerial roots)</td>
+          <td>Strawberry, leafy greens, ginseng sprouts, potatoes</td>
+          <td>Best oxygenation, faster growth, maximum water savings</td>
+          <td>Nozzle clogging, high technical barrier, critical on power outage</td>
+          <td style="color:var(--accent-red);">High</td>
+          <td>★★★★</td>
+        </tr>
+        <tr>
+          <td><strong>Substrate Culture</strong><br><span style="font-size:11px; color:var(--text-secondary);">Substrate Culture</span></td>
+          <td>Drip irrigation on<br>coco peat/perlite</td>
+          <td>Ginseng sprouts, strawberry, microgreens, mushrooms</td>
+          <td>Stable, beginner-friendly, good root support</td>
+          <td>Substrate replacement cost, waste generation, residual pathogens</td>
+          <td style="color:var(--accent-green);">Low</td>
+          <td>★★</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>Recommendation:</strong> Beginners should start with <strong>DWC</strong> (simple structure, low cost) or <strong>substrate culture</strong> (stable). NFT is efficient at commercial scale, and aeroponics is recommended only after building sufficient technical expertise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. LED LIGHTING GUIDE
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">LED Lighting</span>
+    <h2 class="section-title">LED Lighting Guide</h2>
+    <p class="section-desc">Optimal LED spectrum and light intensity (PPFD) settings per crop are critical factors that determine yield and quality.</p>
+
+    <div class="card-grid">
+      <div class="card" style="border-top: 3px solid #ff4444;">
+        <div class="card-icon">🔴</div>
+        <h3 style="color:#ff6666;">Red 660nm</h3>
+        <p>Peak wavelength for photosynthetic efficiency. Absorption peak of chlorophyll a. Promotes leaf area expansion and fruit development. Recommended at <strong>40&ndash;60%</strong> of total spectrum.</p>
+      </div>
+      <div class="card" style="border-top: 3px solid #4488ff;">
+        <div class="card-icon">🔵</div>
+        <h3 style="color:#6699ff;">Blue 450nm</h3>
+        <p>Controls plant morphology (prevents elongation). Regulates stomatal opening/closing. Absorption peak of chlorophyll b. Higher blue ratio enhances aroma in basil &amp; herbs. <strong>20&ndash;30%</strong> of total.</p>
+      </div>
+      <div class="card" style="border-top: 3px solid #cc4488;">
+        <div class="card-icon">🟣</div>
+        <h3 style="color:#dd66aa;">Far-Red 730nm</h3>
+        <p>Induces phytochrome conversion, promotes flowering, and stem elongation. Adding 5&ndash;10% far-red to ginseng sprouts &amp; strawberries reportedly increases yield by 15&ndash;20%. Emerson effect.</p>
+      </div>
+    </div>
+
+    <h3 style="color:var(--accent-teal); margin:40px 0 16px;">Recommended Spectrum &amp; PPFD by Crop</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>Crop</th><th>Red (R)</th><th>Blue (B)</th><th>White (W)</th><th>Far-Red (FR)</th><th>PPFD Range</th><th>Photoperiod</th><th>DLI</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Microgreens</strong></td><td>40%</td><td>25%</td><td>30%</td><td>5%</td><td>200&ndash;400</td><td>12&ndash;16h</td><td>8&ndash;23</td></tr>
+        <tr><td><strong>Baby Leaf</strong></td><td>45%</td><td>25%</td><td>25%</td><td>5%</td><td>200&ndash;350</td><td>14&ndash;16h</td><td>10&ndash;20</td></tr>
+        <tr><td><strong>Lion's Mane</strong></td><td colspan="4" style="text-align:center; color:var(--text-secondary);">No LED required (dark room or under 50 lux)</td><td>-</td><td>-</td><td>-</td></tr>
+        <tr><td><strong>Basil/Herbs</strong></td><td>35%</td><td>30%</td><td>30%</td><td>5%</td><td>250&ndash;400</td><td>14&ndash;18h</td><td>12&ndash;26</td></tr>
+        <tr><td><strong>Edible Flowers</strong></td><td>40%</td><td>25%</td><td>25%</td><td>10%</td><td>300&ndash;500</td><td>14&ndash;16h</td><td>15&ndash;29</td></tr>
+        <tr><td><strong>Strawberry</strong></td><td>45%</td><td>20%</td><td>25%</td><td>10%</td><td>300&ndash;500</td><td>14&ndash;16h</td><td>15&ndash;29</td></tr>
+        <tr><td><strong>Ginseng Sprouts</strong></td><td>40%</td><td>25%</td><td>30%</td><td>5%</td><td>50&ndash;120</td><td>12&ndash;14h</td><td>2&ndash;6</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>DLI (Daily Light Integral)</strong> = PPFD × photoperiod × 3600 / 1,000,000 (mol/m²/day). This metric represents the total daily light requirement for a crop. Ginseng sprouts have a DLI of only 2&ndash;6, meaning LED power consumption is <strong>1/3 to 1/5 that of other crops</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. MARKET TRENDS
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Market Trends</span>
+    <h2 class="section-title">Indoor Farming Market Outlook (2024&ndash;2030)</h2>
+    <p class="section-desc">The global plant factory market is growing at 25%+ annually and is projected to reach $20 billion by 2030.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>Global Plant Factory Market</h3>
+        <p>From approximately $5 billion in 2024 to an expected $20 billion by 2030. CAGR 25%+. Led by Japan, the U.S., and the Netherlands. Korea is catching up rapidly with expanded government smart farm investments.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🥬</div>
+        <h3>Local Food &middot; Zero-Mile</h3>
+        <p>Urban production and consumption reduces logistics costs. Minimizes carbon footprint. Aligns with ESG management trends. Major companies expanding smart farm investments. 쿠팡 (Coupang) and 마켓컬리 (Market Kurly) launching local produce sections.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💊</div>
+        <h3>Functional Food Demand</h3>
+        <p>Premium pricing accelerating for health-functional crops: lion's mane (NGF), ginseng sprouts (saponin), microgreens (antioxidants). Demand surging as societies enter the aging population era.</p>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:0;">
+      <div class="card">
+        <div class="card-icon">🏛️</div>
+        <h3>Government Support Policies</h3>
+        <p>4 Smart Farm Innovation Valleys in operation (Gimje Jeonbuk, Sangju Gyeongbuk, Goheung Jeonnam, Miryang Gyeongnam). Youth smart farm startup incubation (up to 3 years free rent). Facility modernization subsidies at 50&ndash;70%.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>Technological Innovation</h3>
+        <p>AI environment control (auto-optimization of temperature, humidity, CO2, nutrient solution). Autonomous harvesting robots. Vertical multi-tier cultivation for 3&ndash;10x area efficiency. LED efficiency improving 5&ndash;8% annually, reducing electricity burden.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌏</div>
+        <h3>Export Potential</h3>
+        <p>K-Food boom driving surging exports of ginseng and strawberries. Strawberry exports hit $64 million in 2023 (all-time high). Halal-certified indoor-grown vegetables are opening up Middle Eastern export markets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7. GETTING STARTED
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Roadmap</span>
+    <h2 class="section-title">Getting Started with Indoor Farming</h2>
+    <p class="section-desc">A 4-step roadmap for launching your small-scale indoor farm.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot teal"></div>
+        <div class="timeline-date">Step 1 &middot; 2&ndash;4 weeks</div>
+        <div class="timeline-title">Market Research &amp; Crop Selection</div>
+        <div class="timeline-desc">Analyze local demand, assess competition, and secure sales channels in advance. Beginners should start with microgreens or baby leaf. The key is to get a feel through small-scale trial cultivation (1&ndash;2m²).</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot blue"></div>
+        <div class="timeline-date">Step 2 &middot; 4&ndash;8 weeks</div>
+        <div class="timeline-title">Facility Design &amp; Equipment Procurement</div>
+        <div class="timeline-desc">Secure growing space (unused rooms, containers, basements). Set up LED lighting, hydroponic systems, temperature/humidity sensors, and ventilation. Consider leveraging government subsidies (50&ndash;70% for facility modernization).</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot green"></div>
+        <div class="timeline-date">Step 3 &middot; 3&ndash;6 months</div>
+        <div class="timeline-title">Trial Cultivation &amp; Data Collection</div>
+        <div class="timeline-desc">Derive optimal environmental conditions through small-scale trials. Record germination rate, growth speed, and yield data. Evaluate harvest quality and gather taste-test feedback. Refine your growing recipe.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot purple"></div>
+        <div class="timeline-date">Step 4 &middot; 6&ndash;12 months</div>
+        <div class="timeline-title">Build Sales Channels &amp; Scale Up</div>
+        <div class="timeline-desc">List on Naver Smart Store / 쿠팡 (Coupang), sign B2B contracts with local restaurants &amp; hotels, participate in farmers' markets. After confirming stable revenue, expand facilities. Introduce multi-crop cultivation (2&ndash;3 species) to diversify risk.</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:48px;">
+      <p><strong>Key Strategy:</strong> "Start with microgreens, validate, then expand" is the safest approach. Begin with a small investment of 10~30만원 for 1&ndash;2m² &rarr; secure sales channels &rarr; scale up &rarr; introduce multi-crop cultivation (microgreens + lion's mane + ginseng sprouts) to achieve both risk diversification and revenue maximization.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer style="background:var(--bg-tertiary); border-top:1px solid var(--border); margin-top:auto; padding:32px 24px; text-align:center;">
+  <div style="font-size:12px; color:var(--text-secondary); line-height:1.8; margin-bottom:8px;">
+    <span style="color:#3fb950; font-weight:700;">승역원</span> · 대표 백유진 · 사업자등록번호 330-04-03191 · 업태 정보통신업<br>
+    경기도 시흥시 정왕현대2300번길 57 | ebaek2020@gmail.com | 010-3237-3855
+  </div>
+  <div style="font-size:12px; color:var(--text-secondary);">&copy; 2026 SY-BAEK. All rights reserved.</div>
+</footer>
+</div>
+</body>
+</html>

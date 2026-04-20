@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Indoor Farm Guide — इनडोर हाइड्रोपोनिक्स फसल गाइड</title>
+<meta name="description" content="LED प्लांट फैक्ट्री + हाइड्रोपोनिक्स वातावरण में सिद्ध 7 प्रमुख फसल प्रोफाइल, लाभप्रदता तुलना, खेती के तरीके, बाजार विश्लेषण गाइड।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Smart Indoor Farm Guide — Master Stylesheet
+   Dark theme matching sy-baek.shop · Teal accent
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #21262d;
+  --bg-card: #1c2128;
+  --bg-card-hover: #242a33;
+  --border: #30363d;
+  --border-light: #3d444d;
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --text-heading: #e6edf3;
+  --text-bright: #f0f6fc;
+  --accent-teal: #2dd4bf;
+  --accent-teal-dim: #0d9488;
+  --accent-blue: #58a6ff;
+  --accent-green: #7ee787;
+  --accent-orange: #f0883e;
+  --accent-red: #f85149;
+  --accent-purple: #bc8cff;
+  --accent-yellow: #e3b341;
+  --accent-gold: #D4AF37;
+  --font-main: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-card-hover: 0 8px 24px rgba(0,0,0,0.4);
+  --transition: 0.25s ease;
+  --container-max: 1200px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; font-size: 16px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+h1, h2, h3, h4 { color: var(--text-heading); font-weight: 700; line-height: 1.3; }
+h1 { font-size: 2.8rem; letter-spacing: -0.02em; }
+h2 { font-size: 2rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.4rem; }
+a { color: var(--accent-blue); text-decoration: none; transition: color var(--transition); }
+a:hover { text-decoration: underline; }
+strong { color: var(--text-heading); font-weight: 700; }
+
+.section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: none; }
+.section-label { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-teal); background: rgba(45,212,191,0.1); border: 1px solid rgba(45,212,191,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.section-title { font-size: 2rem; margin-bottom: 12px; }
+.section-desc { color: var(--text-secondary); font-size: 1.05rem; max-width: 700px; margin-bottom: 40px; }
+
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+.badge-teal { color: var(--accent-teal); background: rgba(45,212,191,0.12); border: 1px solid rgba(45,212,191,0.3); }
+.badge-green { color: var(--accent-green); background: rgba(126,231,135,0.12); border: 1px solid rgba(126,231,135,0.3); }
+.badge-blue { color: var(--accent-blue); background: rgba(88,166,255,0.12); border: 1px solid rgba(88,166,255,0.3); }
+.badge-orange { color: var(--accent-orange); background: rgba(240,136,62,0.12); border: 1px solid rgba(240,136,62,0.3); }
+.badge-red { color: var(--accent-red); background: rgba(248,81,73,0.12); border: 1px solid rgba(248,81,73,0.3); }
+.badge-purple { color: var(--accent-purple); background: rgba(188,140,255,0.12); border: 1px solid rgba(188,140,255,0.3); }
+
+/* Tables */
+.data-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+.data-table th { background: var(--bg-tertiary); color: var(--accent-teal); font-weight: 600; padding: 12px 16px; text-align: left; border: 1px solid var(--border); font-size: 13px; white-space: nowrap; }
+.data-table td { padding: 10px 16px; border: 1px solid var(--border); vertical-align: top; }
+.data-table tr:hover td { background: var(--bg-card-hover); }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .center { text-align: center; }
+.data-table .highlight { color: var(--accent-teal); font-weight: 600; }
+.data-table .rank-1 { color: var(--accent-gold); font-weight: 700; }
+.data-table .rank-2 { color: #C0C0C0; font-weight: 600; }
+.data-table .rank-3 { color: #CD7F32; font-weight: 600; }
+
+/* Cards Grid */
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 32px 0; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; transition: all var(--transition); }
+.card:hover { border-color: var(--accent-teal); box-shadow: 0 0 20px rgba(45,212,191,0.1); transform: translateY(-2px); }
+.card-icon { font-size: 2rem; margin-bottom: 12px; }
+.card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Spec Items */
+.spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+.spec-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+.spec-label { color: var(--text-secondary); font-size: 0.9rem; }
+.spec-value { color: var(--accent-teal); font-weight: 600; font-size: 0.95rem; }
+
+/* Crop Card */
+.crop-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; margin-bottom: 24px; transition: all var(--transition); }
+.crop-card:hover { border-color: var(--accent-teal); box-shadow: 0 0 16px rgba(45,212,191,0.08); }
+.crop-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+.crop-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.difficulty { color: var(--accent-gold); font-size: 0.85rem; letter-spacing: 2px; }
+.best-for { display: inline-block; font-size: 0.8rem; color: var(--accent-teal); background: rgba(45,212,191,0.08); border: 1px solid rgba(45,212,191,0.2); padding: 3px 10px; border-radius: 12px; margin-top: 8px; }
+.crop-detail { margin-top: 16px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8; }
+
+/* Callout */
+.callout { background: linear-gradient(135deg, rgba(45,212,191,0.08), rgba(88,166,255,0.06)); border: 1px solid rgba(45,212,191,0.3); border-left: 4px solid var(--accent-teal); border-radius: var(--radius-sm); padding: 20px 24px; margin: 32px 0; }
+.callout p { color: var(--text-primary); font-size: 0.95rem; }
+.callout strong { color: var(--accent-teal); }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 40px; }
+.timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--accent-teal), var(--accent-blue), var(--accent-purple)); }
+.timeline-item { position: relative; margin-bottom: 40px; }
+.timeline-dot { position: absolute; left: -33px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; }
+.timeline-dot.teal { border-color: var(--accent-teal); background: rgba(45,212,191,0.3); }
+.timeline-dot.blue { border-color: var(--accent-blue); background: rgba(88,166,255,0.3); }
+.timeline-dot.green { border-color: var(--accent-green); background: rgba(126,231,135,0.3); }
+.timeline-dot.purple { border-color: var(--accent-purple); background: rgba(188,140,255,0.3); }
+.timeline-date { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 4px; }
+.timeline-title { color: var(--text-heading); font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+.timeline-desc { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Hero stat badges */
+.hero-stats { display: flex; gap: 16px; margin-top: 24px; justify-content: center; flex-wrap: wrap; }
+.hero-stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 20px; text-align: center; min-width: 130px; }
+.hero-stat-num { font-size: 1.6rem; font-weight: 800; color: var(--accent-teal); display: block; }
+.hero-stat-label { font-size: 0.8rem; color: var(--text-secondary); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .section { padding: 48px 0; }
+  .data-table { font-size: 12px; }
+  .data-table th, .data-table td { padding: 8px 10px; }
+  .hero-stats { gap: 10px; }
+  .hero-stat { min-width: 100px; padding: 10px 14px; }
+  .hero-stat-num { font-size: 1.3rem; }
+}
+
+/* Lang switcher */
+.lang-bar { position: fixed; top: 12px; right: 16px; display: flex; gap: 8px; z-index: 100; }
+.lang-bar a { color: var(--text-secondary); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-secondary); transition: all var(--transition); text-decoration: none; }
+.lang-bar a:hover, .lang-bar a.active { color: var(--accent-teal); border-color: var(--accent-teal); }
+
+/* Back link */
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px; transition: color var(--transition); text-decoration: none; }
+.back-link:hover { color: var(--accent-teal); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="lang-bar">
+  <a href="/indoor-farm-guide.html">KO</a>
+  <a href="/indoor-farm-guide-en.html">EN</a>
+  <a href="/indoor-farm-guide-zh.html">ZH</a>
+  <a href="/indoor-farm-guide-hi.html" class="active">HI</a>
+</div>
+
+<div style="min-height:100vh; display:flex; flex-direction:column;">
+<main class="container" style="flex:1;">
+
+<!-- ============================================================
+     0. HERO
+     ============================================================ -->
+<section class="section" style="text-align:center; padding-top:60px;">
+  <a href="/" class="back-link" style="justify-content:center;">← sy-baek.shop</a>
+  <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;">
+    <span class="badge badge-teal">CROP GUIDE</span>
+    <span class="badge badge-blue">HYDROPONICS</span>
+    <span class="badge badge-green">LED FARMING</span>
+  </div>
+  <h1 style="background:linear-gradient(135deg, var(--accent-teal), var(--accent-blue)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Smart Indoor Farm Guide</h1>
+  <p style="color:var(--text-secondary); font-size:1.15rem; max-width:650px; margin:16px auto 0;">LED प्लांट फैक्ट्री + हाइड्रोपोनिक्स वातावरण में सिद्ध फसल-विशिष्ट लाभप्रदता, खेती की स्थितियां, बाजार विश्लेषण — व्यापक गाइड</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="hero-stat-num">7</span><span class="hero-stat-label">फसल प्रोफाइल</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">4</span><span class="hero-stat-label">हाइड्रोपोनिक्स विधि</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">25%+</span><span class="hero-stat-label">बाजार CAGR</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">2030</span><span class="hero-stat-label">$20 बिलियन अनुमान</span></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     1. WHY INDOOR FARMING
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Background</span>
+    <h2 class="section-title">इनडोर फार्मिंग क्यों</h2>
+    <p class="section-desc">जलवायु परिवर्तन, शहरीकरण और खाद्य सुरक्षा संकट के बीच इनडोर फार्मिंग अगली पीढ़ी की कृषि के मुख्य समाधान के रूप में उभर रही है।</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🌡️</div>
+        <h3>जलवायु स्वतंत्रता</h3>
+        <p>अत्यधिक गर्मी, बाढ़ और मौसम की अनिश्चितताओं से मुक्त <strong>365 दिन स्थिर उत्पादन</strong>। तापमान, आर्द्रता और CO2 का सटीक नियंत्रण कर फसल गुणवत्ता समान बनाए रखें। खुले खेत की तुलना में उत्पादकता 10~40 गुना।</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏙️</div>
+        <h3>शहरी निकटता (ज़ीरो माइल)</h3>
+        <p>उपभोग स्थान के निकट उत्पादन से <strong>लॉजिस्टिक्स लागत 80% कम</strong>। कटाई के 2 घंटे के भीतर डिलीवरी संभव। कार्बन फुटप्रिंट न्यूनतम — ESG प्रबंधन ट्रेंड के अनुरूप।</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>ऑटो कंट्रोल (IoT + AI)</h3>
+        <p>सेंसर-आधारित स्वचालित पर्यावरण नियंत्रण से <strong>श्रम लागत 70% कम</strong>। डेटा संचय से इष्टतम खेती रेसिपी निर्धारित। 1-व्यक्ति संचालन योग्य छोटे फार्म।</p>
+      </div>
+    </div>
+
+    <!-- 비교표 -->
+    <h3 style="color:var(--accent-teal); margin:40px 0 16px;">खेती वातावरण तुलना</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>मद</th><th>इनडोर प्लांट फैक्ट्री</th><th>कांच ग्रीनहाउस</th><th>खुला खेत</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>प्रति यूनिट क्षेत्र उत्पादकता</strong></td><td class="highlight">10~40 गुना</td><td>3~5 गुना</td><td>1 गुना (आधार)</td></tr>
+        <tr><td><strong>जलवायु निर्भरता</strong></td><td class="highlight">शून्य</td><td>आंशिक</td><td>पूर्ण</td></tr>
+        <tr><td><strong>पानी उपयोग</strong></td><td class="highlight">90~95% कम</td><td>50~70% कम</td><td>100% (आधार)</td></tr>
+        <tr><td><strong>कीटनाशक उपयोग</strong></td><td class="highlight">शून्य कीटनाशक</td><td>कम कीटनाशक</td><td>सामान्य उपयोग</td></tr>
+        <tr><td><strong>वार्षिक टर्न</strong></td><td class="highlight">6~52 बार</td><td>3~8 बार</td><td>1~3 बार</td></tr>
+        <tr><td><strong>प्रारंभिक निवेश</strong></td><td style="color:var(--accent-orange);">उच्च</td><td>मध्यम</td><td>कम</td></tr>
+        <tr><td><strong>बिजली खर्च</strong></td><td style="color:var(--accent-orange);">उच्च (LED)</td><td>मध्यम</td><td>शून्य</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+     2. CROP PROFILES
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Crop Profiles</span>
+    <h2 class="section-title">शीर्ष 7 फसल प्रोफाइल</h2>
+    <p class="section-desc">इनडोर हाइड्रोपोनिक्स वातावरण में व्यावसायिक रूप से सिद्ध 7 प्रमुख फसलों की लाभप्रदता, खेती की स्थितियां और बाजार क्षमता का विश्लेषण।</p>
+
+    <!-- 1. 마이크로그린 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-green); margin:0;">1. माइक्रोग्रीन्स (Microgreens)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">कठिनाई ★☆☆☆☆</span>
+            <span class="best-for">सर्वोत्तम: नए उद्यमी</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-green">वार्षिक आय/m² #1</span>
+          <span class="badge badge-blue">अति-तीव्र टर्न</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">विकास चक्र</span><span class="spec-value">7~14 दिन</span></div>
+        <div class="spec-item"><span class="spec-label">वार्षिक टर्न</span><span class="spec-value">26~52 बार</span></div>
+        <div class="spec-item"><span class="spec-label">वार्षिक आय/m²</span><span class="spec-value" style="color:var(--accent-gold);">450~1,950만원</span></div>
+        <div class="spec-item"><span class="spec-label">पेबैक</span><span class="spec-value">2~4 महीने</span></div>
+        <div class="spec-item"><span class="spec-label">विधि</span><span class="spec-value">ट्रे + कोकोनट कॉयर</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">200~400 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">प्रमुख किस्में</strong>: सूरजमुखी, मूली, ब्रोकोली, मटर, लाल पत्तागोभी, सरसों<br>
+        <strong style="color:var(--text-heading);">बिक्री चैनल</strong>: प्रीमियम रेस्तरां·होटल B2B, हेल्थ फूड ऑनलाइन स्टोर, लोकल मार्केट, सैलेड विशेषज्ञ दुकानें<br>
+        <strong style="color:var(--text-heading);">बाजार रुझान</strong>: अमेरिकी माइक्रोग्रीन्स बाजार वार्षिक 12% वृद्धि (2024~2030)। कोरियाई प्रीमियम सैलेड बाजार विस्तार। 100g खुदरा मूल्य 5,000~15,000원। सूरजमुखी माइक्रोग्रीन्स सर्वाधिक लोकप्रिय और उच्चतम मूल्य।<br>
+        <strong style="color:var(--text-heading);">मुख्य लाभ</strong>: सबसे कम तकनीकी बाधा, सबसे तेज़ निवेश वापसी। छोटे पैमाने (1 pyeong) से शुरू करें, सत्यापन के बाद विस्तार करें।<br>
+        <strong style="color:var(--accent-red);">जोखिम</strong>: कम प्रवेश बाधा के कारण प्रतिस्पर्धा तीव्र हो सकती है। शेल्फ लाइफ कम (3~5 दिन)। गर्मियों में फफूंद प्रबंधन अनिवार्य।
+      </div>
+    </div>
+
+    <!-- 2. 베이비리프 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-blue); margin:0;">2. बेबी लीफ (Baby Leaf)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">कठिनाई ★★☆☆☆</span>
+            <span class="best-for">सर्वोत्तम: B2B थोक आपूर्ति</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-blue">स्थिर मांग</span>
+          <span class="badge badge-green">थोक आपूर्ति</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">विकास चक्र</span><span class="spec-value">21~35 दिन</span></div>
+        <div class="spec-item"><span class="spec-label">वार्षिक टर्न</span><span class="spec-value">10~17 बार</span></div>
+        <div class="spec-item"><span class="spec-label">वार्षिक आय/m²</span><span class="spec-value" style="color:var(--accent-gold);">260~1,040만원</span></div>
+        <div class="spec-item"><span class="spec-label">पेबैक</span><span class="spec-value">6~12 महीने</span></div>
+        <div class="spec-item"><span class="spec-label">विधि</span><span class="spec-value">NFT / DWC हाइड्रोपोनिक्स</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">200~350 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">प्रमुख किस्में</strong>: रोमेन, रूकोला, लाल सरसों, विटामिन, चिंगचाई, लाल चिकोरी<br>
+        <strong style="color:var(--text-heading);">बिक्री चैनल</strong>: कैटरिंग कंपनियां, कन्वीनियंस स्टोर सैलेड, बड़े मार्ट PB, सैलेड फ्रैंचाइज़<br>
+        <strong style="color:var(--text-heading);">बाजार रुझान</strong>: कन्वीनियंस स्टोर सैलेड बाजार वार्षिक 20%+ वृद्धि। Nonghyup·CJ·Pulmuone जैसी बड़ी कंपनियों के अनुबंध खेती बढ़ रही है। kg थोक 8,000~15,000원, खुदरा 20,000~35,000원।<br>
+        <strong style="color:var(--text-heading);">मुख्य लाभ</strong>: थोक आपूर्ति अनुबंध से स्थिर आय। NFT हाइड्रोपोनिक्स से पानी उपयोग मौजूदा की तुलना में 90% कम।<br>
+        <strong style="color:var(--accent-red);">जोखिम</strong>: बड़ी कंपनियों पर अधिक निर्भरता से मूल्य वार्ता क्षमता कमज़ोर। खुले खेत सैलेड आपूर्ति सीज़न (वसंत·शरद) में मूल्य प्रतिस्पर्धा।
+      </div>
+    </div>
+
+    <!-- 3. 노루궁뎅이버섯 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-purple); margin:0;">3. लायन्स मेन मशरूम (Lion's Mane)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">कठिनाई ★★☆☆☆</span>
+            <span class="best-for">सर्वोत्तम: कम बिजली उच्च लाभ</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-purple">मस्तिष्क स्वास्थ्य सुपरफूड</span>
+          <span class="badge badge-orange">LED अनावश्यक</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">विकास चक्र</span><span class="spec-value">30~45 दिन</span></div>
+        <div class="spec-item"><span class="spec-label">वार्षिक टर्न</span><span class="spec-value">8~10 बार</span></div>
+        <div class="spec-item"><span class="spec-label">वार्षिक आय/m²</span><span class="spec-value" style="color:var(--accent-gold);">200~400만원</span></div>
+        <div class="spec-item"><span class="spec-label">पेबैक</span><span class="spec-value">3~6 महीने</span></div>
+        <div class="spec-item"><span class="spec-label">विधि</span><span class="spec-value">सब्सट्रेट खेती (अंधेरा~कम रोशनी)</span></div>
+        <div class="spec-item"><span class="spec-label">तापमान/आर्द्रता</span><span class="spec-value">15~20°C / 85~95%</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">विशेषताएं</strong>: LED प्रकाश लागत शून्य — बिजली खर्च में भारी कमी। अंधेरे या अत्यंत कम रोशनी (50 lux से कम) में खेती।<br>
+        <strong style="color:var(--text-heading);">बिक्री चैनल</strong>: स्वास्थ्य खाद्य कंपनियां, प्रीमियम सामग्री, हर्बल दवा व्यापारी, ऑनलाइन हेल्थ फूड स्टोर<br>
+        <strong style="color:var(--text-heading);">बाजार रुझान</strong>: वैश्विक लायन्स मेन बाजार वार्षिक 8.5% वृद्धि (2024~2030)। NGF (तंत्रिका विकास कारक) प्रोत्साहन प्रभाव के कारण डिमेंशिया रोकथाम सामग्री के रूप में ध्यानाकर्षण। कोरियाई ताज़ा मशरूम kg 15,000~25,000원, सूखा 100g 30,000~50,000원।<br>
+        <strong style="color:var(--text-heading);">मुख्य लाभ</strong>: LED बिजली खर्च शून्य, केवल उच्च आर्द्रता वातावरण बनाए रखें — मौजूदा जिनसेंग स्प्राउट सुविधाओं के समान वातावरण, जटिल खेती के लिए आदर्श।<br>
+        <strong style="color:var(--accent-red);">जोखिम</strong>: आर्द्रता प्रबंधन विफल होने पर अवांछित कवक संक्रमण। सब्सट्रेट गुणवत्ता के अनुसार उपज में बड़ा अंतर। ताज़ा मशरूम शेल्फ लाइफ 5~7 दिन।
+      </div>
+    </div>
+
+    <!-- 4. 바질/허브 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-orange); margin:0;">4. तुलसी / जड़ी-बूटियां (Basil &amp; Herbs)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">कठिनाई ★★☆☆☆</span>
+            <span class="best-for">सर्वोत्तम: होटल/रेस्तरां B2B</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-orange">B2B मांग</span>
+          <span class="badge badge-green">वर्षभर उत्पादन</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">विकास चक्र</span><span class="spec-value">30~45 दिन</span></div>
+        <div class="spec-item"><span class="spec-label">वार्षिक टर्न</span><span class="spec-value">8~10 बार</span></div>
+        <div class="spec-item"><span class="spec-label">वार्षिक आय/m²</span><span class="spec-value" style="color:var(--accent-gold);">65~390만원</span></div>
+        <div class="spec-item"><span class="spec-label">पेबैक</span><span class="spec-value">6~12 महीने</span></div>
+        <div class="spec-item"><span class="spec-label">विधि</span><span class="spec-value">DWC / NFT हाइड्रोपोनिक्स</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">250~400 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">प्रमुख किस्में</strong>: स्वीट बेसिल, थाई बेसिल, पेपरमिंट, स्पीयरमिंट, डिल, चाइव्स, इटालियन पार्सले<br>
+        <strong style="color:var(--text-heading);">बिक्री चैनल</strong>: होटल·रेस्तरां B2B, कॉकटेल बार, खाद्य प्रसंस्करण कंपनियां, प्रीमियम मार्ट<br>
+        <strong style="color:var(--text-heading);">बाजार रुझान</strong>: कोरियाई हर्ब आयात निर्भरता 80%+। ताज़ा हर्ब स्थानीय उत्पादन मांग बढ़ रही है। बेसिल खुदरा 50g 3,000~5,000원। वर्षभर एकसमान गुणवत्ता आपूर्ति मुख्य प्रतिस्पर्धी लाभ।<br>
+        <strong style="color:var(--text-heading);">मुख्य लाभ</strong>: हाइड्रोपोनिक्स अनुकूलता सर्वोत्तम। होटल/रेस्तरां नियमित अनुबंध से स्थिर आय। सर्दियों में खुले खेत की आपूर्ति बंद होने पर प्रीमियम।<br>
+        <strong style="color:var(--accent-red);">जोखिम</strong>: छोटे पैमाने पर मूल्य की तुलना में लॉजिस्टिक्स लागत बोझ। बड़े पैमाने के हाइड्रोपोनिक्स उद्यमों (FarmEight आदि) से प्रतिस्पर्धा।
+      </div>
+    </div>
+
+    <!-- 5. 식용꽃 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-red); margin:0;">5. खाद्य फूल (Edible Flowers)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">कठिनाई ★★★★☆</span>
+            <span class="best-for">सर्वोत्तम: डेसर्ट/वेडिंग विशेष</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-red">उच्च मूल्य वर्धित</span>
+          <span class="badge badge-purple">उच्च तकनीकी बाधा</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">विकास चक्र</span><span class="spec-value">30~60 दिन</span></div>
+        <div class="spec-item"><span class="spec-label">वार्षिक टर्न</span><span class="spec-value">6~9 बार</span></div>
+        <div class="spec-item"><span class="spec-label">वार्षिक आय/m²</span><span class="spec-value" style="color:var(--accent-gold);">65~390만원</span></div>
+        <div class="spec-item"><span class="spec-label">पेबैक</span><span class="spec-value">12~24 महीने</span></div>
+        <div class="spec-item"><span class="spec-label">विधि</span><span class="spec-value">सब्सट्रेट + LED (उच्च प्रकाश)</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">300~500 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">प्रमुख किस्में</strong>: वायोला, पैन्ज़ी, नास्टर्शियम, बोरेज, कैलेंडुला, गुलाब की पंखुड़ियां<br>
+        <strong style="color:var(--text-heading);">बिक्री चैनल</strong>: डेसर्ट कैफ़े, फाइन डाइनिंग, वेडिंग/इवेंट, खाद्य सजावट कंपनियां<br>
+        <strong style="color:var(--text-heading);">बाजार रुझान</strong>: इंस्टाग्राम युग में डेसर्ट सजावट की मांग विस्फोटक। खिलने के समय का नियंत्रण मुख्य तकनीक। वायोला पैक (20 फूल) खुदरा 5,000~8,000원। वर्षभर स्थिर आपूर्ति करने वाली कंपनियां अत्यंत कम — प्रीमियम मूल्य बरकरार।<br>
+        <strong style="color:var(--accent-red);">जोखिम</strong>: उच्च प्रकाश आवश्यकता — बिजली खर्च बोझ। खिलने का समय नियंत्रण सर्वोच्च कठिनाई। कीटनाशक बिल्कुल वर्जित (खाद्य)। शेल्फ लाइफ 1~3 दिन।
+      </div>
+    </div>
+
+    <!-- 6. 딸기 -->
+    <div class="crop-card">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-red); margin:0;">6. स्ट्रॉबेरी (Strawberry)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">कठिनाई ★★★☆☆</span>
+            <span class="best-for">सर्वोत्तम: अनुभव फार्म + प्रत्यक्ष बिक्री</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-red">अनुभव फार्म</span>
+          <span class="badge badge-orange">दीर्घकालिक निवेश</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">पहली कटाई</span><span class="spec-value">रोपण के 40~60 दिन बाद</span></div>
+        <div class="spec-item"><span class="spec-label">कटाई अवधि</span><span class="spec-value">लगातार 4~6 महीने</span></div>
+        <div class="spec-item"><span class="spec-label">वार्षिक आय/m²</span><span class="spec-value" style="color:var(--accent-gold);">195~390만원</span></div>
+        <div class="spec-item"><span class="spec-label">पेबैक</span><span class="spec-value">3~5 वर्ष</span></div>
+        <div class="spec-item"><span class="spec-label">विधि</span><span class="spec-value">उच्च स्थापना हाइड्रोपोनिक्स (कोकोपीट)</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">300~500 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">प्रमुख किस्में</strong>: Seolhyang, Geumsil, Vitaberry, King's Berry, Albion (चारों मौसम)<br>
+        <strong style="color:var(--text-heading);">बिक्री चैनल</strong>: अनुभव फार्म प्रत्यक्ष बिक्री, ऑनलाइन प्रत्यक्ष व्यापार, डेसर्ट कैफ़े, बड़े मार्ट<br>
+        <strong style="color:var(--text-heading);">बाजार रुझान</strong>: कोरियाई स्ट्रॉबेरी बाजार 1.2 ट्रिलियन원। अनुभव फार्म आय प्रत्यक्ष बिक्री से 2~3 गुना। ग्रीष्मकालीन स्ट्रॉबेरी (चारों मौसम) ऑफ-सीज़न प्रीमियम। 500g पैक खुदरा 8,000~15,000원 (सर्दी), 15,000~25,000원 (गर्मी)।<br>
+        <strong style="color:var(--accent-red);">जोखिम</strong>: उच्च प्रारंभिक सुविधा लागत (उच्च स्थापना बेड, एयर कंडीशनिंग)। उच्च प्रकाश आवश्यकता — LED बिजली खर्च बोझ। कीट·रोग प्रबंधन अनिवार्य। निवेश वापसी अवधि लंबी।
+      </div>
+    </div>
+
+    <!-- 7. 새싹인삼 -->
+    <div class="crop-card" style="border: 2px solid var(--accent-green);">
+      <div class="crop-header">
+        <div>
+          <h3 style="color:var(--accent-green); margin:0;">7. जिनसेंग स्प्राउट्स (Ginseng Sprouts)</h3>
+          <div class="crop-meta">
+            <span class="difficulty">कठिनाई ★★★☆☆</span>
+            <span class="best-for">सर्वोत्तम: कोरियाई विशेष प्रीमियम</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span class="badge badge-green">यह परियोजना</span>
+          <span class="badge badge-orange">कोरियाई विशेष</span>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="spec-label">विकास चक्र</span><span class="spec-value">45~60 दिन</span></div>
+        <div class="spec-item"><span class="spec-label">वार्षिक टर्न</span><span class="spec-value">5~6 बार</span></div>
+        <div class="spec-item"><span class="spec-label">वार्षिक आय/m²</span><span class="spec-value" style="color:var(--accent-gold);">150~350만원</span></div>
+        <div class="spec-item"><span class="spec-label">पेबैक</span><span class="spec-value">6~12 महीने</span></div>
+        <div class="spec-item"><span class="spec-label">विधि</span><span class="spec-value">सब्सट्रेट खेती (पर्लाइट/वर्मीक्युलाइट)</span></div>
+        <div class="spec-item"><span class="spec-label">PPFD</span><span class="spec-value">50~120 µmol/m²/s</span></div>
+      </div>
+      <div class="crop-detail">
+        <strong style="color:var(--text-heading);">विशेषताएं</strong>: छाया-प्रिय पौधा — LED बिजली खर्च अन्य फसलों की तुलना में 1/3~1/5 स्तर। सैपोनिन सामग्री 6 वर्षीय जिनसेंग से 3~5 गुना।<br>
+        <strong style="color:var(--text-heading);">बिक्री चैनल</strong>: ऑनलाइन प्रत्यक्ष बिक्री (Naver Smart Store, Coupang), हर्बल दवा व्यापारी, स्वास्थ्य केंद्र, डिपार्टमेंट स्टोर खाद्य विभाग<br>
+        <strong style="color:var(--text-heading);">बाजार रुझान</strong>: जिनसेंग स्प्राउट 100 जड़ खुदरा 28,500~71,000원 (ग्रेड अनुसार)। 2 वर्षीय प्रीमियम 2 गुना+। स्वास्थ्य खाद्य ट्रेंड से मांग वृद्धि। Jeonnam Jangseong·Geumsan स्थानीय सीधी शिपिंग लोकप्रिय।<br>
+        <strong style="color:var(--text-heading);">मुख्य लाभ</strong>: कोरियाई विशेष प्रीमियम फसल। शुद्ध लाभ दर 50~70%। बीज जड़ (1 वर्षीय) की आपूर्ति सबसे महत्वपूर्ण — Jeonnam Jangseong नर्सरी से व्यापार।<br>
+        <strong style="color:var(--accent-red);">जोखिम</strong>: बीज जड़ आपूर्ति मौसमी (नवंबर~मार्च)। उच्च आर्द्रता बनाए रखने में विफलता से जड़ सड़न। 6 वर्षीय जिनसेंग की तुलना में कम जागरूकता।
+      </div>
+      <p style="margin-top:16px; text-align:center;">
+        <a href="/smart-ginseng-grower.html" style="color:var(--accent-green); font-weight:600; font-size:0.95rem;">Smart Ginseng Grower v4 परियोजना देखें →</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. CROP COMPARISON DASHBOARD
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Comparison</span>
+    <h2 class="section-title">फसल लाभप्रदता तुलना</h2>
+    <p class="section-desc">7 फसलों के प्रमुख संकेतकों की एक नज़र में तुलना। वार्षिक आय/m² आधार पर अवरोही क्रम।</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>रैंक</th>
+          <th>फसल</th>
+          <th>विकास चक्र</th>
+          <th>वार्षिक टर्न</th>
+          <th>वार्षिक आय/m²</th>
+          <th>पेबैक</th>
+          <th>PPFD</th>
+          <th>कठिनाई</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="center rank-1">1</td><td><strong>माइक्रोग्रीन्स</strong></td><td>7~14 दिन</td><td>26~52 बार</td><td class="rank-1">450~1,950만</td><td>2~4 महीने</td><td>200~400</td><td>★☆☆☆☆</td></tr>
+        <tr><td class="center rank-2">2</td><td><strong>बेबी लीफ</strong></td><td>21~35 दिन</td><td>10~17 बार</td><td class="rank-2">260~1,040만</td><td>6~12 महीने</td><td>200~350</td><td>★★☆☆☆</td></tr>
+        <tr><td class="center rank-3">3</td><td><strong>लायन्स मेन मशरूम</strong></td><td>30~45 दिन</td><td>8~10 बार</td><td class="rank-3">200~400만</td><td>3~6 महीने</td><td>अनावश्यक</td><td>★★☆☆☆</td></tr>
+        <tr><td class="center">4</td><td><strong>तुलसी/जड़ी-बूटी</strong></td><td>30~45 दिन</td><td>8~10 बार</td><td>65~390만</td><td>6~12 महीने</td><td>250~400</td><td>★★☆☆☆</td></tr>
+        <tr><td class="center">5</td><td><strong>स्ट्रॉबेरी</strong></td><td>लगातार 4~6 महीने</td><td>1~2 बार</td><td>195~390만</td><td>3~5 वर्ष</td><td>300~500</td><td>★★★☆☆</td></tr>
+        <tr><td class="center">6</td><td><strong>जिनसेंग स्प्राउट</strong></td><td>45~60 दिन</td><td>5~6 बार</td><td>150~350만</td><td>6~12 महीने</td><td>50~120</td><td>★★★☆☆</td></tr>
+        <tr><td class="center">7</td><td><strong>खाद्य फूल</strong></td><td>30~60 दिन</td><td>6~9 बार</td><td>65~390만</td><td>12~24 महीने</td><td>300~500</td><td>★★★★☆</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>मुख्य अंतर्दृष्टि:</strong> माइक्रोग्रीन्स वार्षिक आय/m² और निवेश वापसी गति दोनों में निर्विवाद #1 हैं। हालांकि शेल्फ लाइफ कम होने के कारण बिक्री चैनल पहले सुनिश्चित करना आवश्यक है। लायन्स मेन मशरूम को LED की आवश्यकता नहीं — बिजली खर्च सबसे कम, और जिनसेंग स्प्राउट्स का PPFD आवश्यकता सबसे कम (50~120) — LED बिजली खर्च अन्य फसलों का 1/3~1/5 स्तर। <strong>नए उद्यमियों को माइक्रोग्रीन्स → बेबी लीफ क्रम की सिफारिश</strong> की जाती है।</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. HYDROPONICS METHODS
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Methods</span>
+    <h2 class="section-title">हाइड्रोपोनिक्स विधि तुलना</h2>
+    <p class="section-desc">इनडोर फार्मिंग में उपयोग की जाने वाली 4 प्रमुख हाइड्रोपोनिक्स विधियों के सिद्धांत, फायदे-नुकसान और उपयुक्त फसलों की तुलना।</p>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>विधि</th><th>सिद्धांत</th><th>उपयुक्त फसल</th><th>लाभ</th><th>नुकसान</th><th>प्रारंभिक लागत</th><th>कठिनाई</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>NFT</strong><br><span style="font-size:11px; color:var(--text-secondary);">Nutrient Film Technique</span></td>
+          <td>उथला पोषक तत्व प्रवाह<br>(ढलान चैनल)</td>
+          <td>बेबी लीफ, तुलसी, जड़ी-बूटी, लेटस</td>
+          <td>पानी 90% बचत, स्वचालन आसान, जड़ क्षेत्र में भरपूर ऑक्सीजन</td>
+          <td>पंप खराबी पर तुरंत मृत्यु, चैनल सफाई अनिवार्य</td>
+          <td style="color:var(--accent-orange);">मध्यम~उच्च</td>
+          <td>★★★</td>
+        </tr>
+        <tr>
+          <td><strong>DWC</strong><br><span style="font-size:11px; color:var(--text-secondary);">Deep Water Culture</span></td>
+          <td>पोषक घोल में जड़ डुबोना<br>(एयर स्टोन ऑक्सीजन)</td>
+          <td>तुलसी, लेटस, जड़ी-बूटी, केल</td>
+          <td>सरल संरचना, कम लागत, DIY संभव</td>
+          <td>ऑक्सीजन आपूर्ति अनिवार्य (एयर पंप), रोगजनक तेज़ी से फैलते हैं</td>
+          <td style="color:var(--accent-green);">कम</td>
+          <td>★★</td>
+        </tr>
+        <tr>
+          <td><strong>एरोपोनिक्स</strong><br><span style="font-size:11px; color:var(--text-secondary);">Aeroponics</span></td>
+          <td>पोषक मिस्ट स्प्रे<br>(हवा में जड़)</td>
+          <td>स्ट्रॉबेरी, पत्तेदार सब्ज़ी, जिनसेंग स्प्राउट, आलू</td>
+          <td>सर्वोत्तम ऑक्सीजन, तेज़ वृद्धि, अधिकतम पानी बचत</td>
+          <td>नोज़ल ब्लॉकेज, उच्च तकनीकी बाधा, बिजली कटौती पर गंभीर</td>
+          <td style="color:var(--accent-red);">उच्च</td>
+          <td>★★★★</td>
+        </tr>
+        <tr>
+          <td><strong>सब्सट्रेट खेती</strong><br><span style="font-size:11px; color:var(--text-secondary);">Substrate Culture</span></td>
+          <td>कोकोपीट/पर्लाइट<br>में ड्रिप सिंचाई</td>
+          <td>जिनसेंग स्प्राउट, स्ट्रॉबेरी, माइक्रोग्रीन्स, मशरूम</td>
+          <td>स्थिर, शुरुआती लोगों के लिए आसान, अच्छा जड़ सहारा</td>
+          <td>सब्सट्रेट बदलाव लागत, अपशिष्ट उत्पन्न, रोगजनक अवशेष</td>
+          <td style="color:var(--accent-green);">कम</td>
+          <td>★★</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>सिफारिश:</strong> शुरुआती लोगों के लिए <strong>DWC</strong> (सरल संरचना, कम लागत) या <strong>सब्सट्रेट खेती</strong> (स्थिर) से शुरू करें। NFT व्यावसायिक पैमाने पर कुशल है, और एरोपोनिक्स तकनीकी क्षमता हासिल करने के बाद आज़माएं।</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. LED LIGHTING GUIDE
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">LED Lighting</span>
+    <h2 class="section-title">LED प्रकाश स्रोत गाइड</h2>
+    <p class="section-desc">फसल-विशिष्ट इष्टतम LED स्पेक्ट्रम और प्रकाश तीव्रता (PPFD) सेटिंग्स उपज और गुणवत्ता निर्धारित करने वाले मुख्य कारक हैं।</p>
+
+    <div class="card-grid">
+      <div class="card" style="border-top: 3px solid #ff4444;">
+        <div class="card-icon">🔴</div>
+        <h3 style="color:#ff6666;">लाल 660nm</h3>
+        <p>अधिकतम प्रकाश संश्लेषण दक्षता तरंगदैर्ध्य। क्लोरोफिल a का अवशोषण शिखर। पत्ती क्षेत्र विस्तार और फल विकास को बढ़ावा। कुल स्पेक्ट्रम का <strong>40~60%</strong> अनुशंसित।</p>
+      </div>
+      <div class="card" style="border-top: 3px solid #4488ff;">
+        <div class="card-icon">🔵</div>
+        <h3 style="color:#6699ff;">नीला 450nm</h3>
+        <p>पौधे का रूप नियंत्रण (अत्यधिक तना वृद्धि रोकथाम)। रंध्र खुलना/बंद होना नियंत्रण। क्लोरोफिल b अवशोषण शिखर। तुलसी·जड़ी-बूटी में नीले का अनुपात बढ़ाने से स्वाद बेहतर। कुल का <strong>20~30%</strong>।</p>
+      </div>
+      <div class="card" style="border-top: 3px solid #cc4488;">
+        <div class="card-icon">🟣</div>
+        <h3 style="color:#dd66aa;">सुदूर लाल 730nm</h3>
+        <p>फाइटोक्रोम परिवर्तन प्रेरण, पुष्पन प्रोत्साहन, तना विस्तार। जिनसेंग स्प्राउट·स्ट्रॉबेरी में 5~10% जोड़ने पर उपज 15~20% वृद्धि रिपोर्ट। Emerson प्रभाव।</p>
+      </div>
+    </div>
+
+    <h3 style="color:var(--accent-teal); margin:40px 0 16px;">फसल-विशिष्ट अनुशंसित स्पेक्ट्रम & PPFD</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th>फसल</th><th>लाल (R)</th><th>नीला (B)</th><th>सफ़ेद (W)</th><th>सुदूर लाल (FR)</th><th>PPFD रेंज</th><th>प्रकाश अवधि</th><th>DLI</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>माइक्रोग्रीन्स</strong></td><td>40%</td><td>25%</td><td>30%</td><td>5%</td><td>200~400</td><td>12~16h</td><td>8~23</td></tr>
+        <tr><td><strong>बेबी लीफ</strong></td><td>45%</td><td>25%</td><td>25%</td><td>5%</td><td>200~350</td><td>14~16h</td><td>10~20</td></tr>
+        <tr><td><strong>लायन्स मेन मशरूम</strong></td><td colspan="4" style="text-align:center; color:var(--text-secondary);">LED अनावश्यक (अंधेरा या 50 lux से कम)</td><td>-</td><td>-</td><td>-</td></tr>
+        <tr><td><strong>तुलसी/जड़ी-बूटी</strong></td><td>35%</td><td>30%</td><td>30%</td><td>5%</td><td>250~400</td><td>14~18h</td><td>12~26</td></tr>
+        <tr><td><strong>खाद्य फूल</strong></td><td>40%</td><td>25%</td><td>25%</td><td>10%</td><td>300~500</td><td>14~16h</td><td>15~29</td></tr>
+        <tr><td><strong>स्ट्रॉबेरी</strong></td><td>45%</td><td>20%</td><td>25%</td><td>10%</td><td>300~500</td><td>14~16h</td><td>15~29</td></tr>
+        <tr><td><strong>जिनसेंग स्प्राउट</strong></td><td>40%</td><td>25%</td><td>30%</td><td>5%</td><td>50~120</td><td>12~14h</td><td>2~6</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>DLI (Daily Light Integral)</strong> = PPFD × प्रकाश अवधि × 3600 / 1,000,000 (mol/m²/day)। फसल की दैनिक कुल प्रकाश आवश्यकता को दर्शाने वाला सूचकांक। जिनसेंग स्प्राउट का DLI 2~6 है — LED बिजली खपत अन्य फसलों की तुलना में <strong>1/3~1/5 स्तर</strong>।</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     6. MARKET TRENDS
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Market Trends</span>
+    <h2 class="section-title">इनडोर फार्मिंग बाजार पूर्वानुमान (2024~2030)</h2>
+    <p class="section-desc">वैश्विक प्लांट फैक्ट्री बाजार वार्षिक औसत 25%+ वृद्धि कर रहा है और 2030 तक $20 बिलियन तक विस्तारित होने का अनुमान है।</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>वैश्विक प्लांट फैक्ट्री बाजार</h3>
+        <p>2024 में लगभग $5 बिलियन → 2030 में $20 बिलियन अनुमान। CAGR 25%+। जापान·अमेरिका·नीदरलैंड अग्रणी। कोरिया सरकारी स्मार्ट फार्म निवेश विस्तार से तेज़ी से आगे बढ़ रहा है।</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🥬</div>
+        <h3>लोकल फूड · ज़ीरो माइल</h3>
+        <p>शहर के भीतर उत्पादन·उपभोग से लॉजिस्टिक्स लागत कम। कार्बन फुटप्रिंट न्यूनतम। ESG प्रबंधन ट्रेंड के अनुरूप। बड़ी कंपनियों का स्मार्ट फार्म निवेश विस्तार। Coupang·MarketKurly लोकल कृषि उत्पाद कॉर्नर स्थापित।</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💊</div>
+        <h3>कार्यात्मक खाद्य मांग</h3>
+        <p>लायन्स मेन (NGF), जिनसेंग स्प्राउट (सैपोनिन), माइक्रोग्रीन्स (एंटीऑक्सीडेंट) आदि स्वास्थ्य कार्यात्मक फसलों की प्रीमियम कीमत निर्माण तेज़। वृद्ध होती आबादी से मांग विस्फोटक।</p>
+      </div>
+    </div>
+
+    <div class="card-grid" style="margin-top:0;">
+      <div class="card">
+        <div class="card-icon">🏛️</div>
+        <h3>सरकारी सहायता नीतियां</h3>
+        <p>स्मार्ट फार्म इनोवेशन वैली 4 स्थान संचालित (Jeonbuk Gimje, Gyeongbuk Sangju, Jeonnam Goheung, Gyeongnam Miryang)। युवा स्मार्ट फार्म स्टार्टअप इनक्यूबेशन (3 वर्ष तक मुफ़्त किराया)। सुविधा आधुनिकीकरण सब्सिडी 50~70%।</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>तकनीकी नवाचार</h3>
+        <p>AI पर्यावरण नियंत्रण (तापमान·आर्द्रता·CO2·पोषक तत्व स्वचालित अनुकूलन)। स्वायत्त कटाई रोबोट। वर्टिकल मल्टी-टियर खेती से क्षेत्र दक्षता 3~10 गुना। LED दक्षता वार्षिक 5~8% सुधार — बिजली खर्च बोझ कम।</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌏</div>
+        <h3>निर्यात क्षमता</h3>
+        <p>K-Food ट्रेंड से जिनसेंग·स्ट्रॉबेरी निर्यात तेज़ वृद्धि। स्ट्रॉबेरी निर्यात 2023 में $64 मिलियन (अब तक का सर्वोच्च)। हलाल प्रमाणित इनडोर खेती सब्ज़ियां — मध्य पूर्व निर्यात बाजार विकास जारी।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7. GETTING STARTED
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <span class="section-label">Roadmap</span>
+    <h2 class="section-title">इनडोर फार्मिंग शुरू करें</h2>
+    <p class="section-desc">छोटे इनडोर फार्म शुरू करने के लिए 4-चरणीय रोडमैप।</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot teal"></div>
+        <div class="timeline-date">Step 1 · 2~4 सप्ताह</div>
+        <div class="timeline-title">बाजार अनुसंधान & फसल चयन</div>
+        <div class="timeline-desc">स्थानीय मांग विश्लेषण, प्रतिस्पर्धा स्थिति की जांच, बिक्री चैनल पहले सुरक्षित करें। शुरुआती लोगों को माइक्रोग्रीन्स या बेबी लीफ से शुरू करने की सिफारिश। छोटे पैमाने पर परीक्षण खेती (1~2m²) से अनुभव प्राप्त करना सबसे महत्वपूर्ण।</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot blue"></div>
+        <div class="timeline-date">Step 2 · 4~8 सप्ताह</div>
+        <div class="timeline-title">सुविधा डिज़ाइन & उपकरण खरीद</div>
+        <div class="timeline-desc">खेती स्थान सुरक्षित करें (खाली स्थान, कंटेनर, तहखाना)। LED प्रकाश, हाइड्रोपोनिक्स सिस्टम, तापमान·आर्द्रता सेंसर, वेंटिलेशन सिस्टम स्थापित करें। सरकारी सब्सिडी (सुविधा आधुनिकीकरण 50~70%) का लाभ उठाएं।</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot green"></div>
+        <div class="timeline-date">Step 3 · 3~6 महीने</div>
+        <div class="timeline-title">परीक्षण खेती & डेटा संग्रह</div>
+        <div class="timeline-desc">छोटे पैमाने पर परीक्षण खेती से इष्टतम पर्यावरण स्थितियां निर्धारित करें। अंकुरण दर, वृद्धि गति, उपज डेटा रिकॉर्ड करें। कटाई गुणवत्ता मूल्यांकन और स्वाद प्रतिक्रिया। खेती रेसिपी अनुकूलन।</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot purple"></div>
+        <div class="timeline-date">Step 4 · 6~12 महीने</div>
+        <div class="timeline-title">बिक्री चैनल निर्माण & विस्तार</div>
+        <div class="timeline-desc">Naver Smart Store/Coupang पर दुकान, स्थानीय रेस्तरां·होटल B2B अनुबंध, कृषि प्रत्यक्ष व्यापार बाजार में भागीदारी। स्थिर आय की पुष्टि के बाद सुविधा विस्तार। जटिल खेती (2~3 प्रकार) शुरू कर जोखिम वितरण।</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:48px;">
+      <p><strong>मुख्य रणनीति:</strong> "माइक्रोग्रीन्स से शुरू करें, सत्यापन के बाद विस्तार करें" सबसे सुरक्षित रणनीति है। छोटे पैमाने (1~2m²) पर 10~30만원 निवेश से शुरू → बिक्री चैनल सुरक्षित → पैमाना विस्तार → जटिल खेती (माइक्रोग्रीन्स + लायन्स मेन + जिनसेंग स्प्राउट) से जोखिम वितरण और लाभ अधिकतमकरण एक साथ प्राप्त किया जा सकता है।</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer style="background:var(--bg-tertiary); border-top:1px solid var(--border); margin-top:auto; padding:32px 24px; text-align:center;">
+  <div style="font-size:12px; color:var(--text-secondary); line-height:1.8; margin-bottom:8px;">
+    <span style="color:#3fb950; font-weight:700;">승역원</span> · 대표 백유진 · 사업자등록번호 330-04-03191 · 업태 정보통신업<br>
+    경기도 시흥시 정왕현대2300번길 57 | ebaek2020@gmail.com | 010-3237-3855
+  </div>
+  <div style="font-size:12px; color:var(--text-secondary);">&copy; 2026 SY-BAEK. All rights reserved.</div>
+</footer>
+</div>
+</body>
+</html>

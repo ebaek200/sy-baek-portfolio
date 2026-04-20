@@ -1,0 +1,22 @@
+<div class="section">
+  <div class="section-header">
+    <h2>Q&A</h2>
+  </div>
+  <% if (questions.length > 0) { %>
+  <ul class="qna-list">
+    <% questions.forEach(q => { %>
+    <li class="qna-item">
+      <h3><% if (q.solved) { %><span class="solved-badge">✓</span> <% } %><%= q.title %></h3>
+      <div class="qna-meta">
+        <span>@<%= q.username %></span>
+        <span><%= t.common.votes %> <%= q.votes %></span>
+        <span><%= t.common.views %> <%= q.views %></span>
+        <span><%= new Date(q.created_at).toLocaleDateString() %></span>
+      </div>
+    </li>
+    <% }); %>
+  </ul>
+  <% } else { %>
+  <div class="empty-state"><div class="icon">❓</div><p><%= t.common.no_results %></p></div>
+  <% } %>
+</div>
