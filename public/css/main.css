@@ -356,6 +356,50 @@ code { font-family: var(--font-code); }
 .featured-cta-teal { background: #0d9488; }
 .featured-banner-teal:hover .featured-cta-teal { background: #14b8a6; }
 
+/* ── Featured Banner Steel (CNC Milling) ── */
+.featured-banner-steel {
+  border-color: rgba(148,163,184,0.4);
+  background: linear-gradient(135deg, #161b22 0%, #1a1d24 50%, #161b22 100%);
+}
+.featured-banner-steel::before {
+  background: linear-gradient(135deg, rgba(148,163,184,0.06) 0%, rgba(100,116,139,0.04) 100%);
+}
+.featured-banner-steel:hover {
+  border-color: #94a3b8;
+  box-shadow: 0 8px 32px rgba(148,163,184,0.15);
+}
+.featured-banner-steel h2 {
+  background: linear-gradient(135deg, #94a3b8, #cbd5e1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.featured-badge-steel { background: rgba(148,163,184,0.15); color: #94a3b8; }
+.featured-cta-steel { background: #475569; }
+.featured-banner-steel:hover .featured-cta-steel { background: #64748b; }
+
+/* ── Featured Banner Violet (PCB Drill) ── */
+.featured-banner-violet {
+  border-color: rgba(167,139,250,0.4);
+  background: linear-gradient(135deg, #161b22 0%, #1b1726 50%, #161b22 100%);
+}
+.featured-banner-violet::before {
+  background: linear-gradient(135deg, rgba(167,139,250,0.06) 0%, rgba(139,92,246,0.04) 100%);
+}
+.featured-banner-violet:hover {
+  border-color: #a78bfa;
+  box-shadow: 0 8px 32px rgba(167,139,250,0.15);
+}
+.featured-banner-violet h2 {
+  background: linear-gradient(135deg, #a78bfa, #c4b5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.featured-badge-violet { background: rgba(167,139,250,0.15); color: #a78bfa; }
+.featured-cta-violet { background: #6d28d9; }
+.featured-banner-violet:hover .featured-cta-violet { background: #7c3aed; }
+
 /* ── Stats Bar ── */
 .stats-bar {
   display: flex;
