@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
@@ -123,6 +123,26 @@ strong { color: var(--text-heading); font-weight: 700; }
 .footer { padding: 60px 24px 40px; text-align: center; color: var(--text-secondary); font-size: 0.85rem; }
 .footer a { color: var(--accent-blue); }
 .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border-light), transparent); margin: 60px 0; }
+.step-num { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; font-size:0.8rem; font-weight:800; margin-bottom:8px; }
+.cad-dl { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; margin:24px 0; }
+.cad-dl a { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px 16px; display:flex; gap:12px; align-items:center; transition:all var(--transition); text-decoration:none; color:inherit; }
+.cad-dl a:hover { border-color:var(--accent-orange); background:var(--bg-card-hover); text-decoration:none; }
+.cad-dl .ci { width:36px; height:36px; border-radius:8px; background:rgba(240,136,62,0.12); color:var(--accent-orange); display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:800; flex-shrink:0; }
+.cad-dl .cn { font-size:0.85rem; font-weight:700; color:var(--text-heading); }
+.cad-dl .cs { font-size:0.75rem; color:var(--text-secondary); }
+.cat { margin:28px 0 8px; padding:12px 18px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); display:flex; align-items:center; gap:12px; }
+.cat-id { width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:800; }
+.cat-name { font-size:0.95rem; font-weight:700; color:var(--text-heading); flex:1; }
+.cat-cnt { font-size:0.78rem; color:var(--text-secondary); }
+.data-table .name { font-weight:600; color:var(--text-heading); font-size:0.85rem; }
+.data-table .spec { color:var(--text-secondary); font-size:0.78rem; }
+.data-table .vendor a { color:var(--accent-green); font-weight:600; }
+.data-table .vendor .alt { color:var(--text-secondary); font-size:0.72rem; display:block; margin-top:2px; }
+.data-table .cad a { color:var(--accent-orange); font-weight:600; }
+.data-table .cad .src { color:var(--text-secondary); font-size:0.7rem; }
+.lang-switch { position:fixed; top:16px; right:16px; z-index:9999; display:flex; gap:6px; }
+.lang-switch a { padding:6px 12px; border-radius:6px; font-size:13px; font-weight:700; color:#8b949e; background:#21262d; border:1px solid #30363d; cursor:pointer; text-decoration:none; transition:all 0.2s; }
+.lang-switch a.active { color:#58a6ff; border-color:#58a6ff; background:rgba(88,166,255,0.1); }
 @media (max-width: 768px) {
   h1 { font-size: 2rem; }
   h2 { font-size: 1.5rem; }
@@ -136,10 +156,19 @@ strong { color: var(--text-heading); font-weight: 700; }
   .product-header h2 { font-size: 1.6rem; }
   .cost-big { font-size: 2.2rem; }
   .diagram-box { font-size: 11px; padding: 20px; }
+  .lang-switch { top:8px; right:8px; gap:4px; }
+  .lang-switch a { padding:4px 8px; font-size:11px; }
 }
 </style>
 </head>
 <body>
+
+<div class="lang-switch">
+  <a href="?lang=ko" data-lang="ko">한국어</a>
+  <a href="?lang=en" data-lang="en">English</a>
+  <a href="?lang=zh" data-lang="zh">中文</a>
+  <a href="?lang=hi" data-lang="hi">हिन्दी</a>
+</div>
 
 <div style="max-width:1200px; margin:0 auto;">
 
@@ -155,7 +184,7 @@ strong { color: var(--text-heading); font-weight: 700; }
   </div>
   <h1 style="margin-bottom:16px;">PCB-<span style="color:var(--accent-green);">D300</span></h1>
   <p style="color:var(--text-secondary); font-size:1.4rem; margin-bottom:12px;">Auto-Drilling System</p>
-  <p style="color:var(--text-secondary); font-size:1.1rem; max-width:700px; margin:0 auto 32px;">
+  <p data-i18n="heroDesc" style="color:var(--text-secondary); font-size:1.1rem; max-width:700px; margin:0 auto 32px;">
     Excellon .drl 파일 자동 파싱 &rarr; TSP 경로 최적화 &rarr; 카바이드 마이크로 드릴링<br>
     <span style="color:var(--accent-green);">KiCad / EasyEDA 네이티브 지원</span> &middot; Python CLI &middot; G-code 자동 생성
   </p>
@@ -166,6 +195,12 @@ strong { color: var(--text-heading); font-weight: 700; }
     <span class="badge badge-orange">Python CLI</span>
     <span class="badge badge-blue">KiCad/EasyEDA</span>
   </div>
+  <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:32px;">
+    <a href="/pcb-drill-purchase.html" style="display:inline-flex;align-items:center;gap:8px;background:rgba(126,231,135,0.1);border:1px solid rgba(126,231,135,0.3);color:#7ee787;padding:10px 20px;border-radius:8px;font-size:0.9rem;font-weight:600;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='rgba(126,231,135,0.2)'" onmouseout="this.style.background='rgba(126,231,135,0.1)'" data-i18n="btnPurchase">🛒 구매 가이드 + 조립</a>
+    <a href="/pcb-drill-bom.html" style="display:inline-flex;align-items:center;gap:8px;background:rgba(240,136,62,0.1);border:1px solid rgba(240,136,62,0.3);color:#f0883e;padding:10px 20px;border-radius:8px;font-size:0.9rem;font-weight:600;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='rgba(240,136,62,0.2)'" onmouseout="this.style.background='rgba(240,136,62,0.1)'" data-i18n="btnBom">📋 BOM + 원가</a>
+    <a href="/pcb-drill-photos.html" style="display:inline-flex;align-items:center;gap:8px;background:rgba(121,192,255,0.1);border:1px solid rgba(121,192,255,0.3);color:#79c0ff;padding:10px 20px;border-radius:8px;font-size:0.9rem;font-weight:600;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='rgba(121,192,255,0.2)'" onmouseout="this.style.background='rgba(121,192,255,0.1)'" data-i18n="btnPhotos">📷 부품 포토 카탈로그</a>
+    <a href="/pcb-drill-3d.html" style="display:inline-flex;align-items:center;gap:8px;background:rgba(188,140,255,0.1);border:1px solid rgba(188,140,255,0.3);color:#bc8cff;padding:10px 20px;border-radius:8px;font-size:0.9rem;font-weight:600;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='rgba(188,140,255,0.2)'" onmouseout="this.style.background='rgba(188,140,255,0.1)'" data-i18n="btn3d">🔩 3D 조립 뷰어</a>
+  </div>
 </section>
 
 <!-- ============================================================
@@ -175,14 +210,25 @@ strong { color: var(--text-heading); font-weight: 700; }
   <div class="toc">
     <h3>TABLE OF CONTENTS</h3>
     <ol>
-      <li><a href="#p2-spec">사양 총괄</a></li>
-      <li><a href="#p2-excellon">Excellon 드릴 파일 파서</a></li>
-      <li><a href="#p2-software">자동 드릴링 소프트웨어</a></li>
-      <li><a href="#p2-hardware">하드웨어 설계</a></li>
-      <li><a href="#p2-bom">BOM + 원가</a></li>
-      <li><a href="#budget">예산 총괄</a></li>
-      <li><a href="#roadmap">개발 로드맵</a></li>
+      <li><a href="#p2-spec" data-i18n="toc1">사양 총괄</a></li>
+      <li><a href="#p2-excellon" data-i18n="toc2">Excellon 드릴 파일 파서</a></li>
+      <li><a href="#p2-software" data-i18n="toc3">자동 드릴링 소프트웨어</a></li>
+      <li><a href="#p2-hardware" data-i18n="toc4">하드웨어 설계</a></li>
+      <li><a href="#p2-assembly" data-i18n="toc5">조립 순서</a></li>
+      <li><a href="#p2-procurement" data-i18n="toc6">부품 구매 + 3D CAD</a></li>
+      <li><a href="#p2-bom" data-i18n="toc7">BOM + 원가</a></li>
+      <li><a href="#budget" data-i18n="toc8">예산 총괄</a></li>
+      <li><a href="#roadmap" data-i18n="toc9">개발 로드맵</a></li>
     </ol>
+    <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:10px;">
+      <a href="/pcb-drill-purchase.html" style="font-size:0.85rem; color:var(--accent-green);" data-i18n="tocPurchase">&rarr; 구매 가이드 + 조립 순서</a>
+      <span style="color:var(--border);">|</span>
+      <a href="/pcb-drill-bom.html" style="font-size:0.85rem; color:var(--accent-orange);" data-i18n="tocBom">&rarr; BOM + 원가 (Parts List)</a>
+      <span style="color:var(--border);">|</span>
+      <a href="/pcb-drill-photos.html" style="font-size:0.85rem; color:var(--accent-cyan);" data-i18n="tocPhotos">&rarr; 부품 포토 카탈로그</a>
+      <span style="color:var(--border);">|</span>
+      <a href="/pcb-drill-3d.html" style="font-size:0.85rem; color:var(--accent-purple);" data-i18n="toc3dViewer">&rarr; 3D 조립 뷰어</a>
+    </div>
   </div>
 </section>
 
@@ -195,23 +241,23 @@ strong { color: var(--text-heading); font-weight: 700; }
     <div class="product-header" style="border-color: var(--accent-green);">
       <span class="badge badge-green" style="margin-bottom:16px;">PCB-D300</span>
       <h2>PCB-D300: Auto-Drilling System</h2>
-      <p>Excellon .drl 파일 자동 파싱. 경로 최적화(TSP). 0.6~3.175mm 카바이드 자동 드릴링. KiCad/EasyEDA 네이티브 지원.</p>
+      <p data-i18n="productDesc">Excellon .drl 파일 자동 파싱. 경로 최적화(TSP). 0.6~3.175mm 카바이드 자동 드릴링. KiCad/EasyEDA 네이티브 지원.</p>
     </div>
 
     <!-- P2 - SPEC -->
     <div id="p2-spec">
       <span class="section-label-green">SPECIFICATIONS</span>
-      <h3 style="margin-bottom:24px;">사양 총괄</h3>
+      <h3 data-i18n="specTitle" style="margin-bottom:24px;">사양 총괄</h3>
 
       <div class="spec-grid">
-        <div class="spec-item"><span class="spec-label">작업 영역</span><span class="spec-value">200 &times; 300mm</span></div>
-        <div class="spec-item"><span class="spec-label">Z 트래블</span><span class="spec-value">15mm (단스트로크)</span></div>
-        <div class="spec-item"><span class="spec-label">XY 해상도</span><span class="spec-value">0.01mm</span></div>
-        <div class="spec-item"><span class="spec-label">반복정도</span><span class="spec-value">&plusmn;0.025mm</span></div>
-        <div class="spec-item"><span class="spec-label">스핀들</span><span class="spec-value">200W 브러시리스 ER11</span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="specWork">작업 영역</span><span class="spec-value">200 &times; 300mm</span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="specZ">Z 트래블</span><span class="spec-value" data-i18n="specZval">15mm (단스트로크)</span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="specXY">XY 해상도</span><span class="spec-value">0.01mm</span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="specRepeat">반복정도</span><span class="spec-value">&plusmn;0.025mm</span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="specSpindle">스핀들</span><span class="spec-value" data-i18n="specSpindleVal">200W 브러시리스 ER11</span></div>
         <div class="spec-item"><span class="spec-label">RPM</span><span class="spec-value">10,000 ~ 30,000</span></div>
-        <div class="spec-item"><span class="spec-label">컨트롤러</span><span class="spec-value">GRBL 3축 (TMC2209)</span></div>
-        <div class="spec-item"><span class="spec-label">입력 파일</span><span class="spec-value">Excellon .drl (KiCad/EasyEDA)</span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="specCtrl">컨트롤러</span><span class="spec-value">GRBL 3-Axis (TMC2209)</span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="specInput">입력 파일</span><span class="spec-value">Excellon .drl (KiCad/EasyEDA)</span></div>
       </div>
     </div>
 
@@ -220,10 +266,10 @@ strong { color: var(--text-heading); font-weight: 700; }
     <!-- P2 - EXCELLON -->
     <div id="p2-excellon">
       <span class="section-label-green">EXCELLON FORMAT</span>
-      <h3 style="margin-bottom:12px;">Excellon 드릴 파일 파서</h3>
-      <p class="section-desc">업계 표준 NC 드릴 파일 형식. KiCad, EasyEDA, Altium 등 모든 PCB CAD에서 출력.</p>
+      <h3 data-i18n="excellonTitle" style="margin-bottom:12px;">Excellon 드릴 파일 파서</h3>
+      <p class="section-desc" data-i18n="excellonDesc">업계 표준 NC 드릴 파일 형식. KiCad, EasyEDA, Altium 등 모든 PCB CAD에서 출력.</p>
 
-      <h4 style="margin:24px 0 16px; color:var(--accent-green);">Excellon .drl 파일 구조</h4>
+      <h4 data-i18n="excellonStructure" style="margin:24px 0 16px; color:var(--accent-green);">Excellon .drl 파일 구조</h4>
       <div class="diagram-box">M48                        &larr; 헤더 시작
 FMAT,2
 METRIC,TZ
@@ -241,17 +287,17 @@ X25.40Y20.32               &larr; 좌표 (&empty;0.8mm 구멍)
 X25.40Y22.86
 M30                        &larr; 프로그램 끝</div>
 
-      <h4 style="margin:32px 0 16px; color:var(--accent-green);">드릴 사이즈별 절삭 조건 (자동 계산)</h4>
+      <h4 data-i18n="drillCondTitle" style="margin:32px 0 16px; color:var(--accent-green);">드릴 사이즈별 절삭 조건 (자동 계산)</h4>
       <table class="data-table">
-        <thead><tr><th>드릴 직경</th><th>용도</th><th class="num">이송 (mm/min)</th><th class="num">RPM</th><th class="num">펙 깊이</th><th>드릴 사이클</th></tr></thead>
+        <thead><tr><th data-i18n="thDia">드릴 직경</th><th data-i18n="thUse">용도</th><th class="num" data-i18n="thFeed">이송 (mm/min)</th><th class="num">RPM</th><th class="num" data-i18n="thPeck">펙 깊이</th><th data-i18n="thCycle">드릴 사이클</th></tr></thead>
         <tbody>
-          <tr><td class="highlight">&empty;0.6mm</td><td>비아 홀</td><td class="num">200</td><td class="num">30,000</td><td class="num">0.3mm</td><td>G83 (펙)</td></tr>
-          <tr><td class="highlight">&empty;0.8mm</td><td>IC 핀</td><td class="num">300</td><td class="num">29,842</td><td class="num">0.3mm</td><td>G83</td></tr>
-          <tr><td class="highlight">&empty;1.0mm</td><td>표준 부품</td><td class="num">400</td><td class="num">23,873</td><td class="num">0.5mm</td><td>G83</td></tr>
-          <tr><td class="highlight">&empty;1.2mm</td><td>헤더 핀</td><td class="num">600</td><td class="num">19,894</td><td class="num">0.5mm</td><td>G81</td></tr>
-          <tr><td class="highlight">&empty;1.5mm</td><td>대형 부품</td><td class="num">600</td><td class="num">15,915</td><td class="num">0.8mm</td><td>G81</td></tr>
-          <tr><td class="highlight">&empty;2.0mm</td><td>마운트 홀</td><td class="num">800</td><td class="num">11,937</td><td class="num">0.8mm</td><td>G81</td></tr>
-          <tr><td class="highlight">&empty;3.175mm</td><td>보드 고정</td><td class="num">1,000</td><td class="num">7,519</td><td class="num">-</td><td>G81</td></tr>
+          <tr><td class="highlight">&empty;0.6mm</td><td data-i18n="useVia">비아 홀</td><td class="num">200</td><td class="num">30,000</td><td class="num">0.3mm</td><td>G83 (Peck)</td></tr>
+          <tr><td class="highlight">&empty;0.8mm</td><td data-i18n="useIC">IC 핀</td><td class="num">300</td><td class="num">29,842</td><td class="num">0.3mm</td><td>G83</td></tr>
+          <tr><td class="highlight">&empty;1.0mm</td><td data-i18n="useStd">표준 부품</td><td class="num">400</td><td class="num">23,873</td><td class="num">0.5mm</td><td>G83</td></tr>
+          <tr><td class="highlight">&empty;1.2mm</td><td data-i18n="useHeader">헤더 핀</td><td class="num">600</td><td class="num">19,894</td><td class="num">0.5mm</td><td>G81</td></tr>
+          <tr><td class="highlight">&empty;1.5mm</td><td data-i18n="useLarge">대형 부품</td><td class="num">600</td><td class="num">15,915</td><td class="num">0.8mm</td><td>G81</td></tr>
+          <tr><td class="highlight">&empty;2.0mm</td><td data-i18n="useMount">마운트 홀</td><td class="num">800</td><td class="num">11,937</td><td class="num">0.8mm</td><td>G81</td></tr>
+          <tr><td class="highlight">&empty;3.175mm</td><td data-i18n="useBoard">보드 고정</td><td class="num">1,000</td><td class="num">7,519</td><td class="num">-</td><td>G81</td></tr>
         </tbody>
       </table>
     </div>
@@ -261,38 +307,38 @@ M30                        &larr; 프로그램 끝</div>
     <!-- P2 - SOFTWARE -->
     <div id="p2-software">
       <span class="section-label-purple">DRILL SOFTWARE</span>
-      <h3 style="margin-bottom:12px;">자동 드릴링 소프트웨어</h3>
-      <p class="section-desc">Python CLI 도구 (~400줄). 파싱 &rarr; 경로 최적화 &rarr; G-code 생성 원스톱.</p>
+      <h3 data-i18n="swTitle" style="margin-bottom:12px;">자동 드릴링 소프트웨어</h3>
+      <p class="section-desc" data-i18n="swDesc">Python CLI 도구 (~400줄). 파싱 &rarr; 경로 최적화 &rarr; G-code 생성 원스톱.</p>
 
-      <h4 style="margin:24px 0 16px; color:var(--accent-purple);">처리 파이프라인</h4>
+      <h4 data-i18n="pipelineTitle" style="margin:24px 0 16px; color:var(--accent-purple);">처리 파이프라인</h4>
       <div class="diagram-box">┌─────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐
 | .drl    | &rarr; | Excellon | &rarr; |   Path   | &rarr; |  G-code  |
 | File    |    | Parser   |    | Optimizer|    | Generator|
 └─────────┘    └──────────┘    └──────────┘    └──────────┘
                     |               |                |
-             Tool Table +    Nearest-Neighbor   .gcode 출력
-             좌표 추출        TSP + 2-opt       G81/G83 사이클
-                             50~80% 절감        RPM/Feed 자동</div>
+             Tool Table +    Nearest-Neighbor   .gcode output
+             Coord Extract      TSP + 2-opt     G81/G83 Cycle
+                             50~80% reduction   RPM/Feed Auto</div>
 
       <div class="card-grid">
         <div class="card">
           <div class="card-icon">&#128196;</div>
           <h3>Excellon Parser</h3>
-          <p>Metric/Imperial, TZ/LZ, 소수점 형식 모두 지원. PTH/NPTH 자동 감지. KiCad 9 + EasyEDA Pro 호환.</p>
+          <p data-i18n="cardParser">Metric/Imperial, TZ/LZ, 소수점 형식 모두 지원. PTH/NPTH 자동 감지. KiCad 9 + EasyEDA Pro 호환.</p>
         </div>
         <div class="card">
           <div class="card-icon">&#128736;</div>
           <h3>Path Optimizer</h3>
-          <p>Nearest-Neighbor + 2-opt 로컬 서치. 147개 홀 기준 이동거리 50~80% 절감. 공구별 독립 최적화.</p>
+          <p data-i18n="cardOptimizer">Nearest-Neighbor + 2-opt 로컬 서치. 147개 홀 기준 이동거리 50~80% 절감. 공구별 독립 최적화.</p>
         </div>
         <div class="card">
           <div class="card-icon">&#128190;</div>
           <h3>G-code Generator</h3>
-          <p>공구 교환(M6), 펙 드릴(G83), 스핀들 스핀업 대기. 드릴 직경별 Feed/RPM 자동 산출.</p>
+          <p data-i18n="cardGcode">공구 교환(M6), 펙 드릴(G83), 스핀들 스핀업 대기. 드릴 직경별 Feed/RPM 자동 산출.</p>
         </div>
       </div>
 
-      <h4 style="margin:32px 0 16px; color:var(--accent-purple);">CLI 사용법</h4>
+      <h4 style="margin:32px 0 16px; color:var(--accent-purple);">CLI Usage</h4>
       <div class="diagram-box">$ python pcb_drill.py board-PTH.drl
 
 ============================================================
@@ -319,30 +365,30 @@ G-code lines: 312</div>
     <!-- P2 - HARDWARE -->
     <div id="p2-hardware">
       <span class="section-label-green">HARDWARE DESIGN</span>
-      <h3 style="margin-bottom:12px;">하드웨어 설계</h3>
-      <p class="section-desc">경량 갠트리 구조. CNC 밀링과 독립된 전용 장비. 고속 Z축(15mm 단스트로크)으로 최대 드릴링 효율.</p>
+      <h3 data-i18n="hwTitle" style="margin-bottom:12px;">하드웨어 설계</h3>
+      <p class="section-desc" data-i18n="hwDesc">경량 갠트리 구조. CNC 밀링과 독립된 전용 장비. 고속 Z축(15mm 단스트로크)으로 최대 드릴링 효율.</p>
 
       <div class="card-grid-2">
         <div class="card">
-          <h3 style="color:var(--accent-green);">경량 설계</h3>
-          <p>MGN12H + MGN9H 리니어 레일. NEMA17 스테퍼. PCB 드릴링에 토크보다 속도 우선. Z축 0.2Nm 경량 모터로 빠른 왕복.</p>
+          <h3 data-i18n="hwLight" style="color:var(--accent-green);">경량 설계</h3>
+          <p data-i18n="hwLightDesc">MGN12H + MGN9H 리니어 레일. NEMA17 스테퍼. PCB 드릴링에 토크보다 속도 우선. Z축 0.2Nm 경량 모터로 빠른 왕복.</p>
         </div>
         <div class="card">
-          <h3 style="color:var(--accent-green);">프레셔 풋</h3>
-          <p>스프링 로딩 방식 (2~4N). 드릴 후퇴 시 PCB 들림 방지. 버 발생 억제. 0.6mm 마이크로 드릴 파손 방지의 핵심.</p>
+          <h3 data-i18n="hwFoot" style="color:var(--accent-green);">프레셔 풋</h3>
+          <p data-i18n="hwFootDesc">스프링 로딩 방식 (2~4N). 드릴 후퇴 시 PCB 들림 방지. 버 발생 억제. 0.6mm 마이크로 드릴 파손 방지의 핵심.</p>
         </div>
       </div>
 
-      <h4 style="margin:32px 0 16px; color:var(--accent-green);">정렬 시스템</h4>
+      <h4 data-i18n="alignTitle" style="margin:32px 0 16px; color:var(--accent-green);">정렬 시스템</h4>
       <div class="diagram-box">    ┌──────────────────────────────────────┐
     |                                      |
-    |   Pin&#9675;                        Pin&#9675;   |  &larr; 1.0mm 정밀 다웰핀
+    |   Pin&#9675;                        Pin&#9675;   |  &larr; 1.0mm Precision Dowel Pin
     |   ┌────────────────────────────┐     |
     |   |                            |     |
-    |  ═╪════════════════════════════╪═    |  &larr; 알루미늄 L-클램프
+    |  ═╪════════════════════════════╪═    |  &larr; Aluminum L-Clamp
     |   |        PCB Board           |     |
     |   |      (200 x 300mm)         |     |
-    |  ═╪════════════════════════════╪═    |  &larr; 알루미늄 L-클램프
+    |  ═╪════════════════════════════╪═    |  &larr; Aluminum L-Clamp
     |   |                            |     |
     |   └────────────────────────────┘     |
     |   Pin&#9675;                        Pin&#9675;   |
@@ -353,46 +399,291 @@ G-code lines: 312</div>
 
     <div class="divider"></div>
 
+    <!-- P2 - ASSEMBLY -->
+    <div id="p2-assembly">
+      <span class="section-label-orange">ASSEMBLY GUIDE</span>
+      <h3 data-i18n="asmTitle" style="margin-bottom:12px;">조립 순서 (9단계)</h3>
+      <p class="section-desc" data-i18n="asmDesc">갠트리 구조 PCB 드릴링 머신. 핵심은 Z축 정밀도 &mdash; 1mm 피치 리드스크류 필수.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="step-num" style="background:rgba(126,231,135,0.15);color:var(--accent-green);">1</div>
+          <h3 data-i18n="asm1t">베이스 + X축 빔</h3>
+          <p data-i18n="asm1d">알루미늄 베이스(400&times;500mm) 위에 2040 V-slot X축 빔 2개를 전면/후면에 고정. 수평 확인.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">2040 500mm &times;2</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(126,231,135,0.15);color:var(--accent-green);">2</div>
+          <h3 data-i18n="asm2t">X축 리니어 레일</h3>
+          <p data-i18n="asm2d">X축 빔 위에 MGN12H 300mm 레일 2개 설치. 블록 장착. T8 리드스크류 X축 설치.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">MGN12H 300mm &times;2, T8 300mm</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(126,231,135,0.15);color:var(--accent-green);">3</div>
+          <h3 data-i18n="asm3t">갠트리 조립</h3>
+          <p data-i18n="asm3d">사이드 플레이트 2장으로 X 블록과 Y축 빔(2040 400mm) 연결. 갠트리 브리지 형성.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">2040 400mm</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(88,166,255,0.15);color:var(--accent-blue);">4</div>
+          <h3 data-i18n="asm4t">Y축 + Z축 리니어</h3>
+          <p data-i18n="asm4d">갠트리 빔에 MGN12H Y축 레일 &rarr; Z축 빔(200mm) 수직 &rarr; MGN9H Z축 레일 + 블록.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">MGN12H 200mm, MGN9H 100mm</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(88,166,255,0.15);color:var(--accent-blue);">5</div>
+          <h3 data-i18n="asm5t">리드스크류 + 커플링</h3>
+          <p data-i18n="asm5d">Y/Z축 T8 리드스크류 설치. 커플링 5&times;8 모터축 연결. 백래시 너트 장착.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">T8 200mm, T8 80mm (1mm pitch)</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(88,166,255,0.15);color:var(--accent-blue);">6</div>
+          <h3 data-i18n="asm6t">모터 장착</h3>
+          <p data-i18n="asm6d">NEMA17 XY축(0.4Nm) + Z축(0.2Nm 경량) 장착. 커플링 체결, 축 정렬 확인.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">NEMA17 &times;3</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(240,136,62,0.15);color:var(--accent-orange);">7</div>
+          <h3 data-i18n="asm7t">스핀들 설치</h3>
+          <p data-i18n="asm7d">Z축 캐리지에 PCB 스핀들 200W 클램프 고정. 프레셔 풋 장착. ER11 콜렛으로 드릴비트 체결.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">200W Spindle, Pressure Foot, ER11</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(121,192,255,0.15);color:var(--accent-cyan);">8</div>
+          <h3 data-i18n="asm8t">전자부 배선</h3>
+          <p data-i18n="asm8d">MKS DLC32 + TMC2209 &times;3. 24V PSU 연결. 리미트 스위치 6개 + 비상정지. 스핀들 컨트롤러.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">MKS DLC32, TMC2209&times;3, 24V PSU</p>
+        </div>
+        <div class="card">
+          <div class="step-num" style="background:rgba(227,179,65,0.15);color:var(--accent-yellow);">9</div>
+          <h3 data-i18n="asm9t">워크홀딩 + 테스트</h3>
+          <p data-i18n="asm9d">MDF 희생판 &rarr; PCB 클램프 바 &rarr; 다웰핀 &rarr; USB 현미경 정렬 &rarr; 테스트 드릴링.</p>
+          <p style="font-size:0.78rem;color:var(--accent-cyan);margin-top:6px;font-weight:600;">MDF, Clamp, Dowel Pin, USB Microscope</p>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong data-i18n="warnKey">핵심:</strong> <span data-i18n="warnText">Z축 T8 리드스크류는 <strong>1mm 피치</strong> 필수 (2mm 피치보다 정밀). 프레셔 풋(2~4N 스프링)은 PCB 들림/버 방지 필수. 드릴비트는 카바이드(초경) 전용 &mdash; HSS 불가.</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- P2 - PROCUREMENT -->
+    <div id="p2-procurement">
+      <span class="section-label-green">PROCUREMENT + 3D CAD</span>
+      <h3 data-i18n="procTitle" style="margin-bottom:12px;">부품 구매 + 3D CAD</h3>
+      <p class="section-desc" data-i18n="procDesc">4개 카테고리 &times; 34개 부품 구매처 + 3D CAD 다운로드 링크.</p>
+
+      <!-- A. 기구부 -->
+      <div class="cat">
+        <div class="cat-id" style="background:rgba(126,231,135,0.15);color:var(--accent-green)">A</div>
+        <div class="cat-name" style="color:var(--accent-green)" data-i18n="catA">기구부 (프레임 + 리니어)</div>
+        <span class="cat-cnt">12</span>
+      </div>
+      <table class="data-table"><thead><tr><th>#</th><th data-i18n="thPart">품명 / 사양</th><th class="center" data-i18n="thQty">수량</th><th data-i18n="thVendor">구매처</th><th>3D CAD</th></tr></thead><tbody>
+      <tr><td class="center">1</td><td><div class="name">2040 V-slot 500mm</div><div class="spec" data-i18n="specA1">X축 베이스</div></td><td class="center">2</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-2040-V-slot-aluminum-extrusion-500mm.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altA1">국내: 오픈빌드코리아</span></td>
+      <td class="cad"><a href="https://grabcad.com/library?q=2040+V-slot" target="_blank">GrabCAD</a></td></tr>
+      <tr><td class="center">2</td><td><div class="name">2040 V-slot 400mm</div><div class="spec" data-i18n="specA2">Y축 갠트리 브리지</div></td><td class="center">2</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-2040-V-slot-aluminum-400mm.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">3</td><td><div class="name">2040 V-slot 200mm</div><div class="spec" data-i18n="specA3">Z축 수직</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-2040-V-slot-200mm.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">4</td><td><div class="name">MGN12H 300mm</div><div class="spec" data-i18n="specA4">X축, 블록 포함</div></td><td class="center">2</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-MGN12H-linear-rail-300mm.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altA4">블록 포함 세트 구매</span></td>
+      <td class="cad"><a href="https://grabcad.com/library?q=MGN12H" target="_blank">GrabCAD</a></td></tr>
+      <tr><td class="center">5</td><td><div class="name">MGN12H 200mm</div><div class="spec" data-i18n="specA5">Y축, 블록 포함</div></td><td class="center">2</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-MGN12H-linear-rail-200mm.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">6</td><td><div class="name">MGN9H 100mm</div><div class="spec" data-i18n="specA6">Z축, 경량</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-MGN9H-linear-rail-100mm.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><a href="https://grabcad.com/library?q=MGN9H" target="_blank">GrabCAD</a></td></tr>
+      <tr><td class="center">7</td><td><div class="name">T8 Lead Screw 300mm</div><div class="spec" data-i18n="specA7">2mm 피치, X축</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-T8-lead-screw-300mm-2mm-pitch.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><a href="https://grabcad.com/library?q=T8+lead+screw" target="_blank">GrabCAD</a></td></tr>
+      <tr><td class="center">8</td><td><div class="name">T8 Lead Screw 200mm</div><div class="spec" data-i18n="specA8">2mm 피치, Y축</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-T8-lead-screw-200mm.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">9</td><td><div class="name">T8 Lead Screw 80mm</div><div class="spec" data-i18n="specA9">1mm 피치, Z축 미세제어</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-T8-lead-screw-1mm-pitch.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altA9">Z축 정밀: 1mm 피치 필수</span></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">10</td><td><div class="name" data-i18n="nameA10">알루미늄 베이스</div><div class="spec" data-i18n="specA10">300&times;400&times;10mm 머신 베드</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-aluminum-plate-300x400x10mm.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altA10">국내: 알루미늄119 주문절단</span></td>
+      <td class="cad"><span class="src" data-i18n="selfDesign">자체 설계</span></td></tr>
+      <tr><td class="center">11</td><td><div class="name" data-i18n="nameA11">갠트리/캐리지 플레이트</div><div class="spec" data-i18n="specA11">6~8mm 알루미늄 3매</div></td><td class="center">3</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-CNC-gantry-plate-aluminum-6mm.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src" data-i18n="selfDesign">자체 설계</span></td></tr>
+      <tr><td class="center">12</td><td><div class="name" data-i18n="nameA12">커플링 5&times;8 + 볼트류</div><div class="spec" data-i18n="specA12">모터-스크류 연결</div></td><td class="center">lot</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-flexible-coupling-5x8mm.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><a href="https://grabcad.com/library?q=flexible+coupling+5x8" target="_blank">GrabCAD</a></td></tr>
+      </tbody></table>
+
+      <!-- B. 전자부 -->
+      <div class="cat">
+        <div class="cat-id" style="background:rgba(240,136,62,0.15);color:var(--accent-orange)">B</div>
+        <div class="cat-name" style="color:var(--accent-orange)" data-i18n="catB">전자부 (모터 + 컨트롤러 + 전원)</div>
+        <span class="cat-cnt">9</span>
+      </div>
+      <table class="data-table"><thead><tr><th>#</th><th data-i18n="thPart">품명 / 사양</th><th class="center" data-i18n="thQty">수량</th><th data-i18n="thVendor">구매처</th><th>3D CAD</th></tr></thead><tbody>
+      <tr><td class="center">13</td><td><div class="name">NEMA17 0.4Nm</div><div class="spec" data-i18n="specB13">XY축, 42mm</div></td><td class="center">2</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-NEMA17-stepper-motor-0.4Nm-42mm.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altDM">국내: 디바이스마트</span></td>
+      <td class="cad"><a href="https://raw.githubusercontent.com/Robolink-projects/nema17-shinano-kenshi-STP-42E2131-solidworks-design/main/Part8.STEP" target="_blank">GitHub STEP</a><span class="src"> (Direct DL)</span></td></tr>
+      <tr><td class="center">14</td><td><div class="name">NEMA17 0.2Nm</div><div class="spec" data-i18n="specB14">Z축, 경량 고속</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-NEMA17-stepper-motor-0.2Nm-short.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src">(42mm)</span></td></tr>
+      <tr><td class="center">15</td><td><div class="name">PCB Spindle 200W ER11</div><div class="spec" data-i18n="specB15">10,000~30,000 RPM 브러시리스</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-PCB-drilling-spindle-200W-ER11-brushless.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altB15">속도 컨트롤러 세트 구매 추천</span></td>
+      <td class="cad"><a href="https://grabcad.com/library?q=PCB+spindle+ER11" target="_blank">GrabCAD</a></td></tr>
+      <tr><td class="center">16</td><td><div class="name" data-i18n="nameB16">스핀들 속도 컨트롤러</div><div class="spec" data-i18n="specB16">PWM 제어 RPM 조절</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-brushless-spindle-speed-controller-PWM.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">17</td><td><div class="name">MKS DLC32 GRBL</div><div class="spec" data-i18n="specB17">3축 ESP32 기반</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-MKS-DLC32-GRBL-CNC-board-ESP32.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altB17">공식: Makerbase Store</span></td>
+      <td class="cad"><a href="https://grabcad.com/library?q=CNC+controller+board" target="_blank">GrabCAD</a></td></tr>
+      <tr><td class="center">18</td><td><div class="name">TMC2209</div><div class="spec" data-i18n="specB18">저소음 1/256 마이크로스텝</div></td><td class="center">3</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-TMC2209-stepper-driver.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altB18">국내: 디바이스마트 / 엘레파츠</span></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">19</td><td><div class="name">24V 10A PSU</div><div class="spec" data-i18n="specB19">메인 전원, 스위칭</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.devicemart.co.kr/goods/search?keyword=24V+10A+%EC%8A%A4%EC%9C%84%EC%B9%AD" target="_blank" data-i18n="vendB19">디바이스마트</a><span class="alt" data-i18n="altB19">대체: 엘레파츠</span></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">20</td><td><div class="name" data-i18n="nameB20">리미트 스위치</div><div class="spec" data-i18n="specB20">마이크로 스위치 XYZ 양단</div></td><td class="center">6</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-micro-limit-switch-CNC-endstop.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altDM">국내: 디바이스마트</span></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">21</td><td><div class="name" data-i18n="nameB21">비상정지 + 배선</div><div class="spec" data-i18n="specB21">E-Stop 버튼 + 배선</div></td><td class="center">lot</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-emergency-stop-button-wiring-CNC.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      </tbody></table>
+
+      <!-- C. 워크홀딩 -->
+      <div class="cat">
+        <div class="cat-id" style="background:rgba(188,140,255,0.15);color:var(--accent-purple)">C</div>
+        <div class="cat-name" style="color:var(--accent-purple)" data-i18n="catC">워크홀딩 + 정렬</div>
+        <span class="cat-cnt">5</span>
+      </div>
+      <table class="data-table"><thead><tr><th>#</th><th data-i18n="thPart">품명 / 사양</th><th class="center" data-i18n="thQty">수량</th><th data-i18n="thVendor">구매처</th><th>3D CAD</th></tr></thead><tbody>
+      <tr><td class="center">22</td><td><div class="name" data-i18n="nameC22">희생판 MDF</div><div class="spec">200&times;300mm &times;5</div></td><td class="center">5</td>
+      <td class="vendor"><a href="https://www.coupang.com/np/search?q=MDF+200x300mm" target="_blank" data-i18n="vendC22">쿠팡</a><span class="alt" data-i18n="altC22">대체: 다이소 / 목재상</span></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">23</td><td><div class="name" data-i18n="nameC23">PCB 클램프 바</div><div class="spec" data-i18n="specC23">알루미늄 L형 고정용</div></td><td class="center">1 set</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-PCB-clamp-bar-aluminum-CNC.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altC23">자체 제작 가능 (L형 알루미늄)</span></td>
+      <td class="cad"><span class="src" data-i18n="selfDesign">자체 설계</span></td></tr>
+      <tr><td class="center">24</td><td><div class="name" data-i18n="nameC24">정밀 다웰핀 1.0mm</div><div class="spec" data-i18n="specC24">PCB 위치결정 반복 정밀도</div></td><td class="center">lot</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-precision-dowel-pin-1mm.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altMisumi">국내: 미스미</span></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">25</td><td><div class="name" data-i18n="nameC25">프레셔 풋 (스프링식)</div><div class="spec" data-i18n="specC25">2~4N PCB 들림/버 방지</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-PCB-drilling-pressure-foot-spring.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altC25">PCB 드릴링 전용 액세서리</span></td>
+      <td class="cad"><a href="https://grabcad.com/library?q=pressure+foot+PCB+drill" target="_blank">GrabCAD</a></td></tr>
+      <tr><td class="center">26</td><td><div class="name" data-i18n="nameC26">USB 현미경 카메라</div><div class="spec" data-i18n="specC26">5MP 정렬 확인용</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-USB-digital-microscope-5MP.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altCoupang">대체: 쿠팡</span></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      </tbody></table>
+
+      <!-- D. 드릴 비트 + 콜렛 -->
+      <div class="cat">
+        <div class="cat-id" style="background:rgba(121,192,255,0.15);color:var(--accent-cyan)">D</div>
+        <div class="cat-name" style="color:var(--accent-cyan)" data-i18n="catD">드릴 비트 + 콜렛</div>
+        <span class="cat-cnt">8</span>
+      </div>
+      <table class="data-table"><thead><tr><th>#</th><th data-i18n="thPart">품명 / 사양</th><th class="center" data-i18n="thQty">수량</th><th data-i18n="thVendor">구매처</th><th>3D CAD</th></tr></thead><tbody>
+      <tr><td class="center">27</td><td><div class="name">&empty;0.6mm Carbide Drill</div><div class="spec" data-i18n="specD27">비아 홀, 30,000 RPM</div></td><td class="center">10</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-0.6mm-carbide-PCB-drill-bit.html" target="_blank">AliExpress</a><span class="alt" data-i18n="altD27">세트 구매 추천 (0.6~3.175mm)</span></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">28</td><td><div class="name">&empty;0.8mm Carbide Drill</div><div class="spec">IC Pin, 29,842 RPM</div></td><td class="center">10</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-0.8mm-carbide-micro-drill-PCB.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">29</td><td><div class="name">&empty;1.0mm Carbide Drill</div><div class="spec" data-i18n="specD29">표준 부품, 23,873 RPM</div></td><td class="center">10</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-1.0mm-carbide-drill-bit-PCB.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">30</td><td><div class="name">&empty;1.2mm Carbide Drill</div><div class="spec" data-i18n="specD30">헤더 핀, 19,894 RPM</div></td><td class="center">5</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-1.2mm-carbide-drill-bit.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">31</td><td><div class="name">&empty;1.5mm Carbide Drill</div><div class="spec" data-i18n="specD31">대형 부품, 15,915 RPM</div></td><td class="center">5</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-1.5mm-carbide-drill-bit-PCB.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">32</td><td><div class="name">&empty;2.0mm Carbide Drill</div><div class="spec" data-i18n="specD32">마운트 홀, 11,937 RPM</div></td><td class="center">5</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-2.0mm-carbide-drill-bit-PCB.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">33</td><td><div class="name">&empty;3.175mm (1/8&quot;) Carbide Drill</div><div class="spec" data-i18n="specD33">보드 고정홀, 7,519 RPM</div></td><td class="center">3</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-3.175mm-carbide-drill-bit-PCB.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><span class="src">-</span></td></tr>
+      <tr><td class="center">34</td><td><div class="name">ER11 Collet Set</div><div class="spec" data-i18n="specD34">스핀들 장착용</div></td><td class="center">1</td>
+      <td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-ER11-collet-set-spring-collet.html" target="_blank">AliExpress</a></td>
+      <td class="cad"><a href="https://grabcad.com/library?q=ER11+collet" target="_blank">GrabCAD</a></td></tr>
+      </tbody></table>
+
+      <h4 style="margin:32px 0 16px; color:var(--accent-orange);">3D CAD Direct Downloads</h4>
+      <div class="cad-dl">
+        <a href="https://raw.githubusercontent.com/Robolink-projects/nema17-shinano-kenshi-STP-42E2131-solidworks-design/main/Part8.STEP" target="_blank"><div class="ci">STEP</div><div><div class="cn">NEMA17 42mm Stepper</div><div class="cs">GitHub &mdash; 155KB STEP Direct DL</div></div></a>
+        <a href="https://grabcad.com/library?q=MGN12H" target="_blank"><div class="ci">STEP</div><div><div class="cn">MGN12H Linear Rail+Block</div><div class="cs">GrabCAD &mdash; STEP</div></div></a>
+        <a href="https://grabcad.com/library?q=MGN9H" target="_blank"><div class="ci">STEP</div><div><div class="cn">MGN9H Mini Rail</div><div class="cs">GrabCAD &mdash; STEP</div></div></a>
+        <a href="https://grabcad.com/library?q=T8+lead+screw" target="_blank"><div class="ci">STEP</div><div><div class="cn">T8 Lead Screw</div><div class="cs">GrabCAD &mdash; STEP</div></div></a>
+        <a href="https://grabcad.com/library?q=2040+V-slot+extrusion" target="_blank"><div class="ci">STEP</div><div><div class="cn">2040 V-slot Profile</div><div class="cs">GrabCAD &mdash; STEP</div></div></a>
+        <a href="https://grabcad.com/library?q=TMC2209" target="_blank"><div class="ci">STEP</div><div><div class="cn">TMC2209 Driver</div><div class="cs">GrabCAD &mdash; STEP</div></div></a>
+      </div>
+
+      <div class="note-box">
+        <strong data-i18n="cadTipLabel">GrabCAD 검색 팁:</strong> <span data-i18n="cadTipText">grabcad.com 무료 계정 가입 후 MGN12H, MGN9H, T8, 2040 V-slot 등을 검색하면 STEP/IGES 파일을 무료 다운로드할 수 있습니다.</span>
+      </div>
+
+      <h4 data-i18n="strategyTitle" style="margin:32px 0 16px; color:var(--accent-green);">구매 전략</h4>
+      <div class="note-box" style="border-color:var(--accent-green); background:rgba(126,231,135,0.04);">
+        <strong style="color:var(--accent-green);" data-i18n="stratAli">AliExpress 일괄 구매 (1차 추천)</strong><br>
+        <span data-i18n="stratAliDesc">PCB 드릴링 머신 부품의 80% 이상을 AliExpress에서 구매 가능합니다. "PCB drilling machine kit"로 검색하면 프레임+리니어+모터 세트도 있습니다. 배송 2~3주.</span>
+      </div>
+      <div class="note-box" style="border-color:var(--accent-yellow); background:rgba(227,179,65,0.04);">
+        <strong style="color:var(--accent-yellow);" data-i18n="stratSet">세트 구매 추천 품목</strong><br>
+        <span data-i18n="stratSetDesc">&bull; <strong>스핀들 + 속도 컨트롤러</strong>: 세트 구매 시 호환성 보장<br>&bull; <strong>MGN12H 레일 + 블록</strong>: 세트 구매 (별도 구매 시 호환 문제)<br>&bull; <strong>카바이드 드릴 비트</strong>: 0.6~3.175mm 혼합 세트<br>&bull; <strong>MKS DLC32 + TMC2209</strong>: Makerbase 공식 스토어 세트</span>
+      </div>
+      <div class="note-box" style="border-color:var(--accent-orange); background:rgba(240,136,62,0.04);">
+        <strong style="color:var(--accent-orange);" data-i18n="stratLocal">국내 구매 (당일배송)</strong><br>
+        <span data-i18n="stratLocalDesc">&bull; <strong>디바이스마트 / 엘레파츠</strong>: 24V PSU, TMC2209 드라이버, 리미트 스위치<br>&bull; <strong>쿠팡</strong>: MDF 희생판, USB 현미경, 소모품<br>&bull; <strong>미스미</strong>: 정밀 다웰핀, 볼트류</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
     <!-- PRICE LOCK GATE -->
     <div id="lock-gate" style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:48px 40px; text-align:center; margin:40px 0;">
       <div style="font-size:3rem; margin-bottom:16px; opacity:0.6;">&#128274;</div>
-      <h3 style="margin-bottom:8px; color:var(--text-heading);">Restricted Section</h3>
-      <p style="color:var(--text-secondary); margin-bottom:24px; font-size:0.95rem;">BOM 및 예산 정보는 비공개입니다.</p>
+      <h3 style="margin-bottom:8px; color:var(--text-heading);" data-i18n="lockTitle">Restricted Section</h3>
+      <p style="color:var(--text-secondary); margin-bottom:24px; font-size:0.95rem;" data-i18n="lockDesc">BOM 및 예산 정보는 비공개입니다.</p>
       <div style="display:inline-flex; gap:8px; align-items:center;">
         <input type="password" id="lock-pw" placeholder="Password" style="background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 16px; color:var(--text-primary); font-size:14px; width:180px; outline:none; font-family:var(--font-main);" onfocus="this.style.borderColor='var(--accent-green)'" onblur="this.style.borderColor='var(--border)'">
         <button onclick="unlock()" style="background:var(--accent-green-dim); color:#fff; border:none; border-radius:var(--radius-sm); padding:10px 20px; font-size:14px; font-weight:600; cursor:pointer; font-family:var(--font-main); transition:background 0.2s;" onmouseover="this.style.background='#2ea043'" onmouseout="this.style.background='var(--accent-green-dim)'">Unlock</button>
       </div>
-      <p id="lock-err" style="color:var(--accent-red); margin-top:12px; font-size:0.85rem; display:none;">Incorrect password.</p>
-      <p style="margin-top:20px;"><a href="/pcb-drill-bom.html" style="color:var(--accent-green); font-size:0.9rem;">&#128196; 전체 부품 목록 (Parts List) &rarr;</a></p>
+      <p id="lock-err" style="color:var(--accent-red); margin-top:12px; font-size:0.85rem; display:none;" data-i18n="lockErr">Incorrect password.</p>
+      <p style="margin-top:20px;"><a href="/pcb-drill-bom.html" style="color:var(--accent-green); font-size:0.9rem;" data-i18n="lockBomLink">&#128196; 전체 부품 목록 (Parts List) &rarr;</a></p>
     </div>
 
     <!-- P2 - BOM (LOCKED) -->
     <div id="p2-bom" data-locked style="display:none">
       <span class="section-label-green">BILL OF MATERIALS</span>
-      <h3 style="margin-bottom:24px;">PCB-D300 BOM + 원가</h3>
+      <h3 style="margin-bottom:24px;">PCB-D300 BOM</h3>
 
       <table class="data-table">
-        <thead><tr><th>카테고리</th><th>항목</th><th class="center">수량</th><th class="num">소계 (&#8361;)</th></tr></thead>
+        <thead><tr><th data-i18n="bomCat">카테고리</th><th data-i18n="bomItem">항목</th><th class="center" data-i18n="thQty">수량</th><th class="num" data-i18n="bomSub">소계 (&#8361;)</th></tr></thead>
         <tbody>
-          <tr><td rowspan="5" style="font-weight:700; color:var(--accent-green); vertical-align:middle;">기구부</td><td>2040 V-slot 프로파일 (X+Y+Z)</td><td class="center">5</td><td class="num">33,000</td></tr>
-          <tr><td>MGN12H 레일 300+200mm (XY)</td><td class="center">4+1</td><td class="num">64,000</td></tr>
-          <tr><td>T8 리드스크류 (X+Y+Z)</td><td class="center">3</td><td class="num">21,000</td></tr>
-          <tr><td>알루미늄 베이스 + 플레이트</td><td class="center">lot</td><td class="num">75,000</td></tr>
-          <tr><td>커플링 + 기타 하드웨어</td><td class="center">lot</td><td class="num">20,000</td></tr>
+          <tr><td rowspan="5" style="font-weight:700; color:var(--accent-green); vertical-align:middle;" data-i18n="bomFrame">기구부</td><td>2040 V-slot (X+Y+Z)</td><td class="center">5</td><td class="num">33,000</td></tr>
+          <tr><td>MGN12H Rail 300+200mm (XY)</td><td class="center">4+1</td><td class="num">64,000</td></tr>
+          <tr><td>T8 Lead Screw (X+Y+Z)</td><td class="center">3</td><td class="num">21,000</td></tr>
+          <tr><td data-i18n="bomBase">알루미늄 베이스 + 플레이트</td><td class="center">lot</td><td class="num">75,000</td></tr>
+          <tr><td data-i18n="bomCoupling">커플링 + 기타 하드웨어</td><td class="center">lot</td><td class="num">20,000</td></tr>
 
-          <tr><td rowspan="5" style="font-weight:700; color:var(--accent-green); vertical-align:middle;">전자부</td><td>NEMA17 스테퍼 (XY 0.4Nm + Z 0.2Nm)</td><td class="center">3</td><td class="num">29,000</td></tr>
-          <tr><td>200W PCB 스핀들 ER11 + 컨트롤러</td><td class="center">1</td><td class="num">105,000</td></tr>
-          <tr><td>GRBL CNC 보드 + TMC2209 &times;3</td><td class="center">1</td><td class="num">53,000</td></tr>
+          <tr><td rowspan="5" style="font-weight:700; color:var(--accent-green); vertical-align:middle;" data-i18n="bomElec">전자부</td><td>NEMA17 (XY 0.4Nm + Z 0.2Nm)</td><td class="center">3</td><td class="num">29,000</td></tr>
+          <tr><td>200W PCB Spindle ER11 + Controller</td><td class="center">1</td><td class="num">105,000</td></tr>
+          <tr><td>GRBL CNC Board + TMC2209 &times;3</td><td class="center">1</td><td class="num">53,000</td></tr>
           <tr><td>PSU (24V 10A)</td><td class="center">1</td><td class="num">20,000</td></tr>
-          <tr><td>리미트스위치 + E-Stop + 배선</td><td class="center">lot</td><td class="num">30,000</td></tr>
+          <tr><td data-i18n="bomSwitch">리미트스위치 + E-Stop + 배선</td><td class="center">lot</td><td class="num">30,000</td></tr>
 
-          <tr><td rowspan="3" style="font-weight:700; color:var(--accent-green); vertical-align:middle;">워크홀딩</td><td>희생판 MDF + PCB 클램프</td><td class="center">lot</td><td class="num">13,000</td></tr>
-          <tr><td>프레셔 풋 (스프링식)</td><td class="center">1</td><td class="num">35,000</td></tr>
-          <tr><td>USB 현미경 + 다웰핀</td><td class="center">lot</td><td class="num">29,000</td></tr>
+          <tr><td rowspan="3" style="font-weight:700; color:var(--accent-green); vertical-align:middle;" data-i18n="bomWork">워크홀딩</td><td data-i18n="bomMdf">희생판 MDF + PCB 클램프</td><td class="center">lot</td><td class="num">13,000</td></tr>
+          <tr><td data-i18n="bomFoot">프레셔 풋 (스프링식)</td><td class="center">1</td><td class="num">35,000</td></tr>
+          <tr><td data-i18n="bomMicro">USB 현미경 + 다웰핀</td><td class="center">lot</td><td class="num">29,000</td></tr>
 
-          <tr><td style="font-weight:700; color:var(--accent-green);">드릴비트</td><td>카바이드 마이크로 드릴 (0.6~3.175mm) + ER11 콜렛</td><td class="center">lot</td><td class="num">77,000</td></tr>
+          <tr><td style="font-weight:700; color:var(--accent-green);" data-i18n="bomDrill">드릴비트</td><td data-i18n="bomDrillDesc">카바이드 마이크로 드릴 (0.6~3.175mm) + ER11 콜렛</td><td class="center">lot</td><td class="num">77,000</td></tr>
 
-          <tr class="total-row"><td colspan="3">PCB-D300 총 원가</td><td class="num" style="font-size:1.1rem;">&#8361;629,000</td></tr>
+          <tr class="total-row"><td colspan="3" data-i18n="bomTotal">PCB-D300 총 원가</td><td class="num" style="font-size:1.1rem;">&#8361;629,000</td></tr>
         </tbody>
       </table>
     </div>
@@ -406,30 +697,30 @@ G-code lines: 312</div>
 <section class="section" id="budget" data-locked style="display:none">
   <div class="container">
     <span class="section-label-green">05 &mdash; BUDGET SUMMARY</span>
-    <h2 class="section-title">예산 총괄</h2>
+    <h2 class="section-title" data-i18n="budgetTitle">예산 총괄</h2>
 
     <div class="cost-summary">
       <div style="text-align:center;">
-        <div class="cost-label">PCB-D300 총 원가</div>
+        <div class="cost-label" data-i18n="costLabel">PCB-D300 총 원가</div>
         <div class="cost-big">&#8361;629,000</div>
         <div class="cost-label" style="margin-top:4px;">~$460 USD</div>
       </div>
     </div>
 
-    <h4 style="margin:32px 0 16px; color:var(--accent-green);">카테고리별 비용 구성</h4>
+    <h4 data-i18n="costBreakdown" style="margin:32px 0 16px; color:var(--accent-green);">카테고리별 비용 구성</h4>
     <table class="data-table">
-      <thead><tr><th>카테고리</th><th>내역</th><th class="num">금액 (&#8361;)</th><th class="num">비율</th></tr></thead>
+      <thead><tr><th data-i18n="bomCat">카테고리</th><th data-i18n="costDetail">내역</th><th class="num" data-i18n="costAmount">금액 (&#8361;)</th><th class="num" data-i18n="costRatio">비율</th></tr></thead>
       <tbody>
-        <tr><td class="green">기구부</td><td>V-slot 프로파일, MGN12H 레일, T8 리드스크류, 알루미늄 베이스, 커플링</td><td class="num">213,000</td><td class="num">33.9%</td></tr>
-        <tr><td class="green">전자부</td><td>NEMA17 스테퍼, 200W 스핀들, GRBL+TMC2209, PSU, 리미트스위치/배선</td><td class="num">237,000</td><td class="num">37.7%</td></tr>
-        <tr><td class="green">워크홀딩</td><td>희생판 MDF, PCB 클램프, 프레셔 풋, USB 현미경, 다웰핀</td><td class="num">77,000</td><td class="num">12.2%</td></tr>
-        <tr><td class="green">드릴비트</td><td>카바이드 마이크로 드릴 (0.6~3.175mm) + ER11 콜렛 세트</td><td class="num">77,000</td><td class="num">12.2%</td></tr>
+        <tr><td class="green" data-i18n="bomFrame">기구부</td><td data-i18n="costFrameDesc">V-slot 프로파일, MGN12H 레일, T8 리드스크류, 알루미늄 베이스, 커플링</td><td class="num">213,000</td><td class="num">33.9%</td></tr>
+        <tr><td class="green" data-i18n="bomElec">전자부</td><td data-i18n="costElecDesc">NEMA17 스테퍼, 200W 스핀들, GRBL+TMC2209, PSU, 리미트스위치/배선</td><td class="num">237,000</td><td class="num">37.7%</td></tr>
+        <tr><td class="green" data-i18n="bomWork">워크홀딩</td><td data-i18n="costWorkDesc">희생판 MDF, PCB 클램프, 프레셔 풋, USB 현미경, 다웰핀</td><td class="num">77,000</td><td class="num">12.2%</td></tr>
+        <tr><td class="green" data-i18n="bomDrill">드릴비트</td><td data-i18n="costDrillDesc">카바이드 마이크로 드릴 (0.6~3.175mm) + ER11 콜렛 세트</td><td class="num">77,000</td><td class="num">12.2%</td></tr>
         <tr class="total-row"><td colspan="2">TOTAL</td><td class="num" style="font-size:1.1rem;">&#8361;629,000</td><td class="num">100%</td></tr>
       </tbody>
     </table>
 
     <div class="note-box">
-      <strong>구매 전략:</strong> AliExpress 직구 시 국내 대비 30~50% 절감. 카바이드 드릴비트는 10본 세트 구매 권장 (파손 대비). 스핀들+컨트롤러 세트 구매 시 호환성 보장.
+      <strong data-i18n="budgetTipLabel">구매 전략:</strong> <span data-i18n="budgetTipText">AliExpress 직구 시 국내 대비 30~50% 절감. 카바이드 드릴비트는 10본 세트 구매 권장 (파손 대비). 스핀들+컨트롤러 세트 구매 시 호환성 보장.</span>
     </div>
   </div>
 </section>
@@ -440,39 +731,39 @@ G-code lines: 312</div>
 <section class="section" id="roadmap">
   <div class="container">
     <span class="section-label-green">06 &mdash; DEVELOPMENT ROADMAP</span>
-    <h2 class="section-title">개발 로드맵</h2>
-    <p class="section-desc">부품 조달부터 첫 PCB 드릴링까지의 마일스톤.</p>
+    <h2 class="section-title" data-i18n="roadmapTitle">개발 로드맵</h2>
+    <p class="section-desc" data-i18n="roadmapDesc">부품 조달부터 첫 PCB 드릴링까지의 마일스톤.</p>
 
     <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-dot green"></div>
         <div class="timeline-date">Phase 1</div>
-        <div class="timeline-title">부품 조달 (AliExpress + 국내)</div>
-        <div class="timeline-desc">V-slot 프로파일, MGN12H 레일, T8 리드스크류, NEMA17 모터, 200W 스핀들 주문. AliExpress 2~3주 배송. 카바이드 드릴비트 국내 구매.</div>
+        <div class="timeline-title" data-i18n="road1t">부품 조달 (AliExpress + 국내)</div>
+        <div class="timeline-desc" data-i18n="road1d">V-slot 프로파일, MGN12H 레일, T8 리드스크류, NEMA17 모터, 200W 스핀들 주문. AliExpress 2~3주 배송. 카바이드 드릴비트 국내 구매.</div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot green"></div>
         <div class="timeline-date">Phase 2</div>
-        <div class="timeline-title">프레임 + 리니어 모션 조립</div>
-        <div class="timeline-desc">2040 V-slot 프로파일 갠트리 프레임 조립. MGN12H 레일 XY축 + MGN9H Z축 설치. T8 리드스크류 + 커플링 조립. 알루미늄 베이스 플레이트 고정.</div>
+        <div class="timeline-title" data-i18n="road2t">프레임 + 리니어 모션 조립</div>
+        <div class="timeline-desc" data-i18n="road2d">2040 V-slot 프로파일 갠트리 프레임 조립. MGN12H 레일 XY축 + MGN9H Z축 설치. T8 리드스크류 + 커플링 조립. 알루미늄 베이스 플레이트 고정.</div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot blue"></div>
         <div class="timeline-date">Phase 3</div>
-        <div class="timeline-title">전자부 + GRBL 펌웨어</div>
-        <div class="timeline-desc">GRBL CNC 보드 + TMC2209 드라이버 설치. NEMA17 배선. 200W 스핀들 + 컨트롤러 연결. 리미트스위치 + E-Stop 배선. GRBL 파라미터 설정.</div>
+        <div class="timeline-title" data-i18n="road3t">전자부 + GRBL 펌웨어</div>
+        <div class="timeline-desc" data-i18n="road3d">GRBL CNC 보드 + TMC2209 드라이버 설치. NEMA17 배선. 200W 스핀들 + 컨트롤러 연결. 리미트스위치 + E-Stop 배선. GRBL 파라미터 설정.</div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot purple"></div>
         <div class="timeline-date">Phase 4</div>
-        <div class="timeline-title">Excellon 파서 소프트웨어 완성</div>
-        <div class="timeline-desc">Python CLI 도구 개발. Excellon .drl 파서 (Metric/Imperial, TZ/LZ). Nearest-Neighbor + 2-opt TSP 경로 최적화. G81/G83 드릴 사이클 G-code 생성.</div>
+        <div class="timeline-title" data-i18n="road4t">Excellon 파서 소프트웨어 완성</div>
+        <div class="timeline-desc" data-i18n="road4d">Python CLI 도구 개발. Excellon .drl 파서 (Metric/Imperial, TZ/LZ). Nearest-Neighbor + 2-opt TSP 경로 최적화. G81/G83 드릴 사이클 G-code 생성.</div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot orange"></div>
         <div class="timeline-date">Phase 5</div>
-        <div class="timeline-title">캘리브레이션 + 첫 PCB 드릴링 테스트</div>
-        <div class="timeline-desc">XY 직각도 검증. Z축 수직도 조정. 프레셔 풋 스프링 장력 세팅. 희생판 MDF 장착. 0.8mm 드릴로 테스트 보드 가공. 홀 위치 정밀도 검증 (USB 현미경).</div>
+        <div class="timeline-title" data-i18n="road5t">캘리브레이션 + 첫 PCB 드릴링 테스트</div>
+        <div class="timeline-desc" data-i18n="road5d">XY 직각도 검증. Z축 수직도 조정. 프레셔 풋 스프링 장력 세팅. 희생판 MDF 장착. 0.8mm 드릴로 테스트 보드 가공. 홀 위치 정밀도 검증 (USB 현미경).</div>
       </div>
     </div>
   </div>
@@ -482,12 +773,25 @@ G-code lines: 312</div>
      FOOTER
      ============================================================ -->
 <div class="footer">
-  <p style="margin-bottom:8px;">
+  <p style="margin-bottom:12px;">
     <a href="https://sy-baek.shop">&larr; sy-baek.shop</a>
   </p>
-  <p>PCB-D300: Auto-Drilling System &mdash; Engineering Proposal v1.0</p>
-  <p style="margin:16px 0 8px; color:var(--text-secondary);">
-    다른 프로젝트: <a href="/cnc-milling.html">CNC-M200 4축 밀링</a>
+  <p style="margin-bottom:16px; font-size:0.92rem; color:var(--text-secondary);">PCB-D300: Auto-Drilling System &mdash; Engineering Proposal v1.0</p>
+  <p style="margin-bottom:16px;">
+    <a href="/pcb-drill-purchase.html" style="color:var(--accent-green);" data-i18n="footPurchase">구매 가이드 + 조립 순서</a>
+    &nbsp;&middot;&nbsp;
+    <a href="/pcb-drill-bom.html" style="color:var(--accent-orange);">BOM</a>
+    &nbsp;&middot;&nbsp;
+    <a href="/pcb-drill-photos.html" style="color:var(--accent-cyan);" data-i18n="footPhotos">부품 포토 카탈로그</a>
+    &nbsp;&middot;&nbsp;
+    <a href="/pcb-drill-3d.html" style="color:var(--accent-purple);" data-i18n="foot3d">3D 조립 뷰어</a>
+  </p>
+  <p style="margin-bottom:12px; color:var(--text-secondary);" data-i18n="footOther">
+    다른 프로젝트: <a href="/kp3s-drill.html">KP3S PCB Drill</a>
+    &nbsp;&middot;&nbsp;
+    <a href="/cnc-milling.html">CNC-M200</a>
+    &nbsp;&middot;&nbsp;
+    <a href="/cnc-fc350.html">CNC-FC350</a>
   </p>
   <p>&copy; 2026 SY-BAEK Engineering. All rights reserved.</p>
 </div>
@@ -496,6 +800,265 @@ G-code lines: 312</div>
 <script>
 function unlock(){var p=document.getElementById('lock-pw');if(p.value==='seung'){document.querySelectorAll('[data-locked]').forEach(function(el){el.style.display='';});document.getElementById('lock-gate').style.display='none';}else{document.getElementById('lock-err').style.display='block';p.value='';p.focus();}}
 document.getElementById('lock-pw').addEventListener('keydown',function(e){if(e.key==='Enter')unlock();});
+
+var T={
+ko:{
+heroDesc:'Excellon .drl 파일 자동 파싱 → TSP 경로 최적화 → 카바이드 마이크로 드릴링<br><span style="color:var(--accent-green);">KiCad / EasyEDA 네이티브 지원</span> · Python CLI · G-code 자동 생성',
+btnPurchase:'🛒 구매 가이드 + 조립',btnBom:'📋 BOM + 원가',btnPhotos:'📷 부품 포토 카탈로그',btn3d:'🔩 3D 조립 뷰어',
+toc1:'사양 총괄',toc2:'Excellon 드릴 파일 파서',toc3:'자동 드릴링 소프트웨어',toc4:'하드웨어 설계',toc5:'조립 순서',toc6:'부품 구매 + 3D CAD',toc7:'BOM + 원가',toc8:'예산 총괄',toc9:'개발 로드맵',
+tocPurchase:'→ 구매 가이드 + 조립 순서',tocBom:'→ BOM + 원가 (Parts List)',tocPhotos:'→ 부품 포토 카탈로그',toc3dViewer:'→ 3D 조립 뷰어',
+productDesc:'Excellon .drl 파일 자동 파싱. 경로 최적화(TSP). 0.6~3.175mm 카바이드 자동 드릴링. KiCad/EasyEDA 네이티브 지원.',
+specTitle:'사양 총괄',specWork:'작업 영역',specZ:'Z 트래블',specZval:'15mm (단스트로크)',specXY:'XY 해상도',specRepeat:'반복정도',specSpindle:'스핀들',specSpindleVal:'200W 브러시리스 ER11',specCtrl:'컨트롤러',specInput:'입력 파일',
+excellonTitle:'Excellon 드릴 파일 파서',excellonDesc:'업계 표준 NC 드릴 파일 형식. KiCad, EasyEDA, Altium 등 모든 PCB CAD에서 출력.',excellonStructure:'Excellon .drl 파일 구조',
+drillCondTitle:'드릴 사이즈별 절삭 조건 (자동 계산)',thDia:'드릴 직경',thUse:'용도',thFeed:'이송 (mm/min)',thPeck:'펙 깊이',thCycle:'드릴 사이클',
+useVia:'비아 홀',useIC:'IC 핀',useStd:'표준 부품',useHeader:'헤더 핀',useLarge:'대형 부품',useMount:'마운트 홀',useBoard:'보드 고정',
+swTitle:'자동 드릴링 소프트웨어',swDesc:'Python CLI 도구 (~400줄). 파싱 → 경로 최적화 → G-code 생성 원스톱.',pipelineTitle:'처리 파이프라인',
+cardParser:'Metric/Imperial, TZ/LZ, 소수점 형식 모두 지원. PTH/NPTH 자동 감지. KiCad 9 + EasyEDA Pro 호환.',
+cardOptimizer:'Nearest-Neighbor + 2-opt 로컬 서치. 147개 홀 기준 이동거리 50~80% 절감. 공구별 독립 최적화.',
+cardGcode:'공구 교환(M6), 펙 드릴(G83), 스핀들 스핀업 대기. 드릴 직경별 Feed/RPM 자동 산출.',
+hwTitle:'하드웨어 설계',hwDesc:'경량 갠트리 구조. CNC 밀링과 독립된 전용 장비. 고속 Z축(15mm 단스트로크)으로 최대 드릴링 효율.',
+hwLight:'경량 설계',hwLightDesc:'MGN12H + MGN9H 리니어 레일. NEMA17 스테퍼. PCB 드릴링에 토크보다 속도 우선. Z축 0.2Nm 경량 모터로 빠른 왕복.',
+hwFoot:'프레셔 풋',hwFootDesc:'스프링 로딩 방식 (2~4N). 드릴 후퇴 시 PCB 들림 방지. 버 발생 억제. 0.6mm 마이크로 드릴 파손 방지의 핵심.',
+alignTitle:'정렬 시스템',
+asmTitle:'조립 순서 (9단계)',asmDesc:'갠트리 구조 PCB 드릴링 머신. 핵심은 Z축 정밀도 — 1mm 피치 리드스크류 필수.',
+asm1t:'베이스 + X축 빔',asm1d:'알루미늄 베이스(400×500mm) 위에 2040 V-slot X축 빔 2개를 전면/후면에 고정. 수평 확인.',
+asm2t:'X축 리니어 레일',asm2d:'X축 빔 위에 MGN12H 300mm 레일 2개 설치. 블록 장착. T8 리드스크류 X축 설치.',
+asm3t:'갠트리 조립',asm3d:'사이드 플레이트 2장으로 X 블록과 Y축 빔(2040 400mm) 연결. 갠트리 브리지 형성.',
+asm4t:'Y축 + Z축 리니어',asm4d:'갠트리 빔에 MGN12H Y축 레일 → Z축 빔(200mm) 수직 → MGN9H Z축 레일 + 블록.',
+asm5t:'리드스크류 + 커플링',asm5d:'Y/Z축 T8 리드스크류 설치. 커플링 5×8 모터축 연결. 백래시 너트 장착.',
+asm6t:'모터 장착',asm6d:'NEMA17 XY축(0.4Nm) + Z축(0.2Nm 경량) 장착. 커플링 체결, 축 정렬 확인.',
+asm7t:'스핀들 설치',asm7d:'Z축 캐리지에 PCB 스핀들 200W 클램프 고정. 프레셔 풋 장착. ER11 콜렛으로 드릴비트 체결.',
+asm8t:'전자부 배선',asm8d:'MKS DLC32 + TMC2209 ×3. 24V PSU 연결. 리미트 스위치 6개 + 비상정지. 스핀들 컨트롤러.',
+asm9t:'워크홀딩 + 테스트',asm9d:'MDF 희생판 → PCB 클램프 바 → 다웰핀 → USB 현미경 정렬 → 테스트 드릴링.',
+warnKey:'핵심:',warnText:'Z축 T8 리드스크류는 <strong>1mm 피치</strong> 필수 (2mm 피치보다 정밀). 프레셔 풋(2~4N 스프링)은 PCB 들림/버 방지 필수. 드릴비트는 카바이드(초경) 전용 — HSS 불가.',
+procTitle:'부품 구매 + 3D CAD',procDesc:'4개 카테고리 × 34개 부품 구매처 + 3D CAD 다운로드 링크.',
+catA:'기구부 (프레임 + 리니어)',catB:'전자부 (모터 + 컨트롤러 + 전원)',catC:'워크홀딩 + 정렬',catD:'드릴 비트 + 콜렛',
+thPart:'품명 / 사양',thQty:'수량',thVendor:'구매처',
+specA1:'X축 베이스',specA2:'Y축 갠트리 브리지',specA3:'Z축 수직',specA4:'X축, 블록 포함',specA5:'Y축, 블록 포함',specA6:'Z축, 경량',specA7:'2mm 피치, X축',specA8:'2mm 피치, Y축',specA9:'1mm 피치, Z축 미세제어',specA10:'300×400×10mm 머신 베드',specA11:'6~8mm 알루미늄 3매',specA12:'모터-스크류 연결',
+altA1:'국내: 오픈빌드코리아',altA4:'블록 포함 세트 구매',altA9:'Z축 정밀: 1mm 피치 필수',altA10:'국내: 알루미늄119 주문절단',
+nameA10:'알루미늄 베이스',nameA11:'갠트리/캐리지 플레이트',nameA12:'커플링 5×8 + 볼트류',
+selfDesign:'자체 설계',
+specB13:'XY축, 42mm',specB14:'Z축, 경량 고속',specB15:'10,000~30,000 RPM 브러시리스',nameB16:'스핀들 속도 컨트롤러',specB16:'PWM 제어 RPM 조절',specB17:'3축 ESP32 기반',specB18:'저소음 1/256 마이크로스텝',specB19:'메인 전원, 스위칭',nameB20:'리미트 스위치',specB20:'마이크로 스위치 XYZ 양단',nameB21:'비상정지 + 배선',specB21:'E-Stop 버튼 + 배선',
+altDM:'국내: 디바이스마트',altB15:'속도 컨트롤러 세트 구매 추천',altB17:'공식: Makerbase Store',altB18:'국내: 디바이스마트 / 엘레파츠',altB19:'대체: 엘레파츠',vendB19:'디바이스마트',
+nameC22:'희생판 MDF',nameC23:'PCB 클램프 바',specC23:'알루미늄 L형 고정용',nameC24:'정밀 다웰핀 1.0mm',specC24:'PCB 위치결정 반복 정밀도',nameC25:'프레셔 풋 (스프링식)',specC25:'2~4N PCB 들림/버 방지',nameC26:'USB 현미경 카메라',specC26:'5MP 정렬 확인용',
+vendC22:'쿠팡',altC22:'대체: 다이소 / 목재상',altC23:'자체 제작 가능 (L형 알루미늄)',altMisumi:'국내: 미스미',altC25:'PCB 드릴링 전용 액세서리',altCoupang:'대체: 쿠팡',
+specD27:'비아 홀, 30,000 RPM',specD29:'표준 부품, 23,873 RPM',specD30:'헤더 핀, 19,894 RPM',specD31:'대형 부품, 15,915 RPM',specD32:'마운트 홀, 11,937 RPM',specD33:'보드 고정홀, 7,519 RPM',specD34:'스핀들 장착용',altD27:'세트 구매 추천 (0.6~3.175mm)',
+cadTipLabel:'GrabCAD 검색 팁:',cadTipText:'grabcad.com 무료 계정 가입 후 MGN12H, MGN9H, T8, 2040 V-slot 등을 검색하면 STEP/IGES 파일을 무료 다운로드할 수 있습니다.',
+strategyTitle:'구매 전략',stratAli:'AliExpress 일괄 구매 (1차 추천)',stratAliDesc:'PCB 드릴링 머신 부품의 80% 이상을 AliExpress에서 구매 가능합니다. "PCB drilling machine kit"로 검색하면 프레임+리니어+모터 세트도 있습니다. 배송 2~3주.',
+stratSet:'세트 구매 추천 품목',stratSetDesc:'• <strong>스핀들 + 속도 컨트롤러</strong>: 세트 구매 시 호환성 보장<br>• <strong>MGN12H 레일 + 블록</strong>: 세트 구매 (별도 구매 시 호환 문제)<br>• <strong>카바이드 드릴 비트</strong>: 0.6~3.175mm 혼합 세트<br>• <strong>MKS DLC32 + TMC2209</strong>: Makerbase 공식 스토어 세트',
+stratLocal:'국내 구매 (당일배송)',stratLocalDesc:'• <strong>디바이스마트 / 엘레파츠</strong>: 24V PSU, TMC2209 드라이버, 리미트 스위치<br>• <strong>쿠팡</strong>: MDF 희생판, USB 현미경, 소모품<br>• <strong>미스미</strong>: 정밀 다웰핀, 볼트류',
+lockTitle:'Restricted Section',lockDesc:'BOM 및 예산 정보는 비공개입니다.',lockErr:'비밀번호가 틀렸습니다.',lockBomLink:'📄 전체 부품 목록 (Parts List) →',
+bomCat:'카테고리',bomItem:'항목',bomSub:'소계 (₩)',bomFrame:'기구부',bomElec:'전자부',bomWork:'워크홀딩',bomDrill:'드릴비트',
+bomBase:'알루미늄 베이스 + 플레이트',bomCoupling:'커플링 + 기타 하드웨어',bomSwitch:'리미트스위치 + E-Stop + 배선',bomMdf:'희생판 MDF + PCB 클램프',bomFoot:'프레셔 풋 (스프링식)',bomMicro:'USB 현미경 + 다웰핀',bomDrillDesc:'카바이드 마이크로 드릴 (0.6~3.175mm) + ER11 콜렛',bomTotal:'PCB-D300 총 원가',
+budgetTitle:'예산 총괄',costLabel:'PCB-D300 총 원가',costBreakdown:'카테고리별 비용 구성',costDetail:'내역',costAmount:'금액 (₩)',costRatio:'비율',
+costFrameDesc:'V-slot 프로파일, MGN12H 레일, T8 리드스크류, 알루미늄 베이스, 커플링',costElecDesc:'NEMA17 스테퍼, 200W 스핀들, GRBL+TMC2209, PSU, 리미트스위치/배선',costWorkDesc:'희생판 MDF, PCB 클램프, 프레셔 풋, USB 현미경, 다웰핀',costDrillDesc:'카바이드 마이크로 드릴 (0.6~3.175mm) + ER11 콜렛 세트',
+budgetTipLabel:'구매 전략:',budgetTipText:'AliExpress 직구 시 국내 대비 30~50% 절감. 카바이드 드릴비트는 10본 세트 구매 권장 (파손 대비). 스핀들+컨트롤러 세트 구매 시 호환성 보장.',
+roadmapTitle:'개발 로드맵',roadmapDesc:'부품 조달부터 첫 PCB 드릴링까지의 마일스톤.',
+road1t:'부품 조달 (AliExpress + 국내)',road1d:'V-slot 프로파일, MGN12H 레일, T8 리드스크류, NEMA17 모터, 200W 스핀들 주문. AliExpress 2~3주 배송. 카바이드 드릴비트 국내 구매.',
+road2t:'프레임 + 리니어 모션 조립',road2d:'2040 V-slot 프로파일 갠트리 프레임 조립. MGN12H 레일 XY축 + MGN9H Z축 설치. T8 리드스크류 + 커플링 조립. 알루미늄 베이스 플레이트 고정.',
+road3t:'전자부 + GRBL 펌웨어',road3d:'GRBL CNC 보드 + TMC2209 드라이버 설치. NEMA17 배선. 200W 스핀들 + 컨트롤러 연결. 리미트스위치 + E-Stop 배선. GRBL 파라미터 설정.',
+road4t:'Excellon 파서 소프트웨어 완성',road4d:'Python CLI 도구 개발. Excellon .drl 파서 (Metric/Imperial, TZ/LZ). Nearest-Neighbor + 2-opt TSP 경로 최적화. G81/G83 드릴 사이클 G-code 생성.',
+road5t:'캘리브레이션 + 첫 PCB 드릴링 테스트',road5d:'XY 직각도 검증. Z축 수직도 조정. 프레셔 풋 스프링 장력 세팅. 희생판 MDF 장착. 0.8mm 드릴로 테스트 보드 가공. 홀 위치 정밀도 검증 (USB 현미경).',
+footPurchase:'구매 가이드 + 조립 순서',footPhotos:'부품 포토 카탈로그',foot3d:'3D 조립 뷰어',footOther:'다른 프로젝트: <a href="/kp3s-drill.html">KP3S PCB Drill</a> · <a href="/cnc-milling.html">CNC-M200</a> · <a href="/cnc-fc350.html">CNC-FC350</a>'
+},
+en:{
+heroDesc:'Automatic Excellon .drl parsing → TSP path optimization → Carbide micro-drilling<br><span style="color:var(--accent-green);">Native KiCad / EasyEDA support</span> · Python CLI · Auto G-code generation',
+btnPurchase:'🛒 Purchase Guide + Assembly',btnBom:'📋 BOM + Cost',btnPhotos:'📷 Parts Photo Catalog',btn3d:'🔩 3D Assembly Viewer',
+toc1:'Specifications',toc2:'Excellon Drill File Parser',toc3:'Auto-Drilling Software',toc4:'Hardware Design',toc5:'Assembly Sequence',toc6:'Parts Procurement + 3D CAD',toc7:'BOM + Cost',toc8:'Budget Summary',toc9:'Development Roadmap',
+tocPurchase:'→ Purchase Guide + Assembly',tocBom:'→ BOM + Cost (Parts List)',tocPhotos:'→ Parts Photo Catalog',toc3dViewer:'→ 3D Assembly Viewer',
+productDesc:'Automatic Excellon .drl parsing. TSP path optimization. 0.6~3.175mm carbide auto-drilling. Native KiCad/EasyEDA support.',
+specTitle:'Specifications',specWork:'Work Area',specZ:'Z Travel',specZval:'15mm (short stroke)',specXY:'XY Resolution',specRepeat:'Repeatability',specSpindle:'Spindle',specSpindleVal:'200W Brushless ER11',specCtrl:'Controller',specInput:'Input File',
+excellonTitle:'Excellon Drill File Parser',excellonDesc:'Industry-standard NC drill file format. Exported by all PCB CAD tools including KiCad, EasyEDA, and Altium.',excellonStructure:'Excellon .drl File Structure',
+drillCondTitle:'Cutting Parameters by Drill Size (Auto-calculated)',thDia:'Drill Dia.',thUse:'Application',thFeed:'Feed (mm/min)',thPeck:'Peck Depth',thCycle:'Drill Cycle',
+useVia:'Via Hole',useIC:'IC Pin',useStd:'Standard Component',useHeader:'Header Pin',useLarge:'Large Component',useMount:'Mounting Hole',useBoard:'Board Fixture',
+swTitle:'Auto-Drilling Software',swDesc:'Python CLI tool (~400 lines). Parsing → Path optimization → G-code generation in one step.',pipelineTitle:'Processing Pipeline',
+cardParser:'Supports Metric/Imperial, TZ/LZ, and decimal formats. Auto-detects PTH/NPTH. Compatible with KiCad 9 + EasyEDA Pro.',
+cardOptimizer:'Nearest-Neighbor + 2-opt local search. 50~80% travel reduction on 147-hole benchmark. Independent optimization per tool.',
+cardGcode:'Tool change (M6), peck drilling (G83), spindle spin-up delay. Auto-calculates Feed/RPM per drill diameter.',
+hwTitle:'Hardware Design',hwDesc:'Lightweight gantry structure. Dedicated PCB drilling machine independent of CNC milling. High-speed Z-axis (15mm short stroke) for maximum drilling efficiency.',
+hwLight:'Lightweight Design',hwLightDesc:'MGN12H + MGN9H linear rails. NEMA17 steppers. Speed over torque for PCB drilling. Z-axis 0.2Nm lightweight motor for rapid reciprocation.',
+hwFoot:'Pressure Foot',hwFootDesc:'Spring-loaded design (2~4N). Prevents PCB lift during drill retraction. Suppresses burr formation. Critical for preventing 0.6mm micro-drill breakage.',
+alignTitle:'Alignment System',
+asmTitle:'Assembly Sequence (9 Steps)',asmDesc:'Gantry-style PCB drilling machine. Key focus: Z-axis precision — 1mm pitch lead screw is mandatory.',
+asm1t:'Base + X-Axis Beams',asm1d:'Mount two 2040 V-slot X-axis beams (front/rear) on aluminum base (400×500mm). Verify level.',
+asm2t:'X-Axis Linear Rails',asm2d:'Install two MGN12H 300mm rails on X-axis beams. Mount blocks. Install T8 lead screw for X-axis.',
+asm3t:'Gantry Assembly',asm3d:'Connect X blocks to Y-axis beam (2040 400mm) using two side plates. Form gantry bridge.',
+asm4t:'Y-Axis + Z-Axis Linear',asm4d:'Mount MGN12H Y-axis rail on gantry beam → vertical Z-axis beam (200mm) → MGN9H Z-axis rail + block.',
+asm5t:'Lead Screws + Couplings',asm5d:'Install Y/Z axis T8 lead screws. Connect 5×8 couplings to motor shafts. Install anti-backlash nuts.',
+asm6t:'Motor Installation',asm6d:'Mount NEMA17 XY-axis (0.4Nm) + Z-axis (0.2Nm lightweight). Secure couplings, verify axis alignment.',
+asm7t:'Spindle Installation',asm7d:'Clamp PCB spindle 200W to Z-axis carriage. Install pressure foot. Secure drill bit with ER11 collet.',
+asm8t:'Electronics Wiring',asm8d:'MKS DLC32 + TMC2209 ×3. Connect 24V PSU. Wire 6 limit switches + E-stop. Spindle controller.',
+asm9t:'Work-holding + Testing',asm9d:'Sacrificial MDF → PCB clamp bars → dowel pins → USB microscope alignment → test drilling.',
+warnKey:'Key Point:',warnText:'Z-axis T8 lead screw must be <strong>1mm pitch</strong> (more precise than 2mm). Pressure foot (2~4N spring) is essential for PCB lift/burr prevention. Drill bits must be carbide — HSS not suitable.',
+procTitle:'Parts Procurement + 3D CAD',procDesc:'4 categories × 34 parts with vendor links + 3D CAD downloads.',
+catA:'Mechanical (Frame + Linear Motion)',catB:'Electronics (Motors + Controller + Power)',catC:'Work-holding + Alignment',catD:'Drill Bits + Collets',
+thPart:'Part / Specification',thQty:'Qty',thVendor:'Vendor',
+specA1:'X-axis base',specA2:'Y-axis gantry bridge',specA3:'Z-axis vertical',specA4:'X-axis, with block',specA5:'Y-axis, with block',specA6:'Z-axis, lightweight',specA7:'2mm pitch, X-axis',specA8:'2mm pitch, Y-axis',specA9:'1mm pitch, Z-axis fine control',specA10:'300×400×10mm machine bed',specA11:'6~8mm aluminum ×3',specA12:'Motor-screw connection',
+altA1:'Korea: OpenBuild Korea',altA4:'Buy as set with block',altA9:'Z-axis precision: 1mm pitch mandatory',altA10:'Korea: Aluminum119 custom cut',
+nameA10:'Aluminum Base Plate',nameA11:'Gantry/Carriage Plates',nameA12:'Coupling 5×8 + Hardware',
+selfDesign:'Custom Design',
+specB13:'XY-axis, 42mm',specB14:'Z-axis, lightweight high-speed',specB15:'10,000~30,000 RPM brushless',nameB16:'Spindle Speed Controller',specB16:'PWM RPM control',specB17:'3-axis ESP32 based',specB18:'Silent 1/256 microstepping',specB19:'Main power, switching',nameB20:'Limit Switches',specB20:'Micro switch, XYZ both ends',nameB21:'E-Stop + Wiring',specB21:'E-Stop button + wiring harness',
+altDM:'Korea: DeviceMart',altB15:'Buy spindle+controller set recommended',altB17:'Official: Makerbase Store',altB18:'Korea: DeviceMart / Eleparts',altB19:'Alt: Eleparts',vendB19:'DeviceMart',
+nameC22:'Sacrificial MDF',nameC23:'PCB Clamp Bars',specC23:'Aluminum L-bracket fixture',nameC24:'Precision Dowel Pin 1.0mm',specC24:'PCB positioning repeatability',nameC25:'Pressure Foot (Spring-loaded)',specC25:'2~4N PCB lift/burr prevention',nameC26:'USB Microscope Camera',specC26:'5MP alignment verification',
+vendC22:'Coupang',altC22:'Alt: Daiso / lumber shop',altC23:'Can be self-fabricated (L-shaped aluminum)',altMisumi:'Korea: MISUMI',altC25:'PCB drilling dedicated accessory',altCoupang:'Alt: Coupang',
+specD27:'Via hole, 30,000 RPM',specD29:'Standard component, 23,873 RPM',specD30:'Header pin, 19,894 RPM',specD31:'Large component, 15,915 RPM',specD32:'Mounting hole, 11,937 RPM',specD33:'Board fixture hole, 7,519 RPM',specD34:'For spindle mounting',altD27:'Buy mixed set recommended (0.6~3.175mm)',
+cadTipLabel:'GrabCAD Tip:',cadTipText:'Sign up for a free GrabCAD account and search for MGN12H, MGN9H, T8, 2040 V-slot to download free STEP/IGES files.',
+strategyTitle:'Procurement Strategy',stratAli:'AliExpress Bulk Order (Primary)',stratAliDesc:'Over 80% of PCB drilling machine parts available on AliExpress. Search "PCB drilling machine kit" for frame+linear+motor bundles. Shipping: 2~3 weeks.',
+stratSet:'Recommended Bundle Items',stratSetDesc:'• <strong>Spindle + Speed Controller</strong>: Buy as set for compatibility<br>• <strong>MGN12H Rail + Block</strong>: Buy as set (separate purchase may cause compatibility issues)<br>• <strong>Carbide Drill Bits</strong>: Mixed set 0.6~3.175mm<br>• <strong>MKS DLC32 + TMC2209</strong>: Makerbase official store bundle',
+stratLocal:'Local Purchase (Same-day Delivery)',stratLocalDesc:'• <strong>DeviceMart / Eleparts</strong>: 24V PSU, TMC2209 drivers, limit switches<br>• <strong>Coupang</strong>: MDF sacrificial boards, USB microscope, consumables<br>• <strong>MISUMI</strong>: Precision dowel pins, fasteners',
+lockTitle:'Restricted Section',lockDesc:'BOM and budget information is restricted.',lockErr:'Incorrect password.',lockBomLink:'📄 Full Parts List →',
+bomCat:'Category',bomItem:'Item',bomSub:'Subtotal (₩)',bomFrame:'Mechanical',bomElec:'Electronics',bomWork:'Work-holding',bomDrill:'Drill Bits',
+bomBase:'Aluminum base + plates',bomCoupling:'Couplings + hardware',bomSwitch:'Limit switches + E-Stop + wiring',bomMdf:'Sacrificial MDF + PCB clamps',bomFoot:'Pressure Foot (spring-loaded)',bomMicro:'USB microscope + dowel pins',bomDrillDesc:'Carbide micro drills (0.6~3.175mm) + ER11 collets',bomTotal:'PCB-D300 Total Cost',
+budgetTitle:'Budget Summary',costLabel:'PCB-D300 Total Cost',costBreakdown:'Cost Breakdown by Category',costDetail:'Details',costAmount:'Amount (₩)',costRatio:'Ratio',
+costFrameDesc:'V-slot profiles, MGN12H rails, T8 lead screws, aluminum base, couplings',costElecDesc:'NEMA17 steppers, 200W spindle, GRBL+TMC2209, PSU, limit switches/wiring',costWorkDesc:'Sacrificial MDF, PCB clamps, pressure foot, USB microscope, dowel pins',costDrillDesc:'Carbide micro drills (0.6~3.175mm) + ER11 collet set',
+budgetTipLabel:'Strategy:',budgetTipText:'AliExpress direct purchase saves 30~50% vs domestic. Buy carbide drill bits in 10-packs (breakage buffer). Spindle+controller sets ensure compatibility.',
+roadmapTitle:'Development Roadmap',roadmapDesc:'Milestones from parts procurement to first PCB drilling.',
+road1t:'Parts Procurement (AliExpress + Local)',road1d:'Order V-slot profiles, MGN12H rails, T8 lead screws, NEMA17 motors, 200W spindle. AliExpress 2~3 week delivery. Carbide drill bits from local vendors.',
+road2t:'Frame + Linear Motion Assembly',road2d:'Assemble 2040 V-slot gantry frame. Install MGN12H XY-axis + MGN9H Z-axis rails. Assemble T8 lead screws + couplings. Secure aluminum base plate.',
+road3t:'Electronics + GRBL Firmware',road3d:'Install GRBL CNC board + TMC2209 drivers. Wire NEMA17 motors. Connect 200W spindle + controller. Wire limit switches + E-Stop. Configure GRBL parameters.',
+road4t:'Excellon Parser Software',road4d:'Develop Python CLI tool. Excellon .drl parser (Metric/Imperial, TZ/LZ). Nearest-Neighbor + 2-opt TSP path optimization. G81/G83 drill cycle G-code generation.',
+road5t:'Calibration + First PCB Drilling Test',road5d:'Verify XY squareness. Adjust Z-axis perpendicularity. Set pressure foot spring tension. Mount sacrificial MDF. Test drill with 0.8mm bit. Verify hole position accuracy (USB microscope).',
+footPurchase:'Purchase Guide + Assembly',footPhotos:'Parts Photo Catalog',foot3d:'3D Assembly Viewer',footOther:'Other Projects: <a href="/kp3s-drill.html">KP3S PCB Drill</a> · <a href="/cnc-milling.html">CNC-M200</a> · <a href="/cnc-fc350.html">CNC-FC350</a>'
+},
+zh:{
+heroDesc:'Excellon .drl 文件自动解析 → TSP路径优化 → 硬质合金微型钻孔<br><span style="color:var(--accent-green);">原生支持 KiCad / EasyEDA</span> · Python CLI · 自动生成 G-code',
+btnPurchase:'🛒 采购指南 + 组装',btnBom:'📋 BOM + 成本',btnPhotos:'📷 零件图片目录',btn3d:'🔩 3D装配查看器',
+toc1:'规格总览',toc2:'Excellon钻孔文件解析器',toc3:'自动钻孔软件',toc4:'硬件设计',toc5:'组装顺序',toc6:'零件采购 + 3D CAD',toc7:'BOM + 成本',toc8:'预算总览',toc9:'开发路线图',
+tocPurchase:'→ 采购指南 + 组装顺序',tocBom:'→ BOM + 成本 (零件清单)',tocPhotos:'→ 零件图片目录',toc3dViewer:'→ 3D装配查看器',
+productDesc:'Excellon .drl 文件自动解析。TSP路径优化。0.6~3.175mm硬质合金自动钻孔。原生KiCad/EasyEDA支持。',
+specTitle:'规格总览',specWork:'工作范围',specZ:'Z轴行程',specZval:'15mm (短行程)',specXY:'XY分辨率',specRepeat:'重复精度',specSpindle:'主轴',specSpindleVal:'200W 无刷 ER11',specCtrl:'控制器',specInput:'输入文件',
+excellonTitle:'Excellon钻孔文件解析器',excellonDesc:'工业标准NC钻孔文件格式。所有PCB CAD工具均可导出，包括KiCad、EasyEDA、Altium等。',excellonStructure:'Excellon .drl 文件结构',
+drillCondTitle:'各钻头尺寸切削参数（自动计算）',thDia:'钻头直径',thUse:'用途',thFeed:'进给 (mm/min)',thPeck:'啄钻深度',thCycle:'钻孔循环',
+useVia:'过孔',useIC:'IC引脚',useStd:'标准元件',useHeader:'排针',useLarge:'大型元件',useMount:'安装孔',useBoard:'固定孔',
+swTitle:'自动钻孔软件',swDesc:'Python CLI工具（约400行）。解析 → 路径优化 → G-code生成一站式完成。',pipelineTitle:'处理流程',
+cardParser:'支持Metric/Imperial、TZ/LZ及小数格式。自动识别PTH/NPTH。兼容KiCad 9 + EasyEDA Pro。',
+cardOptimizer:'最近邻 + 2-opt局部搜索。147孔基准移动距离减少50~80%。各刀具独立优化。',
+cardGcode:'换刀(M6)、啄钻(G83)、主轴预转等待。根据钻头直径自动计算进给/转速。',
+hwTitle:'硬件设计',hwDesc:'轻量龙门结构。独立于CNC铣床的PCB专用设备。高速Z轴(15mm短行程)实现最大钻孔效率。',
+hwLight:'轻量化设计',hwLightDesc:'MGN12H + MGN9H直线导轨。NEMA17步进电机。PCB钻孔优先速度而非扭矩。Z轴0.2Nm轻量电机实现快速往复。',
+hwFoot:'压脚',hwFootDesc:'弹簧加载方式(2~4N)。防止钻头退出时PCB翘起。抑制毛刺产生。防止0.6mm微型钻头断裂的关键。',
+alignTitle:'对位系统',
+asmTitle:'组装顺序（9步）',asmDesc:'龙门结构PCB钻孔机。关键：Z轴精度 — 必须使用1mm螺距丝杆。',
+asm1t:'底座 + X轴横梁',asm1d:'在铝制底板(400×500mm)上固定两根2040 V-slot X轴横梁(前/后)。确认水平。',
+asm2t:'X轴直线导轨',asm2d:'在X轴横梁上安装两根MGN12H 300mm导轨。装载滑块。安装T8丝杆。',
+asm3t:'龙门组装',asm3d:'用两块侧板将X滑块与Y轴横梁(2040 400mm)连接。形成龙门桥架。',
+asm4t:'Y轴 + Z轴直线导轨',asm4d:'龙门梁上安装MGN12H Y轴导轨 → Z轴立柱(200mm) → MGN9H Z轴导轨+滑块。',
+asm5t:'丝杆 + 联轴器',asm5d:'安装Y/Z轴T8丝杆。5×8联轴器连接电机轴。安装消除间隙螺母。',
+asm6t:'电机安装',asm6d:'安装NEMA17 XY轴(0.4Nm) + Z轴(0.2Nm轻量)。紧固联轴器，确认轴对齐。',
+asm7t:'主轴安装',asm7d:'将200W PCB主轴夹紧在Z轴滑座上。安装压脚。ER11夹头固定钻头。',
+asm8t:'电子部分接线',asm8d:'MKS DLC32 + TMC2209 ×3。连接24V电源。接线6个限位开关+急停。主轴控制器。',
+asm9t:'工件夹持 + 测试',asm9d:'牺牲板MDF → PCB夹紧条 → 定位销 → USB显微镜对准 → 试钻。',
+warnKey:'要点：',warnText:'Z轴T8丝杆必须是<strong>1mm螺距</strong>（比2mm更精确）。压脚(2~4N弹簧)是防止PCB翘起/毛刺的必需品。钻头必须是硬质合金 — HSS不适用。',
+procTitle:'零件采购 + 3D CAD',procDesc:'4个类别 × 34个零件采购渠道 + 3D CAD下载链接。',
+catA:'机械部分（框架 + 直线运动）',catB:'电子部分（电机 + 控制器 + 电源）',catC:'工件夹持 + 对位',catD:'钻头 + 夹头',
+thPart:'品名 / 规格',thQty:'数量',thVendor:'供应商',
+specA1:'X轴底座',specA2:'Y轴龙门桥',specA3:'Z轴立柱',specA4:'X轴，含滑块',specA5:'Y轴，含滑块',specA6:'Z轴，轻量型',specA7:'2mm螺距，X轴',specA8:'2mm螺距，Y轴',specA9:'1mm螺距，Z轴精密控制',specA10:'300×400×10mm机床底板',specA11:'6~8mm铝板×3',specA12:'电机-丝杆连接',
+altA1:'国内：OpenBuild Korea',altA4:'含滑块套装购买',altA9:'Z轴精度：必须1mm螺距',altA10:'国内：Aluminum119定制切割',
+nameA10:'铝制底板',nameA11:'龙门/滑座板',nameA12:'联轴器5×8 + 紧固件',
+selfDesign:'自行设计',
+specB13:'XY轴，42mm',specB14:'Z轴，轻量高速',specB15:'10,000~30,000 RPM无刷',nameB16:'主轴调速器',specB16:'PWM转速控制',specB17:'3轴ESP32平台',specB18:'静音1/256微步',specB19:'主电源，开关型',nameB20:'限位开关',specB20:'微动开关XYZ两端',nameB21:'急停 + 接线',specB21:'急停按钮 + 线束',
+altDM:'国内：DeviceMart',altB15:'推荐购买主轴+控制器套装',altB17:'官方：Makerbase Store',altB18:'国内：DeviceMart / Eleparts',altB19:'替代：Eleparts',vendB19:'DeviceMart',
+nameC22:'牺牲板 MDF',nameC23:'PCB夹紧条',specC23:'铝制L型固定',nameC24:'精密定位销1.0mm',specC24:'PCB定位重复精度',nameC25:'压脚（弹簧式）',specC25:'2~4N 防PCB翘起/毛刺',nameC26:'USB显微镜',specC26:'5MP对准确认',
+vendC22:'Coupang',altC22:'替代：Daiso / 木材店',altC23:'可自制（L型铝材）',altMisumi:'国内：MISUMI',altC25:'PCB钻孔专用配件',altCoupang:'替代：Coupang',
+specD27:'过孔，30,000 RPM',specD29:'标准元件，23,873 RPM',specD30:'排针，19,894 RPM',specD31:'大型元件，15,915 RPM',specD32:'安装孔，11,937 RPM',specD33:'固定孔，7,519 RPM',specD34:'主轴安装用',altD27:'推荐购买混合套装(0.6~3.175mm)',
+cadTipLabel:'GrabCAD提示：',cadTipText:'注册grabcad.com免费账户后搜索MGN12H、MGN9H、T8、2040 V-slot即可免费下载STEP/IGES文件。',
+strategyTitle:'采购策略',stratAli:'AliExpress批量采购（首选）',stratAliDesc:'PCB钻孔机80%以上零件可在AliExpress购买。搜索"PCB drilling machine kit"可找到框架+导轨+电机套装。配送2~3周。',
+stratSet:'推荐套装购买',stratSetDesc:'• <strong>主轴 + 调速器</strong>：套装购买确保兼容<br>• <strong>MGN12H导轨 + 滑块</strong>：套装购买（分开购买可能不兼容）<br>• <strong>硬质合金钻头</strong>：0.6~3.175mm混合套装<br>• <strong>MKS DLC32 + TMC2209</strong>：Makerbase官方店套装',
+stratLocal:'国内购买（当日送达）',stratLocalDesc:'• <strong>DeviceMart / Eleparts</strong>：24V电源、TMC2209驱动器、限位开关<br>• <strong>Coupang</strong>：MDF牺牲板、USB显微镜、消耗品<br>• <strong>MISUMI</strong>：精密定位销、紧固件',
+lockTitle:'受限区域',lockDesc:'BOM和预算信息为非公开内容。',lockErr:'密码错误。',lockBomLink:'📄 完整零件清单 →',
+bomCat:'类别',bomItem:'项目',bomSub:'小计 (₩)',bomFrame:'机械部分',bomElec:'电子部分',bomWork:'工件夹持',bomDrill:'钻头',
+bomBase:'铝制底板 + 板材',bomCoupling:'联轴器 + 五金件',bomSwitch:'限位开关 + 急停 + 接线',bomMdf:'牺牲板MDF + PCB夹具',bomFoot:'压脚（弹簧式）',bomMicro:'USB显微镜 + 定位销',bomDrillDesc:'硬质合金微型钻头(0.6~3.175mm) + ER11夹头',bomTotal:'PCB-D300 总成本',
+budgetTitle:'预算总览',costLabel:'PCB-D300 总成本',costBreakdown:'各类别费用构成',costDetail:'明细',costAmount:'金额 (₩)',costRatio:'占比',
+costFrameDesc:'V-slot型材、MGN12H导轨、T8丝杆、铝制底板、联轴器',costElecDesc:'NEMA17步进电机、200W主轴、GRBL+TMC2209、电源、限位开关/接线',costWorkDesc:'牺牲板MDF、PCB夹具、压脚、USB显微镜、定位销',costDrillDesc:'硬质合金微型钻头(0.6~3.175mm) + ER11夹头套装',
+budgetTipLabel:'采购策略：',budgetTipText:'AliExpress直购比国内节省30~50%。硬质合金钻头建议10支套装（备用损耗）。主轴+控制器套装确保兼容性。',
+roadmapTitle:'开发路线图',roadmapDesc:'从零件采购到首次PCB钻孔的里程碑。',
+road1t:'零件采购（AliExpress + 国内）',road1d:'订购V-slot型材、MGN12H导轨、T8丝杆、NEMA17电机、200W主轴。AliExpress 2~3周配送。硬质合金钻头国内购买。',
+road2t:'框架 + 直线运动组装',road2d:'组装2040 V-slot龙门框架。安装MGN12H XY轴 + MGN9H Z轴导轨。组装T8丝杆+联轴器。固定铝制底板。',
+road3t:'电子部分 + GRBL固件',road3d:'安装GRBL CNC板 + TMC2209驱动器。NEMA17接线。连接200W主轴+控制器。限位开关+急停接线。配置GRBL参数。',
+road4t:'Excellon解析器软件完成',road4d:'开发Python CLI工具。Excellon .drl解析器（Metric/Imperial，TZ/LZ）。最近邻+2-opt TSP路径优化。G81/G83钻孔循环G-code生成。',
+road5t:'校准 + 首次PCB钻孔测试',road5d:'验证XY直角度。调整Z轴垂直度。设定压脚弹簧张力。安装MDF牺牲板。0.8mm钻头测试加工。USB显微镜验证孔位精度。',
+footPurchase:'采购指南 + 组装顺序',footPhotos:'零件图片目录',foot3d:'3D装配查看器',footOther:'其他项目：<a href="/kp3s-drill.html">KP3S PCB Drill</a> · <a href="/cnc-milling.html">CNC-M200</a> · <a href="/cnc-fc350.html">CNC-FC350</a>'
+},
+hi:{
+heroDesc:'Excellon .drl फाइल ऑटो-पार्सिंग → TSP पथ अनुकूलन → कार्बाइड माइक्रो ड्रिलिंग<br><span style="color:var(--accent-green);">KiCad / EasyEDA नेटिव सपोर्ट</span> · Python CLI · ऑटो G-code जेनरेशन',
+btnPurchase:'🛒 खरीद गाइड + असेंबली',btnBom:'📋 BOM + लागत',btnPhotos:'📷 पार्ट्स फोटो कैटलॉग',btn3d:'🔩 3D असेंबली व्यूअर',
+toc1:'स्पेसिफिकेशन',toc2:'Excellon ड्रिल फाइल पार्सर',toc3:'ऑटो-ड्रिलिंग सॉफ्टवेयर',toc4:'हार्डवेयर डिज़ाइन',toc5:'असेंबली क्रम',toc6:'पार्ट्स खरीद + 3D CAD',toc7:'BOM + लागत',toc8:'बजट सारांश',toc9:'डेवलपमेंट रोडमैप',
+tocPurchase:'→ खरीद गाइड + असेंबली क्रम',tocBom:'→ BOM + लागत (पार्ट्स लिस्ट)',tocPhotos:'→ पार्ट्स फोटो कैटलॉग',toc3dViewer:'→ 3D असेंबली व्यूअर',
+productDesc:'Excellon .drl फाइल ऑटो-पार्सिंग। TSP पथ अनुकूलन। 0.6~3.175mm कार्बाइड ऑटो-ड्रिलिंग। KiCad/EasyEDA नेटिव सपोर्ट।',
+specTitle:'स्पेसिफिकेशन',specWork:'कार्य क्षेत्र',specZ:'Z ट्रैवल',specZval:'15mm (शॉर्ट स्ट्रोक)',specXY:'XY रेज़ोल्यूशन',specRepeat:'रिपीटेबिलिटी',specSpindle:'स्पिंडल',specSpindleVal:'200W ब्रशलेस ER11',specCtrl:'कंट्रोलर',specInput:'इनपुट फाइल',
+excellonTitle:'Excellon ड्रिल फाइल पार्सर',excellonDesc:'इंडस्ट्री-स्टैंडर्ड NC ड्रिल फाइल फॉर्मैट। KiCad, EasyEDA, Altium सहित सभी PCB CAD टूल्स से एक्सपोर्ट।',excellonStructure:'Excellon .drl फाइल स्ट्रक्चर',
+drillCondTitle:'ड्रिल साइज़ अनुसार कटिंग पैरामीटर (ऑटो-कैलकुलेटेड)',thDia:'ड्रिल व्यास',thUse:'उपयोग',thFeed:'फीड (mm/min)',thPeck:'पेक गहराई',thCycle:'ड्रिल साइकिल',
+useVia:'Via होल',useIC:'IC पिन',useStd:'स्टैंडर्ड कंपोनेंट',useHeader:'हेडर पिन',useLarge:'बड़ा कंपोनेंट',useMount:'माउंटिंग होल',useBoard:'बोर्ड फिक्सचर',
+swTitle:'ऑटो-ड्रिलिंग सॉफ्टवेयर',swDesc:'Python CLI टूल (~400 लाइन)। पार्सिंग → पथ अनुकूलन → G-code जेनरेशन एक ही स्टेप में।',pipelineTitle:'प्रोसेसिंग पाइपलाइन',
+cardParser:'Metric/Imperial, TZ/LZ और डेसिमल फॉर्मैट सपोर्ट। PTH/NPTH ऑटो-डिटेक्ट। KiCad 9 + EasyEDA Pro कम्पैटिबल।',
+cardOptimizer:'Nearest-Neighbor + 2-opt लोकल सर्च। 147 होल बेंचमार्क पर 50~80% ट्रैवल कमी। प्रति टूल स्वतंत्र ऑप्टिमाइज़ेशन।',
+cardGcode:'टूल चेंज (M6), पेक ड्रिल (G83), स्पिंडल स्पिन-अप वेट। ड्रिल डायमीटर अनुसार Feed/RPM ऑटो-कैलकुलेशन।',
+hwTitle:'हार्डवेयर डिज़ाइन',hwDesc:'लाइटवेट गैन्ट्री स्ट्रक्चर। CNC मिलिंग से स्वतंत्र PCB-डेडिकेटेड मशीन। हाई-स्पीड Z-axis (15mm शॉर्ट स्ट्रोक) अधिकतम ड्रिलिंग एफिशिएंसी।',
+hwLight:'लाइटवेट डिज़ाइन',hwLightDesc:'MGN12H + MGN9H लीनियर रेल। NEMA17 स्टेपर। PCB ड्रिलिंग में टॉर्क से ज़्यादा स्पीड। Z-axis 0.2Nm लाइट मोटर तेज़ रेसिप्रोकेशन।',
+hwFoot:'प्रेशर फुट',hwFootDesc:'स्प्रिंग-लोडेड डिज़ाइन (2~4N)। ड्रिल रिट्रैक्ट में PCB लिफ्ट रोकता है। बर्र दबाता है। 0.6mm माइक्रो ड्रिल टूटने से बचाव।',
+alignTitle:'अलाइनमेंट सिस्टम',
+asmTitle:'असेंबली क्रम (9 स्टेप)',asmDesc:'गैन्ट्री-स्टाइल PCB ड्रिलिंग मशीन। मुख्य फोकस: Z-axis प्रिसिजन — 1mm पिच लीड स्क्रू अनिवार्य।',
+asm1t:'बेस + X-Axis बीम',asm1d:'एल्युमीनियम बेस (400×500mm) पर दो 2040 V-slot X-axis बीम (आगे/पीछे) फिक्स करें। लेवल चेक।',
+asm2t:'X-Axis लीनियर रेल',asm2d:'X-axis बीम पर दो MGN12H 300mm रेल इंस्टॉल। ब्लॉक लगाएं। T8 लीड स्क्रू X-axis इंस्टॉल।',
+asm3t:'गैन्ट्री असेंबली',asm3d:'दो साइड प्लेट से X ब्लॉक और Y-axis बीम (2040 400mm) कनेक्ट। गैन्ट्री ब्रिज बनाएं।',
+asm4t:'Y-Axis + Z-Axis लीनियर',asm4d:'गैन्ट्री बीम पर MGN12H Y-axis रेल → Z-axis बीम (200mm) वर्टिकल → MGN9H Z-axis रेल + ब्लॉक।',
+asm5t:'लीड स्क्रू + कपलिंग',asm5d:'Y/Z axis T8 लीड स्क्रू इंस्टॉल। 5×8 कपलिंग मोटर शाफ्ट कनेक्ट। एंटी-बैकलैश नट लगाएं।',
+asm6t:'मोटर इंस्टॉलेशन',asm6d:'NEMA17 XY-axis (0.4Nm) + Z-axis (0.2Nm लाइट) माउंट। कपलिंग टाइट, axis अलाइनमेंट चेक।',
+asm7t:'स्पिंडल इंस्टॉलेशन',asm7d:'Z-axis कैरिज पर 200W PCB स्पिंडल क्लैम्प। प्रेशर फुट लगाएं। ER11 कॉलेट से ड्रिल बिट फिक्स।',
+asm8t:'इलेक्ट्रॉनिक्स वायरिंग',asm8d:'MKS DLC32 + TMC2209 ×3। 24V PSU कनेक्ट। 6 लिमिट स्विच + E-stop वायरिंग। स्पिंडल कंट्रोलर।',
+asm9t:'वर्क-होल्डिंग + टेस्टिंग',asm9d:'MDF सैक्रिफिशियल बोर्ड → PCB क्लैम्प बार → डॉवेल पिन → USB माइक्रोस्कोप अलाइनमेंट → टेस्ट ड्रिलिंग।',
+warnKey:'मुख्य बिंदु:',warnText:'Z-axis T8 लीड स्क्रू <strong>1mm पिच</strong> अनिवार्य (2mm से ज़्यादा प्रिसाइज़)। प्रेशर फुट (2~4N स्प्रिंग) PCB लिफ्ट/बर्र रोकने के लिए ज़रूरी। ड्रिल बिट कार्बाइड ही — HSS नहीं चलेगा।',
+procTitle:'पार्ट्स खरीद + 3D CAD',procDesc:'4 कैटेगरी × 34 पार्ट्स वेंडर लिंक + 3D CAD डाउनलोड।',
+catA:'मैकेनिकल (फ्रेम + लीनियर मोशन)',catB:'इलेक्ट्रॉनिक्स (मोटर + कंट्रोलर + पावर)',catC:'वर्क-होल्डिंग + अलाइनमेंट',catD:'ड्रिल बिट + कॉलेट',
+thPart:'पार्ट / स्पेसिफिकेशन',thQty:'मात्रा',thVendor:'विक्रेता',
+specA1:'X-axis बेस',specA2:'Y-axis गैन्ट्री ब्रिज',specA3:'Z-axis वर्टिकल',specA4:'X-axis, ब्लॉक सहित',specA5:'Y-axis, ब्लॉक सहित',specA6:'Z-axis, लाइटवेट',specA7:'2mm पिच, X-axis',specA8:'2mm पिच, Y-axis',specA9:'1mm पिच, Z-axis फाइन कंट्रोल',specA10:'300×400×10mm मशीन बेड',specA11:'6~8mm एल्युमीनियम ×3',specA12:'मोटर-स्क्रू कनेक्शन',
+altA1:'Korea: OpenBuild Korea',altA4:'ब्लॉक के साथ सेट खरीदें',altA9:'Z-axis प्रिसिजन: 1mm पिच ज़रूरी',altA10:'Korea: Aluminum119 कस्टम कट',
+nameA10:'एल्युमीनियम बेस प्लेट',nameA11:'गैन्ट्री/कैरिज प्लेट',nameA12:'कपलिंग 5×8 + हार्डवेयर',
+selfDesign:'कस्टम डिज़ाइन',
+specB13:'XY-axis, 42mm',specB14:'Z-axis, लाइटवेट हाई-स्पीड',specB15:'10,000~30,000 RPM ब्रशलेस',nameB16:'स्पिंडल स्पीड कंट्रोलर',specB16:'PWM RPM कंट्रोल',specB17:'3-axis ESP32 बेस्ड',specB18:'साइलेंट 1/256 माइक्रोस्टेपिंग',specB19:'मेन पावर, स्विचिंग',nameB20:'लिमिट स्विच',specB20:'माइक्रो स्विच XYZ दोनों सिरे',nameB21:'E-Stop + वायरिंग',specB21:'E-Stop बटन + वायर हार्नेस',
+altDM:'Korea: DeviceMart',altB15:'स्पिंडल+कंट्रोलर सेट खरीदें',altB17:'ऑफिशियल: Makerbase Store',altB18:'Korea: DeviceMart / Eleparts',altB19:'विकल्प: Eleparts',vendB19:'DeviceMart',
+nameC22:'सैक्रिफिशियल MDF',nameC23:'PCB क्लैम्प बार',specC23:'एल्युमीनियम L-ब्रैकेट फिक्सचर',nameC24:'प्रिसिजन डॉवेल पिन 1.0mm',specC24:'PCB पोजिशनिंग रिपीटेबिलिटी',nameC25:'प्रेशर फुट (स्प्रिंग-लोडेड)',specC25:'2~4N PCB लिफ्ट/बर्र रोकथाम',nameC26:'USB माइक्रोस्कोप कैमरा',specC26:'5MP अलाइनमेंट वेरिफिकेशन',
+vendC22:'Coupang',altC22:'विकल्प: Daiso / लकड़ी की दुकान',altC23:'खुद बना सकते हैं (L-शेप एल्युमीनियम)',altMisumi:'Korea: MISUMI',altC25:'PCB ड्रिलिंग डेडिकेटेड एक्सेसरी',altCoupang:'विकल्प: Coupang',
+specD27:'Via होल, 30,000 RPM',specD29:'स्टैंडर्ड कंपोनेंट, 23,873 RPM',specD30:'हेडर पिन, 19,894 RPM',specD31:'बड़ा कंपोनेंट, 15,915 RPM',specD32:'माउंटिंग होल, 11,937 RPM',specD33:'बोर्ड फिक्सचर होल, 7,519 RPM',specD34:'स्पिंडल माउंटिंग के लिए',altD27:'मिक्स्ड सेट खरीदें (0.6~3.175mm)',
+cadTipLabel:'GrabCAD टिप:',cadTipText:'grabcad.com पर फ्री अकाउंट बनाएं और MGN12H, MGN9H, T8, 2040 V-slot सर्च करके STEP/IGES फाइल फ्री डाउनलोड करें।',
+strategyTitle:'खरीद रणनीति',stratAli:'AliExpress बल्क ऑर्डर (प्राथमिक)',stratAliDesc:'PCB ड्रिलिंग मशीन के 80%+ पार्ट्स AliExpress पर उपलब्ध। "PCB drilling machine kit" सर्च करें। डिलीवरी 2~3 हफ्ते।',
+stratSet:'सेट में खरीदने की सिफारिश',stratSetDesc:'• <strong>स्पिंडल + स्पीड कंट्रोलर</strong>: सेट में कम्पैटिबिलिटी गारंटी<br>• <strong>MGN12H रेल + ब्लॉक</strong>: सेट में खरीदें<br>• <strong>कार्बाइड ड्रिल बिट</strong>: 0.6~3.175mm मिक्स्ड सेट<br>• <strong>MKS DLC32 + TMC2209</strong>: Makerbase ऑफिशियल स्टोर सेट',
+stratLocal:'लोकल खरीद (उसी दिन डिलीवरी)',stratLocalDesc:'• <strong>DeviceMart / Eleparts</strong>: 24V PSU, TMC2209 ड्राइवर, लिमिट स्विच<br>• <strong>Coupang</strong>: MDF बोर्ड, USB माइक्रोस्कोप<br>• <strong>MISUMI</strong>: प्रिसिजन डॉवेल पिन, फास्टनर',
+lockTitle:'प्रतिबंधित सेक्शन',lockDesc:'BOM और बजट जानकारी प्रतिबंधित है।',lockErr:'गलत पासवर्ड।',lockBomLink:'📄 पूरी पार्ट्स लिस्ट →',
+bomCat:'कैटेगरी',bomItem:'आइटम',bomSub:'उप-योग (₩)',bomFrame:'मैकेनिकल',bomElec:'इलेक्ट्रॉनिक्स',bomWork:'वर्क-होल्डिंग',bomDrill:'ड्रिल बिट',
+bomBase:'एल्युमीनियम बेस + प्लेट',bomCoupling:'कपलिंग + हार्डवेयर',bomSwitch:'लिमिट स्विच + E-Stop + वायरिंग',bomMdf:'MDF + PCB क्लैम्प',bomFoot:'प्रेशर फुट (स्प्रिंग-लोडेड)',bomMicro:'USB माइक्रोस्कोप + डॉवेल पिन',bomDrillDesc:'कार्बाइड माइक्रो ड्रिल (0.6~3.175mm) + ER11 कॉलेट',bomTotal:'PCB-D300 कुल लागत',
+budgetTitle:'बजट सारांश',costLabel:'PCB-D300 कुल लागत',costBreakdown:'कैटेगरी अनुसार लागत विभाजन',costDetail:'विवरण',costAmount:'राशि (₩)',costRatio:'अनुपात',
+costFrameDesc:'V-slot प्रोफाइल, MGN12H रेल, T8 लीड स्क्रू, एल्युमीनियम बेस, कपलिंग',costElecDesc:'NEMA17 स्टेपर, 200W स्पिंडल, GRBL+TMC2209, PSU, लिमिट स्विच/वायरिंग',costWorkDesc:'MDF, PCB क्लैम्प, प्रेशर फुट, USB माइक्रोस्कोप, डॉवेल पिन',costDrillDesc:'कार्बाइड माइक्रो ड्रिल (0.6~3.175mm) + ER11 कॉलेट सेट',
+budgetTipLabel:'रणनीति:',budgetTipText:'AliExpress डायरेक्ट में लोकल से 30~50% बचत। कार्बाइड ड्रिल बिट 10-पैक में खरीदें (टूटने के लिए बफर)। स्पिंडल+कंट्रोलर सेट कम्पैटिबिलिटी।',
+roadmapTitle:'डेवलपमेंट रोडमैप',roadmapDesc:'पार्ट्स खरीद से पहली PCB ड्रिलिंग तक के माइलस्टोन।',
+road1t:'पार्ट्स खरीद (AliExpress + लोकल)',road1d:'V-slot प्रोफाइल, MGN12H रेल, T8 लीड स्क्रू, NEMA17 मोटर, 200W स्पिंडल ऑर्डर। AliExpress 2~3 हफ्ते। कार्बाइड ड्रिल बिट लोकल।',
+road2t:'फ्रेम + लीनियर मोशन असेंबली',road2d:'2040 V-slot गैन्ट्री फ्रेम असेंबली। MGN12H XY-axis + MGN9H Z-axis रेल इंस्टॉल। T8 लीड स्क्रू + कपलिंग। एल्युमीनियम बेस प्लेट फिक्स।',
+road3t:'इलेक्ट्रॉनिक्स + GRBL फर्मवेयर',road3d:'GRBL CNC बोर्ड + TMC2209 ड्राइवर इंस्टॉल। NEMA17 वायरिंग। 200W स्पिंडल + कंट्रोलर कनेक्ट। लिमिट स्विच + E-Stop। GRBL पैरामीटर कॉन्फिगर।',
+road4t:'Excellon पार्सर सॉफ्टवेयर',road4d:'Python CLI टूल डेवलपमेंट। Excellon .drl पार्सर (Metric/Imperial, TZ/LZ)। Nearest-Neighbor + 2-opt TSP पथ अनुकूलन। G81/G83 ड्रिल साइकिल G-code जेनरेशन।',
+road5t:'कैलिब्रेशन + पहला PCB ड्रिलिंग टेस्ट',road5d:'XY स्क्वेयरनेस वेरिफाई। Z-axis पर्पेंडिकुलरिटी एडजस्ट। प्रेशर फुट स्प्रिंग टेंशन सेट। MDF लगाएं। 0.8mm ड्रिल से टेस्ट। USB माइक्रोस्कोप से होल एक्यूरेसी चेक।',
+footPurchase:'खरीद गाइड + असेंबली',footPhotos:'पार्ट्स फोटो कैटलॉग',foot3d:'3D असेंबली व्यूअर',footOther:'अन्य प्रोजेक्ट: <a href="/kp3s-drill.html">KP3S PCB Drill</a> · <a href="/cnc-milling.html">CNC-M200</a> · <a href="/cnc-fc350.html">CNC-FC350</a>'
+}
+};
+
+function getLang(){var u=new URLSearchParams(window.location.search).get('lang');if(u&&T[u])return u;var s=localStorage.getItem('sybaek-lang');if(s&&T[s])return s;return 'ko';}
+function applyLang(lang){
+document.documentElement.lang=lang;
+localStorage.setItem('sybaek-lang',lang);
+if(lang==='zh')document.body.style.fontFamily="'Noto Sans SC',sans-serif";
+else if(lang==='hi')document.body.style.fontFamily="'Noto Sans Devanagari',sans-serif";
+else document.body.style.fontFamily="var(--font-main)";
+document.querySelectorAll('[data-i18n]').forEach(function(el){
+var k=el.getAttribute('data-i18n');
+if(T[lang]&&T[lang][k]){el.innerHTML=T[lang][k];}
+});
+document.querySelectorAll('.lang-switch a').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-lang')===lang);});
+var ti=T[lang];
+if(ti){document.title='PCB-D300: Auto-Drilling System — SY-BAEK Engineering';}
+}
+document.querySelectorAll('.lang-switch a').forEach(function(a){
+a.addEventListener('click',function(e){e.preventDefault();var l=this.getAttribute('data-lang');applyLang(l);history.replaceState(null,'','?lang='+l);});
+});
+applyLang(getLang());
 </script>
 </body>
 </html>

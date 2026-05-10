@@ -1,34 +1,46 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html id="html-root" lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CNC-M200 3D Assembly</title>
+<title data-i18n="title">CNC-M200 3D Assembly</title>
+<meta name="description" content="" id="meta-desc">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0d1117;overflow:hidden;font-family:'Noto Sans KR',sans-serif}
 #info{position:fixed;top:16px;left:50%;transform:translateX(-50%);color:#c9d1d9;font-size:13px;text-align:center;z-index:10;pointer-events:none}
 #info h2{font-size:18px;color:#58a6ff;margin-bottom:4px}
+#info span{font-size:12px;color:#8b949e}
 #label{position:fixed;padding:6px 14px;background:rgba(22,27,34,0.92);border:1px solid #30363d;border-radius:8px;color:#e6edf3;font-size:13px;font-weight:600;pointer-events:none;display:none;z-index:20;white-space:nowrap}
 #legend{position:fixed;bottom:16px;left:16px;background:rgba(22,27,34,0.9);border:1px solid #30363d;border-radius:10px;padding:12px 16px;z-index:10;font-size:12px;color:#8b949e}
 #legend div{display:flex;align-items:center;gap:8px;margin:3px 0}
 #legend span{width:12px;height:12px;border-radius:3px;display:inline-block}
 canvas{display:block}
+.lang-switch{position:fixed;top:16px;right:16px;z-index:9999;display:flex;gap:6px}
+.lang-switch a{padding:6px 12px;border-radius:6px;font-size:13px;font-weight:700;color:#8b949e;background:#21262d;border:1px solid #30363d;cursor:pointer;text-decoration:none;transition:all 0.2s;user-select:none}
+.lang-switch a:hover{color:#58a6ff;border-color:#58a6ff}
+.lang-switch a.active{color:#58a6ff;border-color:#58a6ff;background:rgba(88,166,255,0.1)}
 </style>
 </head>
 <body>
+<div class="lang-switch">
+  <a href="#" data-lang="ko" class="lang-btn active">KO</a>
+  <a href="#" data-lang="en" class="lang-btn">EN</a>
+  <a href="#" data-lang="zh" class="lang-btn">中</a>
+  <a href="#" data-lang="hi" class="lang-btn">HI</a>
+</div>
 <div id="info">
-  <h2>CNC-M200 — 4-Axis Milling Machine</h2>
-  <span>마우스 드래그: 회전 | 스크롤: 줌 | 우클릭 드래그: 이동 | 부품 호버: 이름 표시</span>
+  <h2 data-i18n="title">CNC-M200 3D Assembly</h2>
+  <span data-i18n="subtitle">마우스 드래그: 회전 | 스크롤: 줌 | 우클릭 드래그: 이동 | 부품 호버: 이름 표시</span>
 </div>
 <div id="label"></div>
 <div id="legend">
-  <div><span style="background:#94a3b8"></span>A. 프레임</div>
-  <div><span style="background:#7ee787"></span>B. 리니어</div>
-  <div><span style="background:#f0883e"></span>C. 스핀들</div>
-  <div><span style="background:#bc8cff"></span>D. 로터리</div>
-  <div><span style="background:#e3b341"></span>E. 모터/전원</div>
-  <div><span style="background:#79c0ff"></span>F. 전자부</div>
+  <div><span style="background:#94a3b8"></span><span data-i18n="legend_a">A. 프레임</span></div>
+  <div><span style="background:#7ee787"></span><span data-i18n="legend_b">B. 리니어</span></div>
+  <div><span style="background:#f0883e"></span><span data-i18n="legend_c">C. 스핀들</span></div>
+  <div><span style="background:#bc8cff"></span><span data-i18n="legend_d">D. 로터리</span></div>
+  <div><span style="background:#e3b341"></span><span data-i18n="legend_e">E. 모터/전원</span></div>
+  <div><span style="background:#79c0ff"></span><span data-i18n="legend_f">F. 전자부</span></div>
 </div>
 
 <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
@@ -99,112 +111,379 @@ function cyl(r,h,x,y,z,m,name,rx=0,rz=0){
 
 /* ===== A. FRAME (cm scale: 1unit = 1cm) ===== */
 // Base plate 50×2×45
-box(50,2,45, 0,1,0, M.frame,'P1 베이스 플레이트 (500×450×20mm)');
+box(50,2,45, 0,1,0, M.frame,'p1_base_plate');
 // Left column
-box(2,38,35, -24,21,-0.5, M.frame,'P2 좌측 컬럼');
+box(2,38,35, -24,21,-0.5, M.frame,'p2_left_column');
 // Right column
-box(2,38,35, 24,21,-0.5, M.frame,'P3 우측 컬럼');
-// Top plate (투명)
-box(50,2,35, 0,40,-0.5, M.ghost,'P4 상부 플레이트');
-// Back wall (투명)
-box(50,38,2, 0,21,-17, M.ghost,'P5 후면 벽');
+box(2,38,35, 24,21,-0.5, M.frame,'p3_right_column');
+// Top plate (transparent)
+box(50,2,35, 0,40,-0.5, M.ghost,'p4_top_plate');
+// Back wall (transparent)
+box(50,38,2, 0,21,-17, M.ghost,'p5_back_wall');
 // Gussets (4 corner reinforcements)
 [[-23,39,-16],[23,39,-16],[-23,3,-16],[23,3,-16]].forEach((p,i)=>{
-  box(3,3,3, p[0],p[1],p[2], M.frame,'거셋 #'+(i+1));
+  box(3,3,3, p[0],p[1],p[2], M.frame,'gusset_'+(i+1));
 });
 
 /* Y-axis saddle */
-box(35,2.5,30, 0,5,2, M.frame,'Y축 새들 플레이트');
+box(35,2.5,30, 0,5,2, M.frame,'y_saddle_plate');
 
 /* T-slot table */
-box(25,2,25, 0,8.5,2, M.table,'T-슬롯 테이블 (250×250mm)');
+box(25,2,25, 0,8.5,2, M.table,'t_slot_table');
 // T-slot grooves (visual)
 for(let i=-8;i<=8;i+=4){
-  box(25,0.6,0.8, 0,9.8,2+i, mat(0x707880),'T-슬롯 홈');
+  box(25,0.6,0.8, 0,9.8,2+i, mat(0x707880),'t_slot_groove');
 }
 
 /* ===== B. LINEAR MOTION ===== */
 // Y-axis rails on base (along Z)
-box(2,1.5,30, -14,3,2, M.rail,'HGR20 Y축 레일 L');
-box(2,1.5,30, 14,3,2, M.rail,'HGR20 Y축 레일 R');
+box(2,1.5,30, -14,3,2, M.rail,'y_rail_l');
+box(2,1.5,30, 14,3,2, M.rail,'y_rail_r');
 // Y-axis blocks
 [[-14,4.2,-5],[-14,4.2,9],[14,4.2,-5],[14,4.2,9]].forEach((p,i)=>{
-  box(3,2,4, p[0],p[1],p[2], M.block,'HGH20CA Y블록 #'+(i+1));
+  box(3,2,4, p[0],p[1],p[2], M.block,'y_block_'+(i+1));
 });
 // Y ball screw
-cyl(0.8,28, 0,3.5,2, M.screw,'SFU1605 Y축 볼스크류', Math.PI/2,0);
+cyl(0.8,28, 0,3.5,2, M.screw,'y_ballscrew', Math.PI/2,0);
 
 // X-axis rails on saddle (along X)
-box(35,1.5,2, 0,6.5,-4, M.rail,'HGR20 X축 레일 F');
-box(35,1.5,2, 0,6.5,8, M.rail,'HGR20 X축 레일 R');
+box(35,1.5,2, 0,6.5,-4, M.rail,'x_rail_f');
+box(35,1.5,2, 0,6.5,8, M.rail,'x_rail_r');
 // X-axis blocks
 [[-6,7.5,-4],[6,7.5,-4],[-6,7.5,8],[6,7.5,8]].forEach((p,i)=>{
-  box(4,2,3, p[0],p[1],p[2], M.block,'HGH20CA X블록 #'+(i+1));
+  box(4,2,3, p[0],p[1],p[2], M.block,'x_block_'+(i+1));
 });
 // X ball screw
-cyl(0.8,32, 0,6,2, M.screw,'SFU1605 X축 볼스크류', 0,Math.PI/2);
+cyl(0.8,32, 0,6,2, M.screw,'x_ballscrew', 0,Math.PI/2);
 
 // Z-axis rails on back wall (vertical)
-box(2,28,1.5, -7,22,-15.5, M.rail,'HGR20 Z축 레일 L');
-box(2,28,1.5, 7,22,-15.5, M.rail,'HGR20 Z축 레일 R');
+box(2,28,1.5, -7,22,-15.5, M.rail,'z_rail_l');
+box(2,28,1.5, 7,22,-15.5, M.rail,'z_rail_r');
 // Z-axis blocks
 [[-7,18,-14.5],[-7,28,-14.5],[7,18,-14.5],[7,28,-14.5]].forEach((p,i)=>{
-  box(3,4,2, p[0],p[1],p[2], M.block,'HGH20CA Z블록 #'+(i+1));
+  box(3,4,2, p[0],p[1],p[2], M.block,'z_block_'+(i+1));
 });
 // Z ball screw
-cyl(0.8,25, 0,23,-15.5, M.screw,'SFU1605 Z축 볼스크류');
+cyl(0.8,25, 0,23,-15.5, M.screw,'z_ballscrew');
 // BK/BF bearings
-cyl(1.5,2, 0,36,-15.5, M.block,'BK12 Z축 고정단 베어링');
-cyl(1.2,2, 0,10,-15.5, M.block,'BF12 Z축 자유단 베어링');
+cyl(1.5,2, 0,36,-15.5, M.block,'bk12_z_fixed');
+cyl(1.2,2, 0,10,-15.5, M.block,'bf12_z_free');
 
 /* ===== C. SPINDLE ===== */
 // Z head plate
-box(18,22,2, 0,23,-13, M.spindle,'Z축 헤드 플레이트');
+box(18,22,2, 0,23,-13, M.spindle,'z_head_plate');
 // Spindle body
-cyl(3.2,18, 0,16,-10, M.spindle,'수냉 스핀들 1kW (∅65mm)');
+cyl(3.2,18, 0,16,-10, M.spindle,'water_spindle_1kw');
 // ER11 collet
-cyl(1.2,3, 0,5.5,-10, M.vfd,'ER11 콜렛');
+cyl(1.2,3, 0,5.5,-10, M.vfd,'er11_collet');
 // Spindle clamp
-cyl(4,2.5, 0,25,-10, M.spindle,'스핀들 클램프 65mm');
+cyl(4,2.5, 0,25,-10, M.spindle,'spindle_clamp_65mm');
 
 /* VFD */
-box(10,15,8, -30,10,-17, M.vfd,'VFD 인버터 1.5kW');
+box(10,15,8, -30,10,-17, M.vfd,'vfd_inverter');
 /* Water pump */
-box(5,5,5, -30,2.5,-5, mat(0xc06030),'수중펌프 80W');
+box(5,5,5, -30,2.5,-5, mat(0xc06030),'water_pump_80w');
 
 /* ===== D. 4TH AXIS ROTARY ===== */
-cyl(5,8, -4,12,2, M.rotary,'4축 로터리 헤드 K11-100', 0,Math.PI/2);
-cyl(5,4, -9,12,2, M.chuck,'K11-100 3jaw 척', 0,Math.PI/2);
+cyl(5,8, -4,12,2, M.rotary,'rotary_head_k11_100', 0,Math.PI/2);
+cyl(5,4, -9,12,2, M.chuck,'k11_100_3jaw_chuck', 0,Math.PI/2);
 // Tailstock
-box(5,5,5, 10,12,2, M.rotary,'심압대 MT2');
-cyl(0.5,3, 13,12,2, M.chuck,'심압대 센터 팁', 0,Math.PI/2);
+box(5,5,5, 10,12,2, M.rotary,'tailstock_mt2');
+cyl(0.5,3, 13,12,2, M.chuck,'tailstock_center_tip', 0,Math.PI/2);
 
 /* ===== E. MOTORS ===== */
 // Y motor (front of Y screw)
-box(5.6,5.6,5.6, 0,3.5,-14, M.motor,'NEMA23 Y축 모터');
+box(5.6,5.6,5.6, 0,3.5,-14, M.motor,'nema23_y_motor');
 // X motor (side of X screw)
-box(5.6,5.6,5.6, -20,6,2, M.motor,'NEMA23 X축 모터');
+box(5.6,5.6,5.6, -20,6,2, M.motor,'nema23_x_motor');
 // Z motor (top of Z screw)
-box(5.6,5.6,5.6, 0,39,-15.5, M.motor,'NEMA23 Z축 모터');
+box(5.6,5.6,5.6, 0,39,-15.5, M.motor,'nema23_z_motor');
 // A motor (on rotary)
-box(5.6,5.6,5.6, -14,12,2, M.motor,'NEMA23 A축 모터');
+box(5.6,5.6,5.6, -14,12,2, M.motor,'nema23_a_motor');
 
 /* DM556 drivers (on back) */
 for(let i=0;i<4;i++){
-  box(3,5,7, 16+i*4.5,10,-19, M.psu,'DM556 드라이버 #'+(i+1));
+  box(3,5,7, 16+i*4.5,10,-19, M.psu,'dm556_driver_'+(i+1));
 }
 /* PSU */
-box(12,6,4, 16,18,-19, M.psu,'Mean Well RSP-750-48');
-box(6,4,3, 28,18,-19, M.psu,'Mean Well MDR-60-24');
+box(12,6,4, 16,18,-19, M.psu,'psu_rsp_750_48');
+box(6,4,3, 28,18,-19, M.psu,'psu_mdr_60_24');
 
 /* ===== F. CONTROLLER ===== */
-box(8,5,6, 0,10,-19, M.ctrl,'grblHAL 컨트롤러 보드');
+box(8,5,6, 0,10,-19, M.ctrl,'grblhal_controller_board');
 // E-stop button
-cyl(2,1.5, -20,42,0, mat(0xf85149),'비상정지 버튼');
+cyl(2,1.5, -20,42,0, mat(0xf85149),'estop_button');
 // Cable chains (simplified as boxes)
-box(20,2,3, 0,2.5,20, M.wire,'케이블 체인 Y축');
-box(3,2,15, -22,6.5,2, M.wire,'케이블 체인 X축');
-box(3,15,2, 12,28,-14, M.wire,'케이블 체인 Z축');
+box(20,2,3, 0,2.5,20, M.wire,'cable_chain_y');
+box(3,2,15, -22,6.5,2, M.wire,'cable_chain_x');
+box(3,15,2, 12,28,-14, M.wire,'cable_chain_z');
+
+/* ===== i18n Translation System ===== */
+window.T={
+  ko:{
+    title:'CNC-M200 3D 조립도',
+    subtitle:'마우스 드래그: 회전 | 스크롤: 줌 | 우클릭 드래그: 이동 | 부품 호버: 이름 표시',
+    legend_a:'A. 프레임',
+    legend_b:'B. 리니어',
+    legend_c:'C. 스핀들',
+    legend_d:'D. 로터리',
+    legend_e:'E. 모터/전원',
+    legend_f:'F. 전자부',
+    p1_base_plate:'P1 베이스 플레이트 (500×450×20mm)',
+    p2_left_column:'P2 좌측 컬럼',
+    p3_right_column:'P3 우측 컬럼',
+    p4_top_plate:'P4 상부 플레이트',
+    p5_back_wall:'P5 후면 벽',
+    gusset_1:'거셋 #1',gusset_2:'거셋 #2',gusset_3:'거셋 #3',gusset_4:'거셋 #4',
+    y_saddle_plate:'Y축 새들 플레이트',
+    t_slot_table:'T-슬롯 테이블 (250×250mm)',
+    t_slot_groove:'T-슬롯 홈',
+    y_rail_l:'HGR20 Y축 레일 L',
+    y_rail_r:'HGR20 Y축 레일 R',
+    y_block_1:'HGH20CA Y블록 #1',y_block_2:'HGH20CA Y블록 #2',y_block_3:'HGH20CA Y블록 #3',y_block_4:'HGH20CA Y블록 #4',
+    y_ballscrew:'SFU1605 Y축 볼스크류',
+    x_rail_f:'HGR20 X축 레일 F',
+    x_rail_r:'HGR20 X축 레일 R',
+    x_block_1:'HGH20CA X블록 #1',x_block_2:'HGH20CA X블록 #2',x_block_3:'HGH20CA X블록 #3',x_block_4:'HGH20CA X블록 #4',
+    x_ballscrew:'SFU1605 X축 볼스크류',
+    z_rail_l:'HGR20 Z축 레일 L',
+    z_rail_r:'HGR20 Z축 레일 R',
+    z_block_1:'HGH20CA Z블록 #1',z_block_2:'HGH20CA Z블록 #2',z_block_3:'HGH20CA Z블록 #3',z_block_4:'HGH20CA Z블록 #4',
+    z_ballscrew:'SFU1605 Z축 볼스크류',
+    bk12_z_fixed:'BK12 Z축 고정단 베어링',
+    bf12_z_free:'BF12 Z축 자유단 베어링',
+    z_head_plate:'Z축 헤드 플레이트',
+    water_spindle_1kw:'수냉 스핀들 1kW (Ø65mm)',
+    er11_collet:'ER11 콜렛',
+    spindle_clamp_65mm:'스핀들 클램프 65mm',
+    vfd_inverter:'VFD 인버터 1.5kW',
+    water_pump_80w:'수중펌프 80W',
+    rotary_head_k11_100:'4축 로터리 헤드 K11-100',
+    k11_100_3jaw_chuck:'K11-100 3jaw 척',
+    tailstock_mt2:'심압대 MT2',
+    tailstock_center_tip:'심압대 센터 팁',
+    nema23_y_motor:'NEMA23 Y축 모터',
+    nema23_x_motor:'NEMA23 X축 모터',
+    nema23_z_motor:'NEMA23 Z축 모터',
+    nema23_a_motor:'NEMA23 A축 모터',
+    dm556_driver_1:'DM556 드라이버 #1',dm556_driver_2:'DM556 드라이버 #2',dm556_driver_3:'DM556 드라이버 #3',dm556_driver_4:'DM556 드라이버 #4',
+    psu_rsp_750_48:'Mean Well RSP-750-48',
+    psu_mdr_60_24:'Mean Well MDR-60-24',
+    grblhal_controller_board:'grblHAL 컨트롤러 보드',
+    estop_button:'비상정지 버튼',
+    cable_chain_y:'케이블 체인 Y축',
+    cable_chain_x:'케이블 체인 X축',
+    cable_chain_z:'케이블 체인 Z축'
+  },
+  en:{
+    title:'CNC-M200 3D Assembly',
+    subtitle:'Mouse drag: Rotate | Scroll: Zoom | Right-click drag: Pan | Hover parts: Show name',
+    legend_a:'A. Frame',
+    legend_b:'B. Linear',
+    legend_c:'C. Spindle',
+    legend_d:'D. Rotary',
+    legend_e:'E. Motor/PSU',
+    legend_f:'F. Control',
+    p1_base_plate:'P1 Base Plate (500×450×20mm)',
+    p2_left_column:'P2 Left Column',
+    p3_right_column:'P3 Right Column',
+    p4_top_plate:'P4 Top Plate',
+    p5_back_wall:'P5 Back Wall',
+    gusset_1:'Gusset #1',gusset_2:'Gusset #2',gusset_3:'Gusset #3',gusset_4:'Gusset #4',
+    y_saddle_plate:'Y-Axis Saddle Plate',
+    t_slot_table:'T-Slot Table (250×250mm)',
+    t_slot_groove:'T-Slot Groove',
+    y_rail_l:'HGR20 Y-Axis Rail L',
+    y_rail_r:'HGR20 Y-Axis Rail R',
+    y_block_1:'HGH20CA Y-Block #1',y_block_2:'HGH20CA Y-Block #2',y_block_3:'HGH20CA Y-Block #3',y_block_4:'HGH20CA Y-Block #4',
+    y_ballscrew:'SFU1605 Y-Axis Ballscrew',
+    x_rail_f:'HGR20 X-Axis Rail F',
+    x_rail_r:'HGR20 X-Axis Rail R',
+    x_block_1:'HGH20CA X-Block #1',x_block_2:'HGH20CA X-Block #2',x_block_3:'HGH20CA X-Block #3',x_block_4:'HGH20CA X-Block #4',
+    x_ballscrew:'SFU1605 X-Axis Ballscrew',
+    z_rail_l:'HGR20 Z-Axis Rail L',
+    z_rail_r:'HGR20 Z-Axis Rail R',
+    z_block_1:'HGH20CA Z-Block #1',z_block_2:'HGH20CA Z-Block #2',z_block_3:'HGH20CA Z-Block #3',z_block_4:'HGH20CA Z-Block #4',
+    z_ballscrew:'SFU1605 Z-Axis Ballscrew',
+    bk12_z_fixed:'BK12 Z-Axis Fixed Bearing',
+    bf12_z_free:'BF12 Z-Axis Free Bearing',
+    z_head_plate:'Z-Axis Head Plate',
+    water_spindle_1kw:'Water-Cooled Spindle 1kW (Ø65mm)',
+    er11_collet:'ER11 Collet',
+    spindle_clamp_65mm:'Spindle Clamp 65mm',
+    vfd_inverter:'VFD Inverter 1.5kW',
+    water_pump_80w:'Submersible Pump 80W',
+    rotary_head_k11_100:'4th Axis Rotary Head K11-100',
+    k11_100_3jaw_chuck:'K11-100 3-Jaw Chuck',
+    tailstock_mt2:'Tailstock MT2',
+    tailstock_center_tip:'Tailstock Center Tip',
+    nema23_y_motor:'NEMA23 Y-Axis Motor',
+    nema23_x_motor:'NEMA23 X-Axis Motor',
+    nema23_z_motor:'NEMA23 Z-Axis Motor',
+    nema23_a_motor:'NEMA23 A-Axis Motor',
+    dm556_driver_1:'DM556 Driver #1',dm556_driver_2:'DM556 Driver #2',dm556_driver_3:'DM556 Driver #3',dm556_driver_4:'DM556 Driver #4',
+    psu_rsp_750_48:'Mean Well RSP-750-48',
+    psu_mdr_60_24:'Mean Well MDR-60-24',
+    grblhal_controller_board:'grblHAL Controller Board',
+    estop_button:'Emergency Stop Button',
+    cable_chain_y:'Cable Chain Y-Axis',
+    cable_chain_x:'Cable Chain X-Axis',
+    cable_chain_z:'Cable Chain Z-Axis'
+  },
+  zh:{
+    title:'CNC-M200 3D 组装图',
+    subtitle:'鼠标拖动: 旋转 | 滚动: 缩放 | 右键拖动: 平移 | 悬停部件: 显示名称',
+    legend_a:'A. 框架',
+    legend_b:'B. 线性',
+    legend_c:'C. 主轴',
+    legend_d:'D. 旋转轴',
+    legend_e:'E. 电动机/电源',
+    legend_f:'F. 控制器',
+    p1_base_plate:'P1 底板 (500×450×20mm)',
+    p2_left_column:'P2 左柱',
+    p3_right_column:'P3 右柱',
+    p4_top_plate:'P4 顶板',
+    p5_back_wall:'P5 后壁',
+    gusset_1:'加强板 #1',gusset_2:'加强板 #2',gusset_3:'加强板 #3',gusset_4:'加强板 #4',
+    y_saddle_plate:'Y轴鞍座板',
+    t_slot_table:'T型槽平台 (250×250mm)',
+    t_slot_groove:'T型槽',
+    y_rail_l:'HGR20 Y轴导轨 L',
+    y_rail_r:'HGR20 Y轴导轨 R',
+    y_block_1:'HGH20CA Y轴滑块 #1',y_block_2:'HGH20CA Y轴滑块 #2',y_block_3:'HGH20CA Y轴滑块 #3',y_block_4:'HGH20CA Y轴滑块 #4',
+    y_ballscrew:'SFU1605 Y轴滚珠螺杆',
+    x_rail_f:'HGR20 X轴导轨 F',
+    x_rail_r:'HGR20 X轴导轨 R',
+    x_block_1:'HGH20CA X轴滑块 #1',x_block_2:'HGH20CA X轴滑块 #2',x_block_3:'HGH20CA X轴滑块 #3',x_block_4:'HGH20CA X轴滑块 #4',
+    x_ballscrew:'SFU1605 X轴滚珠螺杆',
+    z_rail_l:'HGR20 Z轴导轨 L',
+    z_rail_r:'HGR20 Z轴导轨 R',
+    z_block_1:'HGH20CA Z轴滑块 #1',z_block_2:'HGH20CA Z轴滑块 #2',z_block_3:'HGH20CA Z轴滑块 #3',z_block_4:'HGH20CA Z轴滑块 #4',
+    z_ballscrew:'SFU1605 Z轴滚珠螺杆',
+    bk12_z_fixed:'BK12 Z轴固定轴承',
+    bf12_z_free:'BF12 Z轴自由轴承',
+    z_head_plate:'Z轴头板',
+    water_spindle_1kw:'水冷主轴 1kW (Ø65mm)',
+    er11_collet:'ER11 套筒',
+    spindle_clamp_65mm:'主轴夹紧 65mm',
+    vfd_inverter:'VFD 变频器 1.5kW',
+    water_pump_80w:'潜水泵 80W',
+    rotary_head_k11_100:'第四轴旋转头 K11-100',
+    k11_100_3jaw_chuck:'K11-100 三爪卡盘',
+    tailstock_mt2:'后顶尖 MT2',
+    tailstock_center_tip:'后顶尖中心',
+    nema23_y_motor:'NEMA23 Y轴电动机',
+    nema23_x_motor:'NEMA23 X轴电动机',
+    nema23_z_motor:'NEMA23 Z轴电动机',
+    nema23_a_motor:'NEMA23 A轴电动机',
+    dm556_driver_1:'DM556 驱动器 #1',dm556_driver_2:'DM556 驱动器 #2',dm556_driver_3:'DM556 驱动器 #3',dm556_driver_4:'DM556 驱动器 #4',
+    psu_rsp_750_48:'Mean Well RSP-750-48',
+    psu_mdr_60_24:'Mean Well MDR-60-24',
+    grblhal_controller_board:'grblHAL 控制器板',
+    estop_button:'紧急停止按钮',
+    cable_chain_y:'电缆链 Y轴',
+    cable_chain_x:'电缆链 X轴',
+    cable_chain_z:'电缆链 Z轴'
+  },
+  hi:{
+    title:'CNC-M200 3D असेंबली',
+    subtitle:'माउस ड्रैग: घुमाएं | स्क्रॉल: ज़ूम | दाएँ-क्लिक ड्रैग: पैन | भागों को होवर करें: नाम दिखाएं',
+    legend_a:'A. फ्रेम',
+    legend_b:'B. रैखिक',
+    legend_c:'C. स्पिंडल',
+    legend_d:'D. रोटरी',
+    legend_e:'E. मोटर/विद्युत आपूर्ति',
+    legend_f:'F. नियंत्रक',
+    p1_base_plate:'P1 आधार प्लेट (500×450×20mm)',
+    p2_left_column:'P2 बाईं ओर स्तंभ',
+    p3_right_column:'P3 दाईं ओर स्तंभ',
+    p4_top_plate:'P4 शीर्ष प्लेट',
+    p5_back_wall:'P5 पिछली दीवार',
+    gusset_1:'शक्तिशाली प्लेट #1',gusset_2:'शक्तिशाली प्लेट #2',gusset_3:'शक्तिशाली प्लेट #3',gusset_4:'शक्तिशाली प्लेट #4',
+    y_saddle_plate:'Y-अक्ष काठी प्लेट',
+    t_slot_table:'T-स्लॉट टेबल (250×250mm)',
+    t_slot_groove:'T-स्लॉट ग्रूव',
+    y_rail_l:'HGR20 Y-अक्ष रेल L',
+    y_rail_r:'HGR20 Y-अक्ष रेल R',
+    y_block_1:'HGH20CA Y-ब्लॉक #1',y_block_2:'HGH20CA Y-ब्लॉक #2',y_block_3:'HGH20CA Y-ब्लॉक #3',y_block_4:'HGH20CA Y-ब्लॉक #4',
+    y_ballscrew:'SFU1605 Y-अक्ष बॉल स्क्रू',
+    x_rail_f:'HGR20 X-अक्ष रेल F',
+    x_rail_r:'HGR20 X-अक्ष रेल R',
+    x_block_1:'HGH20CA X-ब्लॉक #1',x_block_2:'HGH20CA X-ब्लॉक #2',x_block_3:'HGH20CA X-ब्लॉक #3',x_block_4:'HGH20CA X-ब्लॉक #4',
+    x_ballscrew:'SFU1605 X-अक्ष बॉल स्क्रू',
+    z_rail_l:'HGR20 Z-अक्ष रेल L',
+    z_rail_r:'HGR20 Z-अक्ष रेल R',
+    z_block_1:'HGH20CA Z-ब्लॉक #1',z_block_2:'HGH20CA Z-ब्लॉक #2',z_block_3:'HGH20CA Z-ब्लॉक #3',z_block_4:'HGH20CA Z-ब्लॉक #4',
+    z_ballscrew:'SFU1605 Z-अक्ष बॉल स्क्रू',
+    bk12_z_fixed:'BK12 Z-अक्ष निश्चित असर',
+    bf12_z_free:'BF12 Z-अक्ष मुक्त असर',
+    z_head_plate:'Z-अक्ष सिर प्लेट',
+    water_spindle_1kw:'जल-शीतल स्पिंडल 1kW (Ø65mm)',
+    er11_collet:'ER11 कॉलेट',
+    spindle_clamp_65mm:'स्पिंडल क्लैंप 65mm',
+    vfd_inverter:'VFD इनवर्टर 1.5kW',
+    water_pump_80w:'जलनिकास पंप 80W',
+    rotary_head_k11_100:'चौथा अक्ष रोटरी हेड K11-100',
+    k11_100_3jaw_chuck:'K11-100 3-जबड़ा चक',
+    tailstock_mt2:'टेलस्टॉक MT2',
+    tailstock_center_tip:'टेलस्टॉक केंद्र टिप',
+    nema23_y_motor:'NEMA23 Y-अक्ष मोटर',
+    nema23_x_motor:'NEMA23 X-अक्ष मोटर',
+    nema23_z_motor:'NEMA23 Z-अक्ष मोटर',
+    nema23_a_motor:'NEMA23 A-अक्ष मोटर',
+    dm556_driver_1:'DM556 चालक #1',dm556_driver_2:'DM556 चालक #2',dm556_driver_3:'DM556 चालक #3',dm556_driver_4:'DM556 चालक #4',
+    psu_rsp_750_48:'Mean Well RSP-750-48',
+    psu_mdr_60_24:'Mean Well MDR-60-24',
+    grblhal_controller_board:'grblHAL नियंत्रक बोर्ड',
+    estop_button:'आपातकालीन स्टॉप बटन',
+    cable_chain_y:'केबल चेन Y-अक्ष',
+    cable_chain_x:'केबल चेन X-अक्ष',
+    cable_chain_z:'केबल चेन Z-अक्ष'
+  }
+};
+
+/* Apply i18n translation function */
+function applyLang(lang){
+  document.documentElement.lang=lang;
+  document.getElementById('html-root').lang=lang;
+  const trans=window.T[lang]||window.T.en;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    if(trans[key]){
+      if(el.tagName==='TITLE'){
+        el.textContent=trans[key];
+      }else{
+        el.textContent=trans[key];
+      }
+    }
+  });
+  localStorage.damwon_lang=lang;
+}
+
+/* Detect language from URL or localStorage */
+function detectLanguage(){
+  const params=new URLSearchParams(location.search);
+  const urlLang=params.get('lang');
+  if(urlLang&&['ko','en','zh','hi'].includes(urlLang)) return urlLang;
+  const savedLang=localStorage.damwon_lang;
+  if(savedLang&&['ko','en','zh','hi'].includes(savedLang)) return savedLang;
+  return 'en';
+}
+
+let currentLang=detectLanguage();
+applyLang(currentLang);
+
+/* Language button handlers */
+document.querySelectorAll('.lang-btn').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.preventDefault();
+    const lang=btn.getAttribute('data-lang');
+    currentLang=lang;
+    applyLang(lang);
+    document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
 
 /* ===== Hover label ===== */
 const raycaster=new THREE.Raycaster();
@@ -217,10 +496,13 @@ window.addEventListener('mousemove',e=>{
   raycaster.setFromCamera(mouse,camera);
   const hits=raycaster.intersectObjects(parts);
   if(hits.length>0&&hits[0].object.userData.name){
+    const key=hits[0].object.userData.name;
+    const trans=window.T[currentLang]||window.T.en;
+    const text=trans[key]||key;
     label.style.display='block';
     label.style.left=(e.clientX+14)+'px';
     label.style.top=(e.clientY-10)+'px';
-    label.textContent=hits[0].object.userData.name;
+    label.textContent=text;
   }else{
     label.style.display='none';
   }

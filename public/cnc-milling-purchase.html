@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ko" id="htmlLang">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">CNC-M200 Procurement & Assembly Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--card:#1c2128;--card-h:#242a33;--border:#30363d;
+  --t1:#c9d1d9;--t2:#8b949e;--th:#e6edf3;--bright:#f0f6fc;
+  --blue:#58a6ff;--green:#7ee787;--orange:#f0883e;--purple:#bc8cff;
+  --yellow:#e3b341;--cyan:#79c0ff;--red:#f85149;
+  --font:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--t1);line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 24px 60px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.back{color:var(--t2);font-size:0.9rem}
+.back:hover{color:var(--blue);text-decoration:none}
+h1{color:var(--th);font-size:2rem;margin:12px 0 4px}
+h1 span{color:var(--blue)}
+.sub{color:var(--t2);font-size:0.95rem;margin-bottom:32px}
+.badge{display:inline-flex;font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:16px;margin-right:6px}
+.badge-b{color:var(--blue);background:rgba(88,166,255,0.12);border:1px solid rgba(88,166,255,0.25)}
+.badge-g{color:var(--green);background:rgba(126,231,135,0.12);border:1px solid rgba(126,231,135,0.25)}
+.badge-o{color:var(--orange);background:rgba(240,136,62,0.12);border:1px solid rgba(240,136,62,0.25)}
+
+/* Language switcher */
+.lang-switch{position:fixed;top:16px;right:16px;z-index:9999;display:flex;gap:6px}
+.lang-switch a{padding:6px 12px;border-radius:6px;font-size:13px;font-weight:700;color:#8b949e;background:#21262d;border:1px solid #30363d;cursor:pointer;text-decoration:none;transition:all 0.2s}
+.lang-switch a:hover{color:#58a6ff;border-color:#58a6ff}
+.lang-switch a.active{color:#58a6ff;border-color:#58a6ff;background:rgba(88,166,255,0.1)}
+
+/* Section titles */
+.sec{margin:48px 0 20px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.sec h2{font-size:1.3rem;color:var(--blue);font-weight:700}
+.sec p{color:var(--t2);font-size:0.85rem;margin-top:4px}
+
+/* Assembly Steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.step{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;transition:all 0.2s}
+.step:hover{border-color:var(--blue);background:var(--card-h)}
+.step-num{width:28px;height:28px;border-radius:50%;background:rgba(88,166,255,0.15);color:var(--blue);font-size:0.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.step-title{font-size:0.9rem;font-weight:700;color:var(--th);margin-bottom:4px}
+.step-desc{font-size:0.78rem;color:var(--t2);line-height:1.5}
+.step-parts{font-size:0.72rem;color:var(--cyan);margin-top:6px;font-weight:600}
+
+/* Category header */
+.cat{margin:28px 0 8px;padding:12px 18px;background:var(--card);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;gap:12px}
+.cat-id{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:800}
+.cat-name{font-size:0.95rem;font-weight:700;color:var(--th);flex:1}
+.cat-cnt{font-size:0.78rem;color:var(--t2)}
+
+/* Purchase table */
+.ptbl{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:4px}
+.ptbl th{background:var(--bg3);color:var(--cyan);font-weight:600;padding:8px 12px;text-align:left;border:1px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap}
+.ptbl td{padding:8px 12px;border:1px solid var(--border);vertical-align:middle}
+.ptbl tr:hover td{background:var(--card-h)}
+.ptbl .c{text-align:center}
+.ptbl .name{font-weight:600;color:var(--th);font-size:0.85rem}
+.ptbl .spec{color:var(--t2);font-size:0.78rem}
+.ptbl .vendor{font-size:0.78rem}
+.ptbl .vendor a{color:var(--green);font-weight:600}
+.ptbl .vendor .alt{color:var(--t2);font-size:0.72rem;display:block;margin-top:2px}
+.ptbl .cad{font-size:0.75rem}
+.ptbl .cad a{color:var(--orange);font-weight:600}
+.ptbl .cad .src{color:var(--t2);font-size:0.7rem}
+
+/* 3D CAD section */
+.cad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.cad-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:center;transition:all 0.2s}
+.cad-card:hover{background:var(--card-h);border-color:#484f58}
+.cad-icon{width:36px;height:36px;border-radius:8px;background:rgba(240,136,62,0.12);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:800;flex-shrink:0}
+.cad-info{flex:1;min-width:0}
+.cad-name{font-size:0.85rem;font-weight:700;color:var(--th)}
+.cad-src{font-size:0.75rem;color:var(--t2)}
+.cad-link{font-size:0.75rem;color:var(--orange);font-weight:600}
+
+/* Note box */
+.note{background:rgba(88,166,255,0.06);border:1px solid rgba(88,166,255,0.2);border-radius:10px;padding:16px 20px;margin:20px 0;font-size:0.85rem;color:var(--t1)}
+.note strong{color:var(--blue)}
+
+.footer{text-align:center;color:var(--t2);font-size:0.8rem;margin-top:48px;padding-top:20px;border-top:1px solid var(--border)}
+
+@media(max-width:768px){
+  .ptbl{font-size:11px}
+  .ptbl th,.ptbl td{padding:6px 8px}
+  .steps{grid-template-columns:1fr 1fr}
+  .lang-switch{top:12px;right:12px;gap:4px}
+  .lang-switch a{padding:5px 10px;font-size:12px}
+}
+@media(max-width:480px){
+  .steps{grid-template-columns:1fr}
+  .ptbl{display:block;overflow-x:auto}
+  .lang-switch{top:10px;right:10px;gap:3px}
+  .lang-switch a{padding:4px 8px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div class="lang-switch">
+  <a href="#" data-lang="ko" class="lang-btn active">KO</a>
+  <a href="#" data-lang="en" class="lang-btn">EN</a>
+  <a href="#" data-lang="zh" class="lang-btn">中</a>
+  <a href="#" data-lang="hi" class="lang-btn">HI</a>
+</div>
+
+<div class="wrap">
+
+<a href="/cnc-milling.html" class="back" data-i18n="backLink">&larr; CNC-M200 Design Doc</a>
+<div style="margin:12px 0 8px">
+  <span class="badge badge-b" data-i18n="badgeProcurement">PROCUREMENT</span>
+  <span class="badge badge-g" data-i18n="badgeAssembly">ASSEMBLY</span>
+  <span class="badge badge-o" data-i18n="badgeCAD">3D CAD</span>
+</div>
+<h1><span data-i18n="titleMain">CNC-M200</span> <span data-i18n="titleSub">Purchase & Assembly Guide</span></h1>
+<p class="sub" data-i18n="subtitle">4-Axis Milling Machine — 51개 부품 구매처 + 조립 순서 + 3D CAD 다운로드</p>
+
+<!-- ══════════════════════════════════════════════
+     ASSEMBLY SEQUENCE
+     ══════════════════════════════════════════════ -->
+<div class="sec">
+  <h2 data-i18n="h2Assembly">Assembly Sequence</h2>
+  <p data-i18n="descAssembly">Follow the assembly order below. Key parts for each step are listed.</p>
+</div>
+
+<div class="steps">
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-title" data-i18n="step1Title">Frame Assembly</div>
+    <div class="step-desc" data-i18n="step1Desc">Bolt base plate to left/right columns, rear wall, and top plate. Reinforce with gussets. Install leveling feet.</div>
+    <div class="step-parts" data-i18n="step1Parts">P1~P9, gussets, dowel pins, leveling feet</div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-title" data-i18n="step2Title">Y-Axis Linear Installation</div>
+    <div class="step-desc" data-i18n="step2Desc">Install 2×HGR20 Y rails on base → mount 4×HGH20CA blocks → bolt Y saddle plate to blocks.</div>
+    <div class="step-parts" data-i18n="step2Parts">HGR20×2, HGH20CA×4, Y saddle plate</div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-title" data-i18n="step3Title">X-Axis Linear Installation</div>
+    <div class="step-desc" data-i18n="step3Desc">Install 2×HGR20 X rails on Y saddle → mount 4 blocks → bolt T-slot table to blocks.</div>
+    <div class="step-parts" data-i18n="step3Parts">HGR20×2, HGH20CA×4, T-slot table</div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-title" data-i18n="step4Title">Ball Screw Installation</div>
+    <div class="step-desc" data-i18n="step4Desc">Install X/Y ball screws. Mount BK12 (fixed) + BF12 (floating) bearing blocks. Bolt DSG16H nut housing.</div>
+    <div class="step-parts" data-i18n="step4Parts">SFU1605×3, BK12×3, BF12×3, DSG16H×3</div>
+  </div>
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-title" data-i18n="step5Title">Z-Axis Linear + Ball Screw</div>
+    <div class="step-desc" data-i18n="step5Desc">Mount 2×HGR20 Z rails vertically on rear wall → 4 blocks → Z head plate → install Z ball screw.</div>
+    <div class="step-parts" data-i18n="step5Parts">HGR20×2, HGH20CA×4, Z head plate</div>
+  </div>
+  <div class="step">
+    <div class="step-num">6</div>
+    <div class="step-title" data-i18n="step6Title">Motor + Coupling Installation</div>
+    <div class="step-desc" data-i18n="step6Desc">Mount 3×NEMA23 motors on XYZ axes. Connect motor shaft to ball screw with spider couplings. Check alignment.</div>
+    <div class="step-parts" data-i18n="step6Parts">NEMA23×3, spider coupling 8×10×3</div>
+  </div>
+  <div class="step">
+    <div class="step-num">7</div>
+    <div class="step-title" data-i18n="step7Title">Spindle System</div>
+    <div class="step-desc" data-i18n="step7Desc">Mount spindle clamp 65mm on Z head → insert 1kW water-cooled spindle → connect VFD → plumb cooling pump + hose.</div>
+    <div class="step-parts" data-i18n="step7Parts">1kW spindle, clamp, VFD, submersible pump, ER11</div>
+  </div>
+  <div class="step">
+    <div class="step-num">8</div>
+    <div class="step-title" data-i18n="step8Title">4-Axis Rotary (Optional)</div>
+    <div class="step-desc" data-i18n="step8Desc">Fix 4-axis rotary head (K11-100) to T-slot table → mount tailstock opposite → install A-axis NEMA23 motor.</div>
+    <div class="step-parts" data-i18n="step8Parts">K11-100, MT2 tailstock, A-axis NEMA23</div>
+  </div>
+  <div class="step">
+    <div class="step-num">9</div>
+    <div class="step-title" data-i18n="step9Title">Electronics Wiring</div>
+    <div class="step-desc" data-i18n="step9Desc">Wire grblHAL board + 4×DM556 drivers + PSU (48V+24V). Connect 74HCT245 level shifter. Wire proximity sensors, e-stop, SSR.</div>
+    <div class="step-parts" data-i18n="step9Parts">grblHAL, DM556×4, RSP-750-48, MDR-60-24</div>
+  </div>
+  <div class="step">
+    <div class="step-num">10</div>
+    <div class="step-title" data-i18n="step10Title">Finishing + Testing</div>
+    <div class="step-desc" data-i18n="step10Desc">Install cable chains → organize wiring with GX16 connectors → verify limit sensor function → check squareness → test cut.</div>
+    <div class="step-parts" data-i18n="step10Parts">cable chain, GX16, dial indicator</div>
+  </div>
+</div>
+
+<div class="note">
+  <strong data-i18n="tipLabel">Tip:</strong> <span data-i18n="tipText">After frame assembly (Step 1), install linear rails in order Y→X→Z. Install ball screws after rails for accurate alignment. Complete all mechanical work before starting electronics wiring.</span>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PARTS PROCUREMENT TABLE
+     ══════════════════════════════════════════════ -->
+<div class="sec">
+  <h2 data-i18n="h2Parts">Parts Procurement</h2>
+  <p data-i18n="descParts">Click part names to search vendors. 3D CAD links are GrabCAD (free account required) or official sites.</p>
+</div>
+
+<!-- A. 기구부 -->
+<div class="cat">
+  <div class="cat-id" style="background:rgba(88,166,255,0.15);color:var(--blue)">A</div>
+  <div class="cat-name" style="color:var(--blue)" data-i18n="catA">Frame (Structural)</div>
+  <span class="cat-cnt">5</span>
+</div>
+<table class="ptbl"><thead><tr><th>#</th><th data-i18n="thPart">Part / Spec</th><th class="c" data-i18n="thQty">Qty</th><th data-i18n="thVendor">Vendor</th><th data-i18n="thCAD">3D CAD</th></tr></thead><tbody>
+<tr><td class="c">1</td><td><div class="name">6061-T6 Aluminum Plate</div><div class="spec">P1~P9 + 6 gussets, ~54kg</div></td><td class="c">12</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-6061-T6-aluminum-plate-20mm.html" target="_blank">AliExpress</a><span class="alt">Korea: Aluminum 119 / Gimhae Aluminum (CNC cut service)</span></td>
+<td class="cad"><span class="src">In-house design (CNC)</span></td></tr>
+<tr><td class="c">2</td><td><div class="name">T-Slot Table</div><div class="spec">250×250mm work surface</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-CNC-T-slot-table-250mm.html" target="_blank">AliExpress</a><span class="alt">Korea: MISUMI (custom order)</span></td>
+<td class="cad"><span class="src">In-house design</span></td></tr>
+<tr><td class="c">3</td><td><div class="name">Bolts/Screws</div><div class="spec">M5~M10 Grade 10.9 socket</div></td><td class="c">lot</td>
+<td class="vendor"><a href="https://www.google.com/search?q=M8+socket+bolt+grade+10.9" target="_blank">Bolt supplier</a><span class="alt">Alt: MISUMI / Coupang</span></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">4</td><td><div class="name">Dowel Pins</div><div class="spec">6mm, 8mm precision locating</div></td><td class="c">20</td>
+<td class="vendor"><a href="https://kr.misumi-ec.com/" target="_blank">MISUMI</a><span class="alt">Alt: Devicemart</span></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">5</td><td><div class="name">Leveling Feet</div><div class="spec">M10 rubber+steel height adj</div></td><td class="c">4</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-anti-vibration-leveling-feet-M10.html" target="_blank">AliExpress</a><span class="alt">Alt: Coupang</span></td>
+<td class="cad"><span class="src">—</span></td></tr>
+</tbody></table>
+
+<!-- B. 리니어 모션 -->
+<div class="cat">
+  <div class="cat-id" style="background:rgba(126,231,135,0.15);color:var(--green)">B</div>
+  <div class="cat-name" style="color:var(--green)" data-i18n="catB">Linear Motion</div>
+  <span class="cat-cnt">7</span>
+</div>
+<table class="ptbl"><thead><tr><th>#</th><th data-i18n="thPart">Part / Spec</th><th class="c" data-i18n="thQty">Qty</th><th data-i18n="thVendor">Vendor</th><th data-i18n="thCAD">3D CAD</th></tr></thead><tbody>
+<tr><td class="c">6</td><td><div class="name">HGR20 Linear Rail</div><div class="spec">X:500 Y:450 Z:350mm</div></td><td class="c">6</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-HGR20-linear-rail-500mm.html" target="_blank">AliExpress</a><span class="alt">HIWIN compatible (TBI/PMI also OK)</span></td>
+<td class="cad"><a href="https://grabcad.com/library?q=HGR20" target="_blank">GrabCAD</a><span class="src"> / HIWIN official (STEP)</span></td></tr>
+<tr><td class="c">7</td><td><div class="name">HGH20CA Block</div><div class="spec">25kN dynamic load</div></td><td class="c">12</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-HGH20CA-linear-block.html" target="_blank">AliExpress</a><span class="alt">Recommend buying rail+block set</span></td>
+<td class="cad"><a href="https://grabcad.com/library?q=HGH20CA" target="_blank">GrabCAD</a><span class="src"> (STEP)</span></td></tr>
+<tr><td class="c">8</td><td><div class="name">SFU1605 Ball Screw</div><div class="spec">Ø16 pitch 5mm C7</div></td><td class="c">3</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-SFU1605-ball-screw-400mm.html" target="_blank">AliExpress</a><span class="alt">Available in BK/BF/nut sets</span></td>
+<td class="cad"><a href="https://grabcad.com/library?q=SFU1605" target="_blank">GrabCAD</a><span class="src"> (STEP)</span></td></tr>
+<tr><td class="c">9</td><td><div class="name">BK12 Fixed Bearing</div><div class="spec">Ball screw support</div></td><td class="c">3</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-BK12-BF12-bearing-support.html" target="_blank">AliExpress</a><span class="alt">Buy BK12+BF12 set</span></td>
+<td class="cad"><a href="https://grabcad.com/library?q=BK12" target="_blank">GrabCAD</a><span class="src"> (STEP)</span></td></tr>
+<tr><td class="c">10</td><td><div class="name">BF12 Floating Bearing</div><div class="spec">Ball screw support</div></td><td class="c">3</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-BF12-bearing-support.html" target="_blank">AliExpress</a></td>
+<td class="cad"><a href="https://grabcad.com/library?q=BF12" target="_blank">GrabCAD</a></td></tr>
+<tr><td class="c">11</td><td><div class="name">DSG16H Nut Housing</div><div class="spec">Ball screw nut fixture</div></td><td class="c">3</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-DSG16H-ball-screw-nut-housing.html" target="_blank">AliExpress</a></td>
+<td class="cad"><a href="https://grabcad.com/library/ball-screw-nut-housing-dsg16h-1" target="_blank">GrabCAD</a><span class="src"> (STEP, 3,105 DL)</span></td></tr>
+<tr><td class="c">12</td><td><div class="name">Spider Coupling 8×10</div><div class="spec">Motor shaft to ball screw</div></td><td class="c">3</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-spider-jaw-coupling-8x10mm.html" target="_blank">AliExpress</a></td>
+<td class="cad"><a href="https://grabcad.com/library/jaw-coupling-8x10mm-1" target="_blank">GrabCAD</a><span class="src"> (3,135 DL)</span></td></tr>
+</tbody></table>
+
+<!-- C. 스핀들 시스템 -->
+<div class="cat">
+  <div class="cat-id" style="background:rgba(240,136,62,0.15);color:var(--orange)">C</div>
+  <div class="cat-name" style="color:var(--orange)" data-i18n="catC">Spindle System</div>
+  <span class="cat-cnt">7</span>
+</div>
+<table class="ptbl"><thead><tr><th>#</th><th data-i18n="thPart">Part / Spec</th><th class="c" data-i18n="thQty">Qty</th><th data-i18n="thVendor">Vendor</th><th data-i18n="thCAD">3D CAD</th></tr></thead><tbody>
+<tr><td class="c">13</td><td><div class="name">Water-Cooled Spindle 1kW</div><div class="spec">ER11 65mm 0~24,000 RPM</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-water-cooled-spindle-1kW-ER11-65mm.html" target="_blank">AliExpress</a><span class="alt">Recommend spindle+VFD bundle</span></td>
+<td class="cad"><a href="https://grabcad.com/library?q=CNC+spindle+65mm" target="_blank">GrabCAD</a></td></tr>
+<tr><td class="c">14</td><td><div class="name">VFD Inverter 1.5kW</div><div class="spec">Huanyang 1-phase 220V→3-phase</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-Huanyang-VFD-1.5kW.html" target="_blank">AliExpress</a></td>
+<td class="cad"><a href="https://grabcad.com/library/huanyang-vfd-controller-1" target="_blank">GrabCAD</a><span class="src"> (STEP, 496 DL)</span></td></tr>
+<tr><td class="c">15</td><td><div class="name">Submersible Pump 80W</div><div class="spec">Coolant circulation</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-submersible-pump-80W-CNC-cooling.html" target="_blank">AliExpress</a><span class="alt">Alt: Coupang</span></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">16</td><td><div class="name">Silicone Tubing + Hose Clamps</div><div class="spec">ID 8mm</div></td><td class="c">lot</td>
+<td class="vendor"><a href="https://www.coupang.com/np/search?q=silicone+tubing+8mm" target="_blank">Coupang</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">17</td><td><div class="name">Water Reservoir 10~20L</div><div class="spec">Coolant storage</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.coupang.com/np/search?q=water+bucket+20L" target="_blank">Coupang</a><span class="alt">Alt: Dollar store</span></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">18</td><td><div class="name">Spindle Clamp 65mm</div><div class="spec">Aluminum CNC machined</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-spindle-mount-clamp-65mm-aluminum.html" target="_blank">AliExpress</a></td>
+<td class="cad"><a href="https://grabcad.com/library?q=spindle+clamp+65mm" target="_blank">GrabCAD</a></td></tr>
+<tr><td class="c">19</td><td><div class="name">ER11 Collet Set</div><div class="spec">13pc (1~7mm) + nut + wrench</div></td><td class="c">1 set</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-ER11-collet-set-13pcs.html" target="_blank">AliExpress</a></td>
+<td class="cad"><a href="https://grabcad.com/library?q=ER11+collet" target="_blank">GrabCAD</a></td></tr>
+</tbody></table>
+
+<!-- D. 4축 로터리 -->
+<div class="cat">
+  <div class="cat-id" style="background:rgba(188,140,255,0.15);color:var(--purple)">D</div>
+  <div class="cat-name" style="color:var(--purple)" data-i18n="catD">4-Axis Rotary</div>
+  <span class="cat-cnt">3</span>
+</div>
+<table class="ptbl"><thead><tr><th>#</th><th data-i18n="thPart">Part / Spec</th><th class="c" data-i18n="thQty">Qty</th><th data-i18n="thVendor">Vendor</th><th data-i18n="thCAD">3D CAD</th></tr></thead><tbody>
+<tr><td class="c">20</td><td><div class="name">4-Axis Rotary Head</div><div class="spec">K11-100 3-jaw chuck, 90:1 worm</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-CNC-4th-axis-rotary-table-K11-100.html" target="_blank">AliExpress</a><span class="alt">Alt: Taobao direct</span></td>
+<td class="cad"><a href="https://grabcad.com/library?q=K11-100+chuck" target="_blank">GrabCAD</a></td></tr>
+<tr><td class="c">21</td><td><div class="name">NEMA23 Stepper (A-axis)</div><div class="spec">3.0Nm 2-phase</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-NEMA23-stepper-motor-3Nm.html" target="_blank">AliExpress</a></td>
+<td class="cad"><a href="https://grabcad.com/library?q=nema+23+stepper+motor" target="_blank">GrabCAD</a></td></tr>
+<tr><td class="c">22</td><td><div class="name">MT2 Tailstock</div><div class="spec">MT2 taper, 65mm center height</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-CNC-tailstock-MT2-65mm.html" target="_blank">AliExpress</a></td>
+<td class="cad"><a href="https://grabcad.com/library?q=CNC+tailstock+MT2" target="_blank">GrabCAD</a></td></tr>
+</tbody></table>
+
+<!-- E. 모터 + 드라이버 + 전원 -->
+<div class="cat">
+  <div class="cat-id" style="background:rgba(227,179,65,0.15);color:var(--yellow)">E</div>
+  <div class="cat-name" style="color:var(--yellow)" data-i18n="catE">Motors + Drivers + Power</div>
+  <span class="cat-cnt">4</span>
+</div>
+<table class="ptbl"><thead><tr><th>#</th><th data-i18n="thPart">Part / Spec</th><th class="c" data-i18n="thQty">Qty</th><th data-i18n="thVendor">Vendor</th><th data-i18n="thCAD">3D CAD</th></tr></thead><tbody>
+<tr><td class="c">23</td><td><div class="name">NEMA23 Stepper (XYZ)</div><div class="spec">3.0Nm 56mm 2-phase</div></td><td class="c">3</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-NEMA23-stepper-motor-3Nm-56mm.html" target="_blank">AliExpress</a><span class="alt">Korea: Devicemart</span></td>
+<td class="cad"><a href="https://cults3d.com/en/3d-model/tool/nema-23-motor-a-pasos-57byg250c-gomezrafael" target="_blank">Cults3D</a><span class="src"> (SLDPRT+STL, Free)</span></td></tr>
+<tr><td class="c">24</td><td><div class="name">DM556 Driver</div><div class="spec">Digital 20~50V 5.6A peak</div></td><td class="c">4</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-DM556-stepper-driver.html" target="_blank">AliExpress</a></td>
+<td class="cad"><a href="https://grabcad.com/library?q=DM556" target="_blank">GrabCAD</a><span class="src"> (118×76×35mm)</span></td></tr>
+<tr><td class="c">25</td><td><div class="name">Mean Well RSP-750-48</div><div class="spec">48V 750W main PSU</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.devicemart.co.kr/" target="_blank">Devicemart</a><span class="alt">Alt: Eleparts (Korea genuine)</span></td>
+<td class="cad"><a href="https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-3D.zip" target="_blank">Mean Well official</a><span class="src"> (STEP, Direct DL)</span></td></tr>
+<tr><td class="c">26</td><td><div class="name">Mean Well MDR-60-24</div><div class="spec">24V 60W DIN rail auxiliary PSU</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.devicemart.co.kr/" target="_blank">Devicemart</a><span class="alt">Alt: Eleparts</span></td>
+<td class="cad"><a href="https://www.meanwell.com/upload/pdf/MDR-60/MDR-60-3D.zip" target="_blank">Mean Well official</a><span class="src"> (STEP, Direct DL)</span></td></tr>
+</tbody></table>
+
+<!-- F. 컨트롤러 + 전자부품 -->
+<div class="cat">
+  <div class="cat-id" style="background:rgba(121,192,255,0.15);color:var(--cyan)">F</div>
+  <div class="cat-name" style="color:var(--cyan)" data-i18n="catF">Controller + Electronics</div>
+  <span class="cat-cnt">13</span>
+</div>
+<table class="ptbl"><thead><tr><th>#</th><th data-i18n="thPart">Part / Spec</th><th class="c" data-i18n="thQty">Qty</th><th data-i18n="thVendor">Vendor</th><th data-i18n="thCAD">3D CAD</th></tr></thead><tbody>
+<tr><td class="c">27</td><td><div class="name">grblHAL Board</div><div class="spec">STM32F446 or ESP32, 4-axis</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-grblHAL-CNC-controller-STM32.html" target="_blank">AliExpress</a><span class="alt">Official: Tindie / GitHub DIY</span></td>
+<td class="cad"><a href="https://www.st.com/en/evaluation-tools/nucleo-f446re.html" target="_blank">ST.com</a><span class="src"> (Nucleo F446RE STEP)</span></td></tr>
+<tr><td class="c">28</td><td><div class="name">74HCT245 Level Shifter</div><div class="spec">3.3V→5V DM556 driver</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.devicemart.co.kr/" target="_blank">Devicemart</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">29</td><td><div class="name">PWM→0-10V Converter</div><div class="spec">VFD AI1 RPM control</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-PWM-to-0-10V-converter.html" target="_blank">AliExpress</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">30</td><td><div class="name">NPN Proximity Sensor M12</div><div class="spec">NC 24V limit switch</div></td><td class="c">7</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-NPN-inductive-proximity-sensor-M12-24V.html" target="_blank">AliExpress</a><span class="alt">Korea: Devicemart</span></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">31</td><td><div class="name">SSR 40A</div><div class="spec">Coolant/mist M7/M8</div></td><td class="c">2</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-SSR-40A-solid-state-relay.html" target="_blank">AliExpress</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">32</td><td><div class="name">24V Relay Module</div><div class="spec">Auxiliary output</div></td><td class="c">2</td>
+<td class="vendor"><a href="https://www.devicemart.co.kr/" target="_blank">Devicemart</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">33</td><td><div class="name">Emergency Stop Button</div><div class="spec">NC contact interlock</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-emergency-stop-button-mushroom.html" target="_blank">AliExpress</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">34</td><td><div class="name">AC Contactor</div><div class="spec">24V coil, AC main cutoff</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-AC-contactor-24V-coil.html" target="_blank">AliExpress</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">35</td><td><div class="name">Terminal Block + DIN Rail</div><div class="spec">Control cabinet wiring</div></td><td class="c">lot</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-DIN-rail-terminal-block-set.html" target="_blank">AliExpress</a><span class="alt">Korea: Devicemart</span></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">36</td><td><div class="name">Cable Chain</div><div class="spec">15×30mm X+Y+Z axis</div></td><td class="c">3</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-cable-drag-chain-15x30mm.html" target="_blank">AliExpress</a></td>
+<td class="cad"><a href="https://grabcad.com/library?q=cable+drag+chain+15x30" target="_blank">GrabCAD</a><span class="src"> / igus official</span></td></tr>
+<tr><td class="c">37</td><td><div class="name">Wiring</div><div class="spec">18AWG shielded 10m + signal</div></td><td class="c">lot</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-shielded-cable-18AWG-4-conductor.html" target="_blank">AliExpress</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">38</td><td><div class="name">GX16 Aviation Connector</div><div class="spec">Motor/sensor quick disconnect</div></td><td class="c">9 set</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-GX16-aviation-connector-plug-socket.html" target="_blank">AliExpress</a></td>
+<td class="cad"><a href="https://grabcad.com/library?q=GX16+connector" target="_blank">GrabCAD</a></td></tr>
+<tr><td class="c">39</td><td><div class="name">Miscellaneous</div><div class="spec">Ferrite cores, fuses, main switch</div></td><td class="c">lot</td>
+<td class="vendor"><a href="https://www.devicemart.co.kr/" target="_blank">Devicemart</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+</tbody></table>
+
+<!-- G. 공구 + 액세서리 -->
+<div class="cat">
+  <div class="cat-id" style="background:rgba(248,81,73,0.15);color:var(--red)">G</div>
+  <div class="cat-name" style="color:var(--red)" data-i18n="catG">Tools + Accessories</div>
+  <span class="cat-cnt">12</span>
+</div>
+<table class="ptbl"><thead><tr><th>#</th><th data-i18n="thPart">Part / Spec</th><th class="c" data-i18n="thQty">Qty</th><th data-i18n="thVendor">Vendor</th><th data-i18n="thCAD">3D CAD</th></tr></thead><tbody>
+<tr><td class="c">40</td><td><div class="name">CNC Milling Vise QKG73</div><div class="spec">Precision workpiece holding</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-CNC-milling-vise-QKG73.html" target="_blank">AliExpress</a><span class="alt">Alt: Taobao</span></td>
+<td class="cad"><a href="https://grabcad.com/library?q=CNC+milling+vise" target="_blank">GrabCAD</a></td></tr>
+<tr><td class="c">41</td><td><div class="name">2-Flute Carbide End Mill</div><div class="spec">Ø2, 3, 4, 6mm set</div></td><td class="c">set</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-2-flute-carbide-end-mill-set.html" target="_blank">AliExpress</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">42</td><td><div class="name">Ball Nose End Mill</div><div class="spec">Ø2, 3, 4mm 3D contour</div></td><td class="c">set</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-ball-nose-end-mill-carbide.html" target="_blank">AliExpress</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">43</td><td><div class="name">V-Bit Set</div><div class="spec">30° / 60° / 90°</div></td><td class="c">set</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-CNC-V-bit-engraving-carbide.html" target="_blank">AliExpress</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">44</td><td><div class="name">Drill Bit Set</div><div class="spec">1~6mm carbide</div></td><td class="c">set</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-carbide-drill-bit-set-1-6mm.html" target="_blank">AliExpress</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">45</td><td><div class="name">Dial Indicator</div><div class="spec">0.01mm + magnetic base</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-dial-indicator-0.01mm-magnetic-base.html" target="_blank">AliExpress</a><span class="alt">Precision critical: Mitutoyo recommended</span></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">46</td><td><div class="name">Edge Finder</div><div class="spec">Mechanical origin setting</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-mechanical-edge-finder-CNC.html" target="_blank">AliExpress</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">47</td><td><div class="name">Auto Tool Setter</div><div class="spec">Tool length probe G38.x</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-CNC-tool-length-setter-probe.html" target="_blank">AliExpress</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">48</td><td><div class="name">Safety Glasses</div><div class="spec">Coolant/chip protection</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.coupang.com/np/search?q=safety+glasses" target="_blank">Coupang</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">49</td><td><div class="name">Way Oil + Grease</div><div class="spec">ISO 68 way oil, lithium grease</div></td><td class="c">set</td>
+<td class="vendor"><a href="https://www.coupang.com/np/search?q=way+oil+grease" target="_blank">Coupang</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">50</td><td><div class="name">MQL Mist System</div><div class="spec">Minimal quantity lubrication air+oil spray</div></td><td class="c">1</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-MQL-mist-lubrication-system-CNC.html" target="_blank">AliExpress</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+<tr><td class="c">51</td><td><div class="name">Parallel Bar Set</div><div class="spec">Precision height alignment</div></td><td class="c">set</td>
+<td class="vendor"><a href="https://www.aliexpress.com/w/wholesale-parallel-bar-set-milling-vise.html" target="_blank">AliExpress</a></td>
+<td class="cad"><span class="src">—</span></td></tr>
+</tbody></table>
+
+<!-- ══════════════════════════════════════════════
+     3D CAD DIRECT DOWNLOADS
+     ══════════════════════════════════════════════ -->
+<div class="sec">
+  <h2 data-i18n="h2CAD">3D CAD Files — Direct Download</h2>
+  <p data-i18n="descCAD">Files below available from official sites. GrabCAD files require free account signup.</p>
+</div>
+
+<div class="cad-grid">
+  <a class="cad-card" href="https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-3D.zip" target="_blank" style="text-decoration:none;color:inherit">
+    <div class="cad-icon">STEP</div>
+    <div class="cad-info">
+      <div class="cad-name">Mean Well RSP-750-48</div>
+      <div class="cad-src" data-i18n="cadOfficialNoLogin">Official STEP (ZIP) — No login needed</div>
+    </div>
+  </a>
+  <a class="cad-card" href="https://www.meanwell.com/upload/pdf/MDR-60/MDR-60-3D.zip" target="_blank" style="text-decoration:none;color:inherit">
+    <div class="cad-icon">STEP</div>
+    <div class="cad-info">
+      <div class="cad-name">Mean Well MDR-60-24</div>
+      <div class="cad-src" data-i18n="cadOfficialNoLogin">Official STEP (ZIP) — No login needed</div>
+    </div>
+  </a>
+  <a class="cad-card" href="https://cults3d.com/en/3d-model/tool/nema-23-motor-a-pasos-57byg250c-gomezrafael" target="_blank" style="text-decoration:none;color:inherit">
+    <div class="cad-icon">SLD</div>
+    <div class="cad-info">
+      <div class="cad-name">NEMA23 57BYG250C</div>
+      <div class="cad-src">Cults3D — SLDPRT + STL (Free)</div>
+    </div>
+  </a>
+  <a class="cad-card" href="https://raw.githubusercontent.com/Robolink-projects/nema17-shinano-kenshi-STP-42E2131-solidworks-design/main/Part8.STEP" target="_blank" style="text-decoration:none;color:inherit">
+    <div class="cad-icon">STEP</div>
+    <div class="cad-info">
+      <div class="cad-name">NEMA17 42mm (PCB-D300)</div>
+      <div class="cad-src">GitHub — 155KB STEP Direct DL</div>
+    </div>
+  </a>
+  <a class="cad-card" href="https://grabcad.com/library/ball-screw-nut-housing-dsg16h-1" target="_blank" style="text-decoration:none;color:inherit">
+    <div class="cad-icon">STEP</div>
+    <div class="cad-info">
+      <div class="cad-name">DSG16H Nut Housing</div>
+      <div class="cad-src">GrabCAD — STEP + Fusion 360 (3,105 DL)</div>
+    </div>
+  </a>
+  <a class="cad-card" href="https://grabcad.com/library/huanyang-vfd-controller-1" target="_blank" style="text-decoration:none;color:inherit">
+    <div class="cad-icon">STEP</div>
+    <div class="cad-info">
+      <div class="cad-name">Huanyang VFD Inverter</div>
+      <div class="cad-src">GrabCAD — STEP + IGES (496 DL)</div>
+    </div>
+  </a>
+  <a class="cad-card" href="https://grabcad.com/library/jaw-coupling-8x10mm-1" target="_blank" style="text-decoration:none;color:inherit">
+    <div class="cad-icon">SLD</div>
+    <div class="cad-info">
+      <div class="cad-name">Spider Coupling 8×10mm</div>
+      <div class="cad-src">GrabCAD — SolidWorks 2013 (3,135 DL)</div>
+    </div>
+  </a>
+  <a class="cad-card" href="https://grabcad.com/library/dsg16h-ballscrew-nut-housing-1" target="_blank" style="text-decoration:none;color:inherit">
+    <div class="cad-icon">STEP</div>
+    <div class="cad-info">
+      <div class="cad-name">DSG16H (Alt Model)</div>
+      <div class="cad-src">GrabCAD — STEP + IGES (2,479 DL)</div>
+    </div>
+  </a>
+</div>
+
+<div class="note">
+  <strong data-i18n="grabcadTipLabel">GrabCAD Search Tip:</strong> <span data-i18n="grabcadTipText">Sign up free account at grabcad.com, then search HGR20, HGH20CA, SFU1605, BK12, BF12, DM556. Most have STEP/IGES downloads. HIWIN official site (hiwin.com) also offers free CAD data for HG series.</span>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PROCUREMENT STRATEGY
+     ══════════════════════════════════════════════ -->
+<div class="sec">
+  <h2 data-i18n="h2Strategy">Procurement Strategy</h2>
+</div>
+
+<div class="note" style="border-color:rgba(126,231,135,0.3);background:rgba(126,231,135,0.04)">
+  <strong style="color:var(--green)" data-i18n="strategyAliLabel">AliExpress Bulk Buy (1st Recommended)</strong><br>
+  <span data-i18n="strategyAliText">Over 70% of structural & motion parts available on AliExpress: linear rails, ball screws, motors, drivers, spindle+VFD kits, rotary heads. Shipping 2~3 weeks. Some "CNC kits" sold bundled but specs may not match — individual purchase recommended.</span><br><br>
+  <strong style="color:var(--yellow)" data-i18n="strategyKRLabel">Korea Local (Quality/Support Priority)</strong><br>
+  <span data-i18n="strategyKRText">• <strong>Devicemart</strong> / <strong>Eleparts</strong>: Mean Well PSU, electronics, sensors, relays<br>
+  • <strong>MISUMI</strong>: Dowel pins, bolts, precision mechanical parts (MOQ 1 unit)<br>
+  • <strong>Bolt supplier</strong>: Bulk bolts/screws/washers<br>
+  • <strong>Coupang</strong>: Consumables, safety gear, silicone tubing, oil/grease<br><br></span>
+  <strong style="color:var(--orange)" data-i18n="strategyAlLabel">Aluminum Frame (Custom)</strong><br>
+  <span data-i18n="strategyAlText">P1~P9 aluminum plates: Order from Korea aluminum shops (Aluminum 119, Gimhae Aluminum, etc) — 6061-T6 bulk plate + CNC cutting + hole drilling service available. Send drawings, get precision-cut frame ready for assembly.</span>
+</div>
+
+<div class="footer">
+  <p style="margin-bottom:8px;">
+    <a href="/cnc-milling.html" data-i18n="footerDesignDoc">&larr; CNC-M200 Design Doc</a> &nbsp;&middot;&nbsp;
+    <a href="/cnc-milling-bom.html" data-i18n="footerBOM">Parts List (BOM)</a> &nbsp;&middot;&nbsp;
+    <a href="/cnc-milling-photos.html" data-i18n="footerPhotos">Parts Catalog</a> &nbsp;&middot;&nbsp;
+    <a href="/cnc-milling-3d.html" data-i18n="footer3D">3D Assembly</a> &nbsp;&middot;&nbsp;
+    <a href="/pcb-drill-purchase.html" data-i18n="footerPCBDrill">PCB-D300 Purchase Guide →</a>
+  </p>
+  <p>&copy; 2026 SY-BAEK Engineering</p>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+const T = {
+  ko: {
+    backLink: '← CNC-M200 설계서',
+    badgeProcurement: '구매',
+    badgeAssembly: '조립',
+    badgeCAD: '3D CAD',
+    titleMain: 'CNC-M200',
+    titleSub: '구매 & 조립 가이드',
+    subtitle: '4축 밀링 머신 — 51개 부품 구매처 + 조립 순서 + 3D CAD 다운로드',
+    h2Assembly: '조립 순서',
+    descAssembly: '아래 순서대로 조립합니다. 각 단계에서 사용하는 주요 부품을 표시했습니다.',
+    step1Title: '프레임 조립',
+    step1Desc: '베이스 플레이트에 좌/우 컬럼, 후면벽, 상부 플레이트 볼트 체결. 거셋으로 강성 보강. 레벨링 발 설치.',
+    step1Parts: 'P1~P9, 거셋, 다웰핀, 레벨링 발',
+    step2Title: 'Y축 리니어 설치',
+    step2Desc: '베이스 위에 HGR20 Y레일 2개 설치 → HGH20CA 블록 4개 장착 → Y축 새들 플레이트 올려 블록에 체결.',
+    step2Parts: 'HGR20×2, HGH20CA×4, 새들 플레이트',
+    step3Title: 'X축 리니어 설치',
+    step3Desc: 'Y축 새들 위에 HGR20 X레일 2개 설치 → 블록 4개 → T-슬롯 테이블 체결.',
+    step3Parts: 'HGR20×2, HGH20CA×4, T-슬롯 테이블',
+    step4Title: '볼스크류 설치',
+    step4Desc: 'X/Y축 볼스크류 각각 설치. BK12(고정단) + BF12(자유단) 베어링 블록 장착. DSG16H 너트 하우징 체결.',
+    step4Parts: 'SFU1605×3, BK12×3, BF12×3, DSG16H×3',
+    step5Title: 'Z축 리니어 + 볼스크류',
+    step5Desc: '후면벽에 Z축 HGR20 레일 2개 수직 설치 → 블록 4개 → Z축 헤드 플레이트 장착 → Z축 볼스크류 설치.',
+    step5Parts: 'HGR20×2, HGH20CA×4, 헤드 플레이트',
+    step6Title: '모터 + 커플링 장착',
+    step6Desc: 'XYZ 3축에 NEMA23 모터 설치. 스파이더 커플링으로 모터축-볼스크류 연결. 축 정렬 확인.',
+    step6Parts: 'NEMA23×3, 커플링 8×10×3',
+    step7Title: '스핀들 시스템',
+    step7Desc: 'Z축 헤드에 스핀들 클램프 65mm 장착 → 수냉 스핀들 1kW 삽입 → VFD 인버터 연결 → 수냉 펌프 + 호스 배관.',
+    step7Parts: '스핀들 1kW, 클램프, VFD, 수중펌프, ER11',
+    step8Title: '4축 로터리 (옵션)',
+    step8Desc: 'T-슬롯 테이블에 4축 로터리 헤드(K11-100) 고정 → 심압대 반대편 고정 → A축 NEMA23 모터 장착.',
+    step8Parts: 'K11-100, 심압대 MT2, NEMA23 A축',
+    step9Title: '전자부 배선',
+    step9Desc: 'grblHAL 보드 + DM556 드라이버 4개 + PSU(48V+24V) 배선. 74HCT245 레벨시프터 연결. 근접센서, 비상정지, SSR 배선.',
+    step9Parts: 'grblHAL, DM556×4, RSP-750-48, MDR-60-24',
+    step10Title: '마무리 + 테스트',
+    step10Desc: '케이블 체인 설치 → GX16 커넥터 배선 정리 → 리미트 센서 동작 확인 → 트래밍(평행도) → 테스트 절삭.',
+    step10Parts: '케이블 체인, GX16, 다이얼 인디케이터',
+    tipLabel: '팁:',
+    tipText: '프레임(Step 1) 완성 후 리니어 레일은 반드시 Y→X→Z 순서로 설치합니다. 볼스크류는 레일 설치 후에 장착해야 정렬이 정확합니다. 전자부 배선은 기구부가 완전히 끝난 후 진행하세요.',
+    h2Parts: '부품별 구매처',
+    descParts: '부품명을 클릭하면 해당 구매처 검색 페이지가 열립니다. 3D CAD 링크는 GrabCAD (무료 계정 필요) 또는 공식 사이트입니다.',
+    catA: '기구부 (프레임)',
+    catB: '리니어 모션',
+    catC: '스핀들 시스템',
+    catD: '4축 로터리',
+    catE: '모터 + 드라이버 + 전원',
+    catF: '컨트롤러 + 전자부품',
+    catG: '공구 + 액세서리',
+    thPart: '품명 / 사양',
+    thQty: '수량',
+    thVendor: '구매처',
+    thCAD: '3D CAD',
+    h2CAD: '3D CAD 파일 다운로드',
+    descCAD: '아래 파일은 공식 사이트에서 직접 다운로드 가능합니다. GrabCAD 파일은 무료 계정 가입 후 다운로드하세요.',
+    cadOfficialNoLogin: '공식 STEP (ZIP) — 로그인 불필요',
+    grabcadTipLabel: 'GrabCAD 검색 팁:',
+    grabcadTipText: 'grabcad.com 무료 계정 가입 후 HGR20, HGH20CA, SFU1605, BK12, BF12, DM556 등을 검색하면 대부분 STEP/IGES 파일을 다운로드할 수 있습니다. HIWIN 공식 사이트(hiwin.com)에서도 HG 시리즈 CAD 데이터를 무료 제공합니다.',
+    h2Strategy: '구매 전략',
+    strategyAliLabel: 'AliExpress 일괄 구매 (1차 추천)',
+    strategyAliText: '리니어 레일, 볼스크류, 모터, 드라이버, 스핀들+VFD 세트, 로터리 헤드 등 기구부/구동부의 70% 이상을 AliExpress에서 구매 가능합니다. 배송 2~3주 소요. "CNC milling kit" 세트 판매도 있으나 사양이 맞지 않을 수 있으므로 개별 구매 추천.',
+    strategyKRLabel: '국내 구매 (품질/AS 우선)',
+    strategyKRText: '• <strong>디바이스마트</strong> / <strong>엘레파츠</strong>: Mean Well PSU, 전자부품, 센서, 릴레이<br>• <strong>미스미(MISUMI)</strong>: 다웰핀, 볼트류, 정밀 기계 부품 (MOQ 1개부터)<br>• <strong>나사왕</strong>: 볼트/나사/와셔 대량 구매<br>• <strong>쿠팡</strong>: 소모품, 안전장비, 실리콘 튜브, 오일/그리스<br>',
+    strategyAlLabel: '알루미늄 프레임 (특수)',
+    strategyAlText: 'P1~P9 알루미늄 플레이트는 국내 알루미늄 전문 업체에서 6061-T6 판재를 주문 절단합니다. 김해알루미늄, 알루미늄119 등에서 도면 보내면 CNC 절단 + 홀 가공 서비스 제공.',
+    footerDesignDoc: '← CNC-M200 설계서',
+    footerBOM: '부품 목록 (BOM)',
+    footerPhotos: '부품 카탈로그',
+    footer3D: '3D 조립',
+    footerPCBDrill: 'PCB-D300 구매 가이드 →',
+  },
+  en: {
+    backLink: '← CNC-M200 Design Doc',
+    badgeProcurement: 'PROCUREMENT',
+    badgeAssembly: 'ASSEMBLY',
+    badgeCAD: '3D CAD',
+    titleMain: 'CNC-M200',
+    titleSub: 'Purchase & Assembly Guide',
+    subtitle: '4-Axis Milling Machine — 51 parts sourcing + assembly sequence + 3D CAD download',
+    h2Assembly: 'Assembly Sequence',
+    descAssembly: 'Follow the assembly order below. Key parts for each step are listed.',
+    step1Title: 'Frame Assembly',
+    step1Desc: 'Bolt base plate to left/right columns, rear wall, and top plate. Reinforce with gussets. Install leveling feet.',
+    step1Parts: 'P1~P9, gussets, dowel pins, leveling feet',
+    step2Title: 'Y-Axis Linear Installation',
+    step2Desc: 'Install 2×HGR20 Y rails on base → mount 4×HGH20CA blocks → bolt Y saddle plate to blocks.',
+    step2Parts: 'HGR20×2, HGH20CA×4, Y saddle plate',
+    step3Title: 'X-Axis Linear Installation',
+    step3Desc: 'Install 2×HGR20 X rails on Y saddle → mount 4 blocks → bolt T-slot table to blocks.',
+    step3Parts: 'HGR20×2, HGH20CA×4, T-slot table',
+    step4Title: 'Ball Screw Installation',
+    step4Desc: 'Install X/Y ball screws. Mount BK12 (fixed) + BF12 (floating) bearing blocks. Bolt DSG16H nut housing.',
+    step4Parts: 'SFU1605×3, BK12×3, BF12×3, DSG16H×3',
+    step5Title: 'Z-Axis Linear + Ball Screw',
+    step5Desc: 'Mount 2×HGR20 Z rails vertically on rear wall → 4 blocks → Z head plate → install Z ball screw.',
+    step5Parts: 'HGR20×2, HGH20CA×4, Z head plate',
+    step6Title: 'Motor + Coupling Installation',
+    step6Desc: 'Mount 3×NEMA23 motors on XYZ axes. Connect motor shaft to ball screw with spider couplings. Check alignment.',
+    step6Parts: 'NEMA23×3, spider coupling 8×10×3',
+    step7Title: 'Spindle System',
+    step7Desc: 'Mount spindle clamp 65mm on Z head → insert 1kW water-cooled spindle → connect VFD → plumb cooling pump + hose.',
+    step7Parts: '1kW spindle, clamp, VFD, submersible pump, ER11',
+    step8Title: '4-Axis Rotary (Optional)',
+    step8Desc: 'Fix 4-axis rotary head (K11-100) to T-slot table → mount tailstock opposite → install A-axis NEMA23 motor.',
+    step8Parts: 'K11-100, MT2 tailstock, A-axis NEMA23',
+    step9Title: 'Electronics Wiring',
+    step9Desc: 'Wire grblHAL board + 4×DM556 drivers + PSU (48V+24V). Connect 74HCT245 level shifter. Wire proximity sensors, e-stop, SSR.',
+    step9Parts: 'grblHAL, DM556×4, RSP-750-48, MDR-60-24',
+    step10Title: 'Finishing + Testing',
+    step10Desc: 'Install cable chains → organize wiring with GX16 connectors → verify limit sensor function → check squareness → test cut.',
+    step10Parts: 'cable chain, GX16, dial indicator',
+    tipLabel: 'Tip:',
+    tipText: 'After frame assembly (Step 1), install linear rails in order Y→X→Z. Install ball screws after rails for accurate alignment. Complete all mechanical work before starting electronics wiring.',
+    h2Parts: 'Parts Procurement',
+    descParts: 'Click part names to search vendors. 3D CAD links are GrabCAD (free account required) or official sites.',
+    catA: 'Frame (Structural)',
+    catB: 'Linear Motion',
+    catC: 'Spindle System',
+    catD: '4-Axis Rotary',
+    catE: 'Motors + Drivers + Power',
+    catF: 'Controller + Electronics',
+    catG: 'Tools + Accessories',
+    thPart: 'Part / Spec',
+    thQty: 'Qty',
+    thVendor: 'Vendor',
+    thCAD: '3D CAD',
+    h2CAD: '3D CAD Files — Direct Download',
+    descCAD: 'Files below available from official sites. GrabCAD files require free account signup.',
+    cadOfficialNoLogin: 'Official STEP (ZIP) — No login needed',
+    grabcadTipLabel: 'GrabCAD Search Tip:',
+    grabcadTipText: 'Sign up free account at grabcad.com, then search HGR20, HGH20CA, SFU1605, BK12, BF12, DM556. Most have STEP/IGES downloads. HIWIN official site (hiwin.com) also offers free CAD data for HG series.',
+    h2Strategy: 'Procurement Strategy',
+    strategyAliLabel: 'AliExpress Bulk Buy (1st Recommended)',
+    strategyAliText: 'Over 70% of structural & motion parts available on AliExpress: linear rails, ball screws, motors, drivers, spindle+VFD kits, rotary heads. Shipping 2~3 weeks. Some "CNC kits" sold bundled but specs may not match — individual purchase recommended.',
+    strategyKRLabel: 'Korea Local (Quality/Support Priority)',
+    strategyKRText: '• <strong>Devicemart</strong> / <strong>Eleparts</strong>: Mean Well PSU, electronics, sensors, relays<br>• <strong>MISUMI</strong>: Dowel pins, bolts, precision mechanical parts (MOQ 1 unit)<br>• <strong>Bolt supplier</strong>: Bulk bolts/screws/washers<br>• <strong>Coupang</strong>: Consumables, safety gear, silicone tubing, oil/grease<br>',
+    strategyAlLabel: 'Aluminum Frame (Custom)',
+    strategyAlText: 'P1~P9 aluminum plates: Order from Korea aluminum shops (Aluminum 119, Gimhae Aluminum, etc) — 6061-T6 bulk plate + CNC cutting + hole drilling service available. Send drawings, get precision-cut frame ready for assembly.',
+    footerDesignDoc: '← CNC-M200 Design Doc',
+    footerBOM: 'Parts List (BOM)',
+    footerPhotos: 'Parts Catalog',
+    footer3D: '3D Assembly',
+    footerPCBDrill: 'PCB-D300 Purchase Guide →',
+  },
+  zh: {
+    backLink: '← CNC-M200 设计文档',
+    badgeProcurement: '采购',
+    badgeAssembly: '组装',
+    badgeCAD: '3D CAD',
+    titleMain: 'CNC-M200',
+    titleSub: '采购与组装指南',
+    subtitle: '4轴铣床 — 51个零件采购源 + 组装步骤 + 3D CAD 下载',
+    h2Assembly: '组装步骤',
+    descAssembly: '按以下顺序组装。每个步骤的主要部件已列出。',
+    step1Title: '框架组装',
+    step1Desc: '将底板连接到左右立柱、后壁和顶板。用加强板增强刚性。安装调平脚。',
+    step1Parts: 'P1~P9、加强板、定位销、调平脚',
+    step2Title: 'Y轴直线导轨安装',
+    step2Desc: '在底座上安装2个HGR20 Y导轨 → 安装4个HGH20CA滑块 → 将Y鞍座板连接到滑块。',
+    step2Parts: 'HGR20×2, HGH20CA×4, Y鞍座板',
+    step3Title: 'X轴直线导轨安装',
+    step3Desc: '在Y鞍座上安装2个HGR20 X导轨 → 安装4个滑块 → 将T槽工作台连接到滑块。',
+    step3Parts: 'HGR20×2, HGH20CA×4, T槽工作台',
+    step4Title: '滚珠丝杆安装',
+    step4Desc: '分别安装X/Y轴滚珠丝杆。安装BK12（固定端）+ BF12（浮动端）轴承支座。连接DSG16H螺母座。',
+    step4Parts: 'SFU1605×3, BK12×3, BF12×3, DSG16H×3',
+    step5Title: 'Z轴直线导轨 + 滚珠丝杆',
+    step5Desc: '在后壁上竖直安装2个HGR20 Z导轨 → 4个滑块 → Z轴头板 → 安装Z轴滚珠丝杆。',
+    step5Parts: 'HGR20×2, HGH20CA×4, Z轴头板',
+    step6Title: '电机 + 联轴器安装',
+    step6Desc: '在XYZ三轴上安装3个NEMA23电机。用蛛形联轴器连接电机轴与滚珠丝杆。检查对齐情况。',
+    step6Parts: 'NEMA23×3, 蛛形联轴器 8×10×3',
+    step7Title: '主轴系统',
+    step7Desc: '在Z轴头上安装65mm主轴夹 → 插入1kW水冷主轴 → 连接变频器 → 连接冷却泵+管道。',
+    step7Parts: '1kW主轴、夹具、变频器、潜水泵、ER11',
+    step8Title: '4轴转台（可选）',
+    step8Desc: '在T槽工作台上固定4轴转台（K11-100） → 在对面安装顶尖 → 安装A轴NEMA23电机。',
+    step8Parts: 'K11-100, MT2顶尖, A轴NEMA23',
+    step9Title: '电气接线',
+    step9Desc: '连接grblHAL控制板 + 4个DM556驱动器 + 电源（48V+24V）。连接74HCT245电平转换器。连接接近传感器、紧急停止、固态继电器。',
+    step9Parts: 'grblHAL, DM556×4, RSP-750-48, MDR-60-24',
+    step10Title: '收尾 + 测试',
+    step10Desc: '安装拖链 → 用GX16航空连接器整理接线 → 验证限位传感器 → 检查垂直度 → 试切。',
+    step10Parts: '拖链、GX16、指针表',
+    tipLabel: '提示：',
+    tipText: '框架组装完成（第1步）后，必须按Y→X→Z的顺序安装直线导轨。滚珠丝杆应在导轨安装后安装，以确保对齐精度。所有电气接线应在机械部分完全完成后进行。',
+    h2Parts: '零件采购',
+    descParts: '点击零件名称搜索供应商。3D CAD链接为GrabCAD（需要免费账户）或官方网站。',
+    catA: '结构框架',
+    catB: '直线运动',
+    catC: '主轴系统',
+    catD: '4轴转台',
+    catE: '电机 + 驱动器 + 电源',
+    catF: '控制器 + 电子部件',
+    catG: '工具 + 配件',
+    thPart: '零件 / 规格',
+    thQty: '数量',
+    thVendor: '供应商',
+    thCAD: '3D CAD',
+    h2CAD: '3D CAD 文件 — 直接下载',
+    descCAD: '以下文件可从官方网站直接下载。GrabCAD文件需要免费注册账户。',
+    cadOfficialNoLogin: '官方STEP文件（ZIP）— 无需登录',
+    grabcadTipLabel: 'GrabCAD 搜索提示：',
+    grabcadTipText: '在grabcad.com注册免费账户，搜索HGR20、HGH20CA、SFU1605、BK12、BF12、DM556等零件。大多数都有STEP/IGES下载。HIWIN官方网站(hiwin.com)也提供HG系列免费CAD数据。',
+    h2Strategy: '采购策略',
+    strategyAliLabel: 'AliExpress批量购买（首选）',
+    strategyAliText: '70%以上的结构和运动零件可在AliExpress上购买：直线导轨、滚珠丝杆、电机、驱动器、主轴+变频器套件、转台。配送2~3周。虽然有"CNC套件"捆绑销售，但规格可能不匹配 — 建议单独采购。',
+    strategyKRLabel: '韩国本地采购（质量/支持优先）',
+    strategyKRText: '• <strong>Devicemart</strong> / <strong>Eleparts</strong>: Mean Well电源、电子部件、传感器、继电器<br>• <strong>MISUMI</strong>: 定位销、螺栓、精密机械部件（MOQ 1件）<br>• <strong>紧固件供应商</strong>: 批量螺栓/螺钉/垫圈<br>• <strong>Coupang</strong>: 易耗品、安全装备、硅胶管、油/润滑脂<br>',
+    strategyAlLabel: '铝制框架（定制）',
+    strategyAlText: 'P1~P9铝板：从韩国铝业公司订购（铝业119、金海铝业等）— 提供6061-T6铜版 + CNC切割 + 钻孔服务。发送图纸，获得精密切割的框架，即刻组装。',
+    footerDesignDoc: '← CNC-M200 设计文档',
+    footerBOM: '零件清单（BOM）',
+    footerPhotos: '零件目录',
+    footer3D: '3D 组装',
+    footerPCBDrill: 'PCB-D300 采购指南 →',
+  },
+  hi: {
+    backLink: '← CNC-M200 डिज़ाइन दस्तावेज़',
+    badgeProcurement: 'खरीद',
+    badgeAssembly: 'असेंबली',
+    badgeCAD: '3D CAD',
+    titleMain: 'CNC-M200',
+    titleSub: 'खरीद और असेंबली गाइड',
+    subtitle: '4-अक्ष मिलिंग मशीन — 51 भाग खरीद स्रोत + असेंबली क्रम + 3D CAD डाउनलोड',
+    h2Assembly: 'असेंबली क्रम',
+    descAssembly: 'नीचे दिए गए असेंबली क्रम का पालन करें। प्रत्येक चरण के लिए मुख्य भाग सूचीबद्ध हैं।',
+    step1Title: 'फ्रेम असेंबली',
+    step1Desc: 'बेस प्लेट को बाएं/दाएं कॉलम, पिछली दीवार और शीर्ष प्लेट से जोड़ें। gussets के साथ कठोरता बढ़ाएं। स्तर को संतुलित पैर स्थापित करें।',
+    step1Parts: 'P1~P9, gussets, dowel pins, संतुलन पैर',
+    step2Title: 'Y-अक्ष रैखिक स्थापना',
+    step2Desc: 'आधार पर 2×HGR20 Y रेल स्थापित करें → 4×HGH20CA ब्लॉक लगाएं → Y सैडल प्लेट को ब्लॉक से जोड़ें।',
+    step2Parts: 'HGR20×2, HGH20CA×4, Y सैडल प्लेट',
+    step3Title: 'X-अक्ष रैखिक स्थापना',
+    step3Desc: 'Y सैडल पर 2×HGR20 X रेल स्थापित करें → 4 ब्लॉक लगाएं → T-स्लॉट टेबल को ब्लॉक से जोड़ें।',
+    step3Parts: 'HGR20×2, HGH20CA×4, T-स्लॉट टेबल',
+    step4Title: 'बॉल स्क्रू स्थापना',
+    step4Desc: 'X/Y बॉल स्क्रू स्थापित करें। BK12 (निश्चित) + BF12 (तैरता हुआ) बेयरिंग सपोर्ट लगाएं। DSG16H नट हाउसिंग को जोड़ें।',
+    step4Parts: 'SFU1605×3, BK12×3, BF12×3, DSG16H×3',
+    step5Title: 'Z-अक्ष रैखिक + बॉल स्क्रू',
+    step5Desc: 'पिछली दीवार पर 2×HGR20 Z रेल ऊर्ध्वाधर स्थापित करें → 4 ब्लॉक → Z हेड प्लेट → Z बॉल स्क्रू स्थापित करें।',
+    step5Parts: 'HGR20×2, HGH20CA×4, Z हेड प्लेट',
+    step6Title: 'मोटर + कपलिंग स्थापना',
+    step6Desc: 'XYZ अक्षों पर 3×NEMA23 मोटर लगाएं। स्पाइडर कपलिंग के साथ मोटर शाफ्ट को बॉल स्क्रू से जोड़ें। संरेखण की जांच करें।',
+    step6Parts: 'NEMA23×3, स्पाइडर कपलिंग 8×10×3',
+    step7Title: 'स्पिंडल सिस्टम',
+    step7Desc: 'Z हेड पर 65mm स्पिंडल क्लैम्प लगाएं → 1kW जल-ठंडा स्पिंडल डालें → VFD कनेक्ट करें → कूलिंग पंप + नली लगाएं।',
+    step7Parts: '1kW स्पिंडल, क्लैम्प, VFD, सबमर्सिबल पंप, ER11',
+    step8Title: '4-अक्ष रोटरी (वैकल्पिक)',
+    step8Desc: 'T-स्लॉट टेबल पर 4-अक्ष रोटरी हेड (K11-100) ठीक करें → विपरीत दिशा में टेलस्टॉक लगाएं → A-अक्ष NEMA23 मोटर स्थापित करें।',
+    step8Parts: 'K11-100, MT2 टेलस्टॉक, A-अक्ष NEMA23',
+    step9Title: 'इलेक्ट्रॉनिक्स वायरिंग',
+    step9Desc: 'grblHAL बोर्ड + 4×DM556 ड्राइवर + PSU (48V+24V) कनेक्ट करें। 74HCT245 लेवल शिफ्टर कनेक्ट करें। निकटता सेंसर, आपातकालीन बंद, SSR वायर करें।',
+    step9Parts: 'grblHAL, DM556×4, RSP-750-48, MDR-60-24',
+    step10Title: 'समाप्ति + परीक्षण',
+    step10Desc: 'केबल चेन स्थापित करें → GX16 कनेक्टर के साथ वायरिंग व्यवस्थित करें → लिमिट सेंसर फ़ंक्शन सत्यापित करें → वर्गीकरण जांचें → परीक्षण कट।',
+    step10Parts: 'केबल चेन, GX16, डायल संकेतक',
+    tipLabel: 'सुझाव:',
+    tipText: 'फ्रेम असेंबली (चरण 1) के बाद, रैखिक रेल को Y→X→Z क्रम में स्थापित करें। सटीक संरेखण के लिए रेल स्थापना के बाद बॉल स्क्रू स्थापित करें। सभी इलेक्ट्रॉनिक्स वायरिंग से पहले सभी यांत्रिक कार्य पूरे करें।',
+    h2Parts: 'भाग खरीद स्रोत',
+    descParts: 'विक्रेताओं को खोजने के लिए भाग के नाम पर क्लिक करें। 3D CAD लिंक GrabCAD (मुफ्त खाता आवश्यक) या आधिकारिक साइटें हैं।',
+    catA: 'फ्रेम (संरचनात्मक)',
+    catB: 'रैखिक गति',
+    catC: 'स्पिंडल सिस्टम',
+    catD: '4-अक्ष रोटरी',
+    catE: 'मोटर + ड्राइवर + बिजली',
+    catF: 'नियंत्रक + इलेक्ट्रॉनिक्स',
+    catG: 'उपकरण + एक्सेसरीज',
+    thPart: 'भाग / विनिर्देश',
+    thQty: 'मात्रा',
+    thVendor: 'विक्रेता',
+    thCAD: '3D CAD',
+    h2CAD: '3D CAD फाइलें — सीधे डाउनलोड',
+    descCAD: 'नीचे दी गई फाइलें आधिकारिक साइटों से सीधे डाउनलोड के लिए उपलब्ध हैं। GrabCAD फाइलों के लिए मुफ्त खाता पंजीकरण की आवश्यकता है।',
+    cadOfficialNoLogin: 'आधिकारिक STEP (ZIP) — लॉगिन की आवश्यकता नहीं',
+    grabcadTipLabel: 'GrabCAD खोज सुझाव:',
+    grabcadTipText: 'grabcad.com पर मुफ्त खाते के लिए साइन अप करें, फिर HGR20, HGH20CA, SFU1605, BK12, BF12, DM556 खोजें। अधिकांश में STEP/IGES डाउनलोड हैं। HIWIN आधिकारिक साइट (hiwin.com) भी HG सीरीज के लिए मुफ्त CAD डेटा प्रदान करती है।',
+    h2Strategy: 'खरीद रणनीति',
+    strategyAliLabel: 'AliExpress बल्क खरीद (पहली सिफारिश)',
+    strategyAliText: '70% से अधिक संरचनात्मक और गति भाग AliExpress पर उपलब्ध हैं: रैखिक रेल, बॉल स्क्रू, मोटर, ड्राइवर, स्पिंडल+VFD किट, रोटरी हेड। शिपिंग 2~3 सप्ताह। कुछ "CNC किट" बंडल में बेचे जाते हैं लेकिन विनिर्देश मेल नहीं खा सकते — व्यक्तिगत खरीद अनुशंसित।',
+    strategyKRLabel: 'दक्षिण कोरिया स्थानीय (गुणवत्ता/समर्थन प्राथमिकता)',
+    strategyKRText: '• <strong>Devicemart</strong> / <strong>Eleparts</strong>: Mean Well PSU, इलेक्ट्रॉनिक्स, सेंसर, रिले<br>• <strong>MISUMI</strong>: Dowel pins, bolts, precision mechanical parts (MOQ 1 unit)<br>• <strong>Bolt आपूर्तिकर्ता</strong>: बल्क बोल्ट/शिकंजा/वाशर<br>• <strong>Coupang</strong>: खपत योग्य, सुरक्षा गियर, सिलिकॉन ट्यूबिंग, तेल/ग्रीस<br>',
+    strategyAlLabel: 'एल्यूमिनियम फ्रेम (कस्टम)',
+    strategyAlText: 'P1~P9 एल्यूमिनियम प्लेट: दक्षिण कोरिया एल्यूमिनियम दुकानों से ऑर्डर करें (Aluminum 119, Gimhae Aluminum, आदि) — 6061-T6 बल्क प्लेट + CNC कटिंग + होल ड्रिलिंग सेवा उपलब्ध। ड्राइंग भेजें, असेंबली के लिए तैयार सटीक कटिंग फ्रेम प्राप्त करें।',
+    footerDesignDoc: '← CNC-M200 डिज़ाइन दस्तावेज़',
+    footerBOM: 'भाग सूची (BOM)',
+    footerPhotos: 'भाग कैटलॉग',
+    footer3D: '3D असेंबली',
+    footerPCBDrill: 'PCB-D300 खरीद गाइड →',
+  }
+};
+
+function getLang() {
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get('lang');
+  if (urlLang && T[urlLang]) return urlLang;
+  const stored = localStorage.getItem('cnc_milling_lang');
+  if (stored && T[stored]) return stored;
+  return 'ko';
+}
+
+function setLang(lang) {
+  if (!T[lang]) return;
+  document.documentElement.lang = lang;
+  document.getElementById('htmlLang').lang = lang;
+  localStorage.setItem('cnc_milling_lang', lang);
+  applyLang(lang);
+  updateButtons(lang);
+}
+
+function applyLang(lang) {
+  const dict = T[lang];
+  document.getElementById('pageTitle').textContent = `CNC-M200 ${dict.titleSub}`;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) {
+      if (el.tagName === 'INPUT' && el.type === 'placeholder') {
+        el.placeholder = dict[key];
+      } else if (el.children.length === 0) {
+        el.textContent = dict[key];
+      } else {
+        el.innerHTML = dict[key];
+      }
+    }
+  });
+}
+
+function updateButtons(lang) {
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.getAttribute('data-lang') === lang) {
+      btn.classList.add('active');
+    }
+  });
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const lang = btn.getAttribute('data-lang');
+    setLang(lang);
+  });
+});
+
+const currentLang = getLang();
+setLang(currentLang);
+</script>
+
+</body>
+</html>

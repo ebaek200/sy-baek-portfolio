@@ -84,24 +84,34 @@ pre { background: var(--bg-secondary); border: 1px solid var(--border); border-r
 .display-mock .top { color: #7ee787; font-size: 13px; border-bottom: 1px dashed #444; padding-bottom: 8px; margin-bottom: 8px; }
 .display-mock .bottom { color: #58a6ff; font-size: 28px; font-weight: 900; }
 .display-mock .ampm { color: #f0883e; font-size: 16px; font-weight: 700; }
+.lang-switch { position: fixed; top: 20px; right: 20px; z-index: 100; display: flex; gap: 6px; }
+.lang-switch a { padding: 6px 12px; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 16px; transition: all var(--transition); text-decoration: none; }
+.lang-switch a:hover, .lang-switch a.active { color: var(--accent-blue); border-color: var(--accent-blue); background: rgba(88,166,255,0.08); }
 @media (max-width: 768px) {
   h1 { font-size: 2rem; }
   .card-grid { grid-template-columns: 1fr; }
   .spec-grid { grid-template-columns: 1fr; }
   .hero { padding: 60px 0 40px; }
+  .lang-switch { top: 14px; right: 14px; }
 }
 </style>
 </head>
 <body>
 
-<div class="nav-back"><a href="/">&#8592; Home</a></div>
+<div class="nav-back"><a href="/" id="nav-home">&#8592; <span data-i18n="navHome">Home</span></a></div>
+<div class="lang-switch">
+  <a href="?lang=ko" id="lang-ko">KO</a>
+  <a href="?lang=en" id="lang-en">EN</a>
+  <a href="?lang=zh" id="lang-zh">中</a>
+  <a href="?lang=hi" id="lang-hi">HI</a>
+</div>
 
 <div class="hero">
   <div class="container">
     <h1>ST7567 NTP Clock</h1>
-    <p>Arduino Nano 33 IoT + ST7567 128x64 LCD<br>WiFi NTP 시계 (양력 + 음력)</p>
+    <p data-i18n="heroDesc">Arduino Nano 33 IoT + ST7567 128x64 LCD<br>WiFi NTP 시계 (양력 + 음력)</p>
     <div class="badges">
-      <span class="badge badge-green">Complete</span>
+      <span class="badge badge-green" data-i18n="badgeComplete">완성</span>
       <span class="badge badge-blue">Arduino Nano 33 IoT</span>
       <span class="badge badge-orange">ST7567 128x64</span>
     </div>
@@ -112,8 +122,8 @@ pre { background: var(--bg-secondary); border: 1px solid var(--border); border-r
 
 <section class="section">
   <span class="section-label">DISPLAY</span>
-  <h2 class="section-title">LCD 출력 레이아웃</h2>
-  <p class="section-desc">128x64 픽셀을 상/하 2분할하여 정보와 시각을 분리 표시합니다.</p>
+  <h2 class="section-title" data-i18n="displayTitle">LCD 출력 레이아웃</h2>
+  <p class="section-desc" data-i18n="displayDesc">128x64 픽셀을 상/하 2분할하여 정보와 시각을 분리 표시합니다.</p>
 
   <div class="display-mock">
     <div class="top">IP:192.168.0.15
@@ -124,35 +134,35 @@ pre { background: var(--bg-secondary); border: 1px solid var(--border); border-r
 
   <div class="card-grid">
     <div class="card">
-      <h3>상단 3줄</h3>
-      <p>6x13B 볼드 폰트<br>IP 주소 / 양력 날짜+요일 / 음력 날짜</p>
+      <h3 data-i18n="cardTop3">상단 3줄</h3>
+      <p data-i18n="cardTop3Desc">6x13B 볼드 폰트<br>IP 주소 / 양력 날짜+요일 / 음력 날짜</p>
     </div>
     <div class="card">
-      <h3>하단 시각</h3>
-      <p>timB24 대형 숫자<br>12시간 AM/PM + HH:MM</p>
+      <h3 data-i18n="cardTime">하단 시각</h3>
+      <p data-i18n="cardTimeDesc">timB24 대형 숫자<br>12시간 AM/PM + HH:MM</p>
     </div>
     <div class="card">
-      <h3>콜론 깜빡임</h3>
-      <p>drawBox 3x3 x2<br>600ms ON / 400ms OFF<br>고정 위치 (시분 안 흔들림)</p>
+      <h3 data-i18n="cardColon">콜론 깜빡임</h3>
+      <p data-i18n="cardColonDesc">drawBox 3x3 x2<br>600ms ON / 400ms OFF<br>고정 위치 (시분 안 흔들림)</p>
     </div>
   </div>
 </section>
 
 <section class="section">
   <span class="section-label-green">HARDWARE</span>
-  <h2 class="section-title">하드웨어 구성</h2>
-  <p class="section-desc">Arduino Nano 33 IoT의 내장 WiFi(NINA W102)로 NTP 시간 동기화, SW SPI로 LCD 구동.</p>
+  <h2 class="section-title" data-i18n="hwTitle">하드웨어 구성</h2>
+  <p class="section-desc" data-i18n="hwDesc">Arduino Nano 33 IoT의 내장 WiFi(NINA W102)로 NTP 시간 동기화, SW SPI로 LCD 구동.</p>
 
   <div class="spec-grid">
     <div class="spec-item"><span class="spec-label">MCU</span><span class="spec-value">SAMD21G18A (Cortex-M0+)</span></div>
     <div class="spec-item"><span class="spec-label">WiFi</span><span class="spec-value">NINA W102 (2.4GHz)</span></div>
     <div class="spec-item"><span class="spec-label">LCD</span><span class="spec-value">ST7567 128x64 (1.8")</span></div>
-    <div class="spec-item"><span class="spec-label">Interface</span><span class="spec-value">SW SPI (5-wire)</span></div>
-    <div class="spec-item"><span class="spec-label">Contrast</span><span class="spec-value">15 / 64</span></div>
-    <div class="spec-item"><span class="spec-label">Logic Level</span><span class="spec-value">3.3V</span></div>
+    <div class="spec-item"><span class="spec-label" data-i18n="specInterface">인터페이스</span><span class="spec-value">SW SPI (5-wire)</span></div>
+    <div class="spec-item"><span class="spec-label" data-i18n="specContrast">명암비</span><span class="spec-value">15 / 64</span></div>
+    <div class="spec-item"><span class="spec-label" data-i18n="specLogic">로직 레벨</span><span class="spec-value">3.3V</span></div>
   </div>
 
-  <h3 style="margin-top:40px;">Pin Wiring</h3>
+  <h3 style="margin-top:40px;" data-i18n="pinWiring">핀 배선</h3>
   <div class="pin-diagram">Nano 33 IoT          ST7567 LCD
 ─────────────        ──────────
 D3  (SDI)     ────→  SDA (Data)
@@ -167,37 +177,37 @@ GND           ────→  GND</div>
 
 <section class="section">
   <span class="section-label-orange">FEATURES</span>
-  <h2 class="section-title">주요 기능</h2>
+  <h2 class="section-title" data-i18n="featTitle">주요 기능</h2>
 
   <table class="data-table">
     <thead>
-      <tr><th>기능</th><th>구현</th><th>비고</th></tr>
+      <tr><th data-i18n="thFeature">기능</th><th data-i18n="thImpl">구현</th><th data-i18n="thNote">비고</th></tr>
     </thead>
     <tbody>
-      <tr><td>NTP 시간 동기화</td><td>pool.ntp.org, KST (UTC+9)</td><td>forceUpdate 즉시 동기화</td></tr>
-      <tr><td>WiFi 자동재연결</td><td>30초 주기, 최대 10회 시도</td><td>disconnect → begin 사이클</td></tr>
-      <tr><td>12시간 포맷</td><td>AM/PM + 1~12시</td><td>9x15B 폰트</td></tr>
-      <tr><td>양력 날짜</td><td>YYYY.MM.DD (DAY)</td><td>3자 요일 영문</td></tr>
-      <tr><td>음력 날짜</td><td>YYYY.MM.DD</td><td>2024~2028 근사 테이블</td></tr>
-      <tr><td>콜론 깜빡임</td><td>drawBox 3x3, 600/400ms</td><td>시/분 고정 위치</td></tr>
-      <tr><td>백라이트</td><td>D8 LOW = ON</td><td>Active LOW 제어</td></tr>
+      <tr><td data-i18n="fNtp">NTP 시간 동기화</td><td>pool.ntp.org, KST (UTC+9)</td><td data-i18n="fNtpNote">forceUpdate 즉시 동기화</td></tr>
+      <tr><td data-i18n="fWifi">WiFi 자동재연결</td><td data-i18n="fWifiImpl">30초 주기, 최대 10회 시도</td><td>disconnect → begin</td></tr>
+      <tr><td data-i18n="f12h">12시간 포맷</td><td>AM/PM + 1~12</td><td data-i18n="f12hNote">9x15B 폰트</td></tr>
+      <tr><td data-i18n="fSolar">양력 날짜</td><td>YYYY.MM.DD (DAY)</td><td data-i18n="fSolarNote">3자 요일 영문</td></tr>
+      <tr><td data-i18n="fLunar">음력 날짜</td><td>YYYY.MM.DD</td><td data-i18n="fLunarNote">2024~2028 근사 테이블</td></tr>
+      <tr><td data-i18n="fColon">콜론 깜빡임</td><td>drawBox 3x3, 600/400ms</td><td data-i18n="fColonNote">시/분 고정 위치</td></tr>
+      <tr><td data-i18n="fBl">백라이트</td><td>D8 LOW = ON</td><td data-i18n="fBlNote">Active LOW 제어</td></tr>
     </tbody>
   </table>
 </section>
 
 <section class="section">
   <span class="section-label-purple">SOFTWARE</span>
-  <h2 class="section-title">소프트웨어</h2>
-  <p class="section-desc">U8g2 라이브러리 기반, Full Buffer 모드. 음력 변환은 구정(Lunar New Year) 기준 근사 알고리즘.</p>
+  <h2 class="section-title" data-i18n="swTitle">소프트웨어</h2>
+  <p class="section-desc" data-i18n="swDesc">U8g2 라이브러리 기반, Full Buffer 모드. 음력 변환은 구정(Lunar New Year) 기준 근사 알고리즘.</p>
 
   <table class="data-table">
     <thead>
-      <tr><th>라이브러리</th><th>용도</th></tr>
+      <tr><th data-i18n="thLib">라이브러리</th><th data-i18n="thPurpose">용도</th></tr>
     </thead>
     <tbody>
-      <tr><td>WiFiNINA</td><td>WiFi 연결 관리</td></tr>
-      <tr><td>NTPClient</td><td>NTP 시간 동기화</td></tr>
-      <tr><td>U8g2lib</td><td>LCD 그래픽 드라이버</td></tr>
+      <tr><td>WiFiNINA</td><td data-i18n="libWifi">WiFi 연결 관리</td></tr>
+      <tr><td>NTPClient</td><td data-i18n="libNtp">NTP 시간 동기화</td></tr>
+      <tr><td>U8g2lib</td><td data-i18n="libU8g2">LCD 그래픽 드라이버</td></tr>
     </tbody>
   </table>
 
@@ -205,19 +215,19 @@ GND           ────→  GND</div>
   <pre><code>U8G2_ST7567_OS12864_F_4W_SW_SPI u8g2(U8G2_R2, 4, 3, 6, 5, 7);
 // R2 = 180° rotation, clock=D4, data=D3, cs=D6, dc=D5, reset=D7</code></pre>
 
-  <h3 style="margin-top:32px;">폰트 구성</h3>
+  <h3 style="margin-top:32px;" data-i18n="fontConfig">폰트 구성</h3>
   <table class="data-table">
     <thead>
-      <tr><th>용도</th><th>폰트</th><th>크기</th></tr>
+      <tr><th data-i18n="thUsage">용도</th><th data-i18n="thFont">폰트</th><th data-i18n="thSize">크기</th></tr>
     </thead>
     <tbody>
-      <tr><td>상단 3줄 (IP/날짜/음력)</td><td>u8g2_font_6x13B_tr</td><td>6x13 Bold</td></tr>
+      <tr><td data-i18n="fontTop">상단 3줄 (IP/날짜/음력)</td><td>u8g2_font_6x13B_tr</td><td>6x13 Bold</td></tr>
       <tr><td>AM/PM</td><td>u8g2_font_9x15B_tr</td><td>9x15 Bold</td></tr>
-      <tr><td>시:분</td><td>u8g2_font_timB24_tn</td><td>Times Bold 24px</td></tr>
+      <tr><td data-i18n="fontTime">시:분</td><td>u8g2_font_timB24_tn</td><td>Times Bold 24px</td></tr>
     </tbody>
   </table>
 
-  <h3 style="margin-top:32px;">Flash / RAM 사용량</h3>
+  <h3 style="margin-top:32px;" data-i18n="flashRam">Flash / RAM 사용량</h3>
   <div class="spec-grid">
     <div class="spec-item"><span class="spec-label">Program Storage</span><span class="spec-value">47KB / 256KB (18%)</span></div>
     <div class="spec-item"><span class="spec-label">Dynamic Memory</span><span class="spec-value">6.1KB / 32KB (18%)</span></div>
@@ -226,8 +236,8 @@ GND           ────→  GND</div>
 
 <section class="section">
   <span class="section-label">SOURCE</span>
-  <h2 class="section-title">GitHub</h2>
-  <p class="section-desc">전체 소스코드 및 회로도는 GitHub에서 확인할 수 있습니다.</p>
+  <h2 class="section-title" data-i18n="srcTitle">소스코드</h2>
+  <p class="section-desc" data-i18n="srcDesc">전체 소스코드 및 회로도는 GitHub에서 확인할 수 있습니다.</p>
   <a href="https://github.com/ebaek200/ST7567-NTP-Clock" target="_blank" style="font-size:1.1rem;font-weight:600;">github.com/ebaek200/ST7567-NTP-Clock &#8599;</a>
 </section>
 
@@ -237,5 +247,237 @@ GND           ────→  GND</div>
   SY-BAEK Engineering &copy; 2026
 </footer>
 
+<script>
+const T = {
+  ko: {
+    navHome: 'Home',
+    heroDesc: 'Arduino Nano 33 IoT + ST7567 128x64 LCD<br>WiFi NTP 시계 (양력 + 음력)',
+    badgeComplete: '완성',
+    displayTitle: 'LCD 출력 레이아웃',
+    displayDesc: '128x64 픽셀을 상/하 2분할하여 정보와 시각을 분리 표시합니다.',
+    cardTop3: '상단 3줄',
+    cardTop3Desc: '6x13B 볼드 폰트<br>IP 주소 / 양력 날짜+요일 / 음력 날짜',
+    cardTime: '하단 시각',
+    cardTimeDesc: 'timB24 대형 숫자<br>12시간 AM/PM + HH:MM',
+    cardColon: '콜론 깜빡임',
+    cardColonDesc: 'drawBox 3x3 x2<br>600ms ON / 400ms OFF<br>고정 위치 (시분 안 흔들림)',
+    hwTitle: '하드웨어 구성',
+    hwDesc: 'Arduino Nano 33 IoT의 내장 WiFi(NINA W102)로 NTP 시간 동기화, SW SPI로 LCD 구동.',
+    specInterface: '인터페이스',
+    specContrast: '명암비',
+    specLogic: '로직 레벨',
+    pinWiring: '핀 배선',
+    featTitle: '주요 기능',
+    thFeature: '기능',
+    thImpl: '구현',
+    thNote: '비고',
+    fNtp: 'NTP 시간 동기화',
+    fNtpNote: 'forceUpdate 즉시 동기화',
+    fWifi: 'WiFi 자동재연결',
+    fWifiImpl: '30초 주기, 최대 10회 시도',
+    f12h: '12시간 포맷',
+    f12hNote: '9x15B 폰트',
+    fSolar: '양력 날짜',
+    fSolarNote: '3자 요일 영문',
+    fLunar: '음력 날짜',
+    fLunarNote: '2024~2028 근사 테이블',
+    fColon: '콜론 깜빡임',
+    fColonNote: '시/분 고정 위치',
+    fBl: '백라이트',
+    fBlNote: 'Active LOW 제어',
+    swTitle: '소프트웨어',
+    swDesc: 'U8g2 라이브러리 기반, Full Buffer 모드. 음력 변환은 구정(Lunar New Year) 기준 근사 알고리즘.',
+    thLib: '라이브러리',
+    thPurpose: '용도',
+    libWifi: 'WiFi 연결 관리',
+    libNtp: 'NTP 시간 동기화',
+    libU8g2: 'LCD 그래픽 드라이버',
+    fontConfig: '폰트 구성',
+    thUsage: '용도',
+    thFont: '폰트',
+    thSize: '크기',
+    fontTop: '상단 3줄 (IP/날짜/음력)',
+    fontTime: '시:분',
+    flashRam: 'Flash / RAM 사용량',
+    srcTitle: '소스코드',
+    srcDesc: '전체 소스코드 및 회로도는 GitHub에서 확인할 수 있습니다.'
+  },
+  en: {
+    navHome: 'Home',
+    heroDesc: 'Arduino Nano 33 IoT + ST7567 128x64 LCD<br>WiFi NTP Clock (Solar + Lunar Calendar)',
+    badgeComplete: 'Complete',
+    displayTitle: 'LCD Display Layout',
+    displayDesc: '128x64 pixels split into top/bottom halves — info section and time display separated.',
+    cardTop3: 'Top 3 Lines',
+    cardTop3Desc: '6x13B bold font<br>IP address / Solar date+day / Lunar date',
+    cardTime: 'Bottom Time',
+    cardTimeDesc: 'timB24 large digits<br>12-hour AM/PM + HH:MM',
+    cardColon: 'Colon Blink',
+    cardColonDesc: 'drawBox 3x3 x2<br>600ms ON / 400ms OFF<br>Fixed position (no digit shift)',
+    hwTitle: 'Hardware Configuration',
+    hwDesc: 'NTP time sync via built-in WiFi (NINA W102) on Arduino Nano 33 IoT. LCD driven by SW SPI.',
+    specInterface: 'Interface',
+    specContrast: 'Contrast',
+    specLogic: 'Logic Level',
+    pinWiring: 'Pin Wiring',
+    featTitle: 'Key Features',
+    thFeature: 'Feature',
+    thImpl: 'Implementation',
+    thNote: 'Notes',
+    fNtp: 'NTP Time Sync',
+    fNtpNote: 'forceUpdate immediate sync',
+    fWifi: 'WiFi Auto-Reconnect',
+    fWifiImpl: 'Every 30s, max 10 retries',
+    f12h: '12-Hour Format',
+    f12hNote: '9x15B font',
+    fSolar: 'Solar Date',
+    fSolarNote: '3-char English day name',
+    fLunar: 'Lunar Date',
+    fLunarNote: '2024~2028 approximate table',
+    fColon: 'Colon Blink',
+    fColonNote: 'Fixed hour/min position',
+    fBl: 'Backlight',
+    fBlNote: 'Active LOW control',
+    swTitle: 'Software',
+    swDesc: 'Based on U8g2 library, Full Buffer mode. Lunar conversion uses approximate algorithm based on Lunar New Year dates.',
+    thLib: 'Library',
+    thPurpose: 'Purpose',
+    libWifi: 'WiFi connection management',
+    libNtp: 'NTP time synchronization',
+    libU8g2: 'LCD graphics driver',
+    fontConfig: 'Font Configuration',
+    thUsage: 'Usage',
+    thFont: 'Font',
+    thSize: 'Size',
+    fontTop: 'Top 3 lines (IP/date/lunar)',
+    fontTime: 'Hour:Min',
+    flashRam: 'Flash / RAM Usage',
+    srcTitle: 'Source Code',
+    srcDesc: 'Full source code and schematics available on GitHub.'
+  },
+  zh: {
+    navHome: '首页',
+    heroDesc: 'Arduino Nano 33 IoT + ST7567 128x64 LCD<br>WiFi NTP 时钟（阳历 + 阴历）',
+    badgeComplete: '已完成',
+    displayTitle: 'LCD 显示布局',
+    displayDesc: '128x64 像素上下分割——上半部分显示信息，下半部分显示时间。',
+    cardTop3: '顶部3行',
+    cardTop3Desc: '6x13B 粗体字<br>IP地址 / 阳历日期+星期 / 阴历日期',
+    cardTime: '底部时间',
+    cardTimeDesc: 'timB24 大号数字<br>12小时 AM/PM + HH:MM',
+    cardColon: '冒号闪烁',
+    cardColonDesc: 'drawBox 3x3 x2<br>600ms 亮 / 400ms 灭<br>固定位置（数字不抖动）',
+    hwTitle: '硬件配置',
+    hwDesc: '通过 Arduino Nano 33 IoT 内置 WiFi（NINA W102）进行 NTP 时间同步，SW SPI 驱动 LCD。',
+    specInterface: '接口',
+    specContrast: '对比度',
+    specLogic: '逻辑电平',
+    pinWiring: '引脚接线',
+    featTitle: '主要功能',
+    thFeature: '功能',
+    thImpl: '实现',
+    thNote: '备注',
+    fNtp: 'NTP 时间同步',
+    fNtpNote: 'forceUpdate 立即同步',
+    fWifi: 'WiFi 自动重连',
+    fWifiImpl: '每30秒，最多10次尝试',
+    f12h: '12小时格式',
+    f12hNote: '9x15B 字体',
+    fSolar: '阳历日期',
+    fSolarNote: '3字母英文星期',
+    fLunar: '阴历日期',
+    fLunarNote: '2024~2028 近似表',
+    fColon: '冒号闪烁',
+    fColonNote: '时/分固定位置',
+    fBl: '背光',
+    fBlNote: 'Active LOW 控制',
+    swTitle: '软件',
+    swDesc: '基于 U8g2 库，Full Buffer 模式。阴历转换使用基于春节日期的近似算法。',
+    thLib: '库',
+    thPurpose: '用途',
+    libWifi: 'WiFi 连接管理',
+    libNtp: 'NTP 时间同步',
+    libU8g2: 'LCD 图形驱动',
+    fontConfig: '字体配置',
+    thUsage: '用途',
+    thFont: '字体',
+    thSize: '大小',
+    fontTop: '顶部3行（IP/日期/阴历）',
+    fontTime: '时:分',
+    flashRam: 'Flash / RAM 使用量',
+    srcTitle: '源代码',
+    srcDesc: '完整源代码和电路图可在 GitHub 上查看。'
+  },
+  hi: {
+    navHome: 'होम',
+    heroDesc: 'Arduino Nano 33 IoT + ST7567 128x64 LCD<br>WiFi NTP घड़ी (सौर + चंद्र कैलेंडर)',
+    badgeComplete: 'पूर्ण',
+    displayTitle: 'LCD डिस्प्ले लेआउट',
+    displayDesc: '128x64 पिक्सेल को ऊपर/नीचे विभाजित — सूचना और समय अलग-अलग प्रदर्शित।',
+    cardTop3: 'शीर्ष 3 पंक्तियाँ',
+    cardTop3Desc: '6x13B बोल्ड फ़ॉन्ट<br>IP पता / सौर तिथि+दिन / चंद्र तिथि',
+    cardTime: 'निचला समय',
+    cardTimeDesc: 'timB24 बड़े अंक<br>12-घंटा AM/PM + HH:MM',
+    cardColon: 'कोलन ब्लिंक',
+    cardColonDesc: 'drawBox 3x3 x2<br>600ms ON / 400ms OFF<br>स्थिर स्थान (अंक नहीं हिलते)',
+    hwTitle: 'हार्डवेयर कॉन्फ़िगरेशन',
+    hwDesc: 'Arduino Nano 33 IoT के बिल्ट-इन WiFi (NINA W102) से NTP टाइम सिंक। SW SPI से LCD ड्राइव।',
+    specInterface: 'इंटरफ़ेस',
+    specContrast: 'कंट्रास्ट',
+    specLogic: 'लॉजिक लेवल',
+    pinWiring: 'पिन वायरिंग',
+    featTitle: 'प्रमुख विशेषताएँ',
+    thFeature: 'विशेषता',
+    thImpl: 'कार्यान्वयन',
+    thNote: 'नोट',
+    fNtp: 'NTP टाइम सिंक',
+    fNtpNote: 'forceUpdate तुरंत सिंक',
+    fWifi: 'WiFi ऑटो-रिकनेक्ट',
+    fWifiImpl: 'हर 30 सेकंड, अधिकतम 10 प्रयास',
+    f12h: '12-घंटा फ़ॉर्मेट',
+    f12hNote: '9x15B फ़ॉन्ट',
+    fSolar: 'सौर तिथि',
+    fSolarNote: '3-अक्षर अंग्रेज़ी दिन',
+    fLunar: 'चंद्र तिथि',
+    fLunarNote: '2024~2028 अनुमानित तालिका',
+    fColon: 'कोलन ब्लिंक',
+    fColonNote: 'घंटा/मिनट स्थिर स्थान',
+    fBl: 'बैकलाइट',
+    fBlNote: 'Active LOW नियंत्रण',
+    swTitle: 'सॉफ़्टवेयर',
+    swDesc: 'U8g2 लाइब्रेरी आधारित, Full Buffer मोड। चंद्र रूपांतरण चीनी नव वर्ष आधारित अनुमानित एल्गोरिदम।',
+    thLib: 'लाइब्रेरी',
+    thPurpose: 'उद्देश्य',
+    libWifi: 'WiFi कनेक्शन प्रबंधन',
+    libNtp: 'NTP टाइम सिंक्रोनाइज़ेशन',
+    libU8g2: 'LCD ग्राफ़िक्स ड्राइवर',
+    fontConfig: 'फ़ॉन्ट कॉन्फ़िगरेशन',
+    thUsage: 'उपयोग',
+    thFont: 'फ़ॉन्ट',
+    thSize: 'आकार',
+    fontTop: 'शीर्ष 3 पंक्तियाँ (IP/तिथि/चंद्र)',
+    fontTime: 'घंटा:मिनट',
+    flashRam: 'Flash / RAM उपयोग',
+    srcTitle: 'सोर्स कोड',
+    srcDesc: 'पूरा सोर्स कोड और सर्किट डायग्राम GitHub पर उपलब्ध है।'
+  }
+};
+
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const lang = params.get('lang') || 'ko';
+  const t = T[lang] || T.ko;
+
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'hi' ? 'hi' : lang === 'en' ? 'en' : 'ko';
+
+  const activeBtn = document.getElementById('lang-' + lang);
+  if (activeBtn) activeBtn.classList.add('active');
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key]) el.innerHTML = t[key];
+  });
+})();
+</script>
 </body>
 </html>

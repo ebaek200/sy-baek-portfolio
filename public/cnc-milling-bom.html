@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CNC-M200 Parts List — SY-BAEK Engineering</title>
-<meta name="description" content="CNC-M200 4-Axis Milling Machine — 전체 부품 목록 (BOM). 7개 카테고리, 50+ 부품.">
+<title data-i18n="pageTitle">CNC-M200 Parts List — SY-BAEK Engineering</title>
+<meta name="description" data-i18n="pageDesc" content="CNC-M200 4-Axis Milling Machine — 전체 부품 목록 (BOM). 7개 카테고리, 50+ 부품.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
@@ -37,6 +37,9 @@
   --transition: 0.25s ease;
 }
 html { scroll-behavior: smooth; }
+html[lang="ja"] { --font-main: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif; }
+html[lang="zh"] { --font-main: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif; }
+html[lang="hi"] { --font-main: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif; }
 body { font-family: var(--font-main); background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; font-size: 16px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
 .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 h1, h2, h3 { color: var(--text-heading); font-weight: 700; line-height: 1.3; }
@@ -66,38 +69,55 @@ a:hover { text-decoration: underline; }
 .total-bar .total-usd { font-size: 0.9rem; color: var(--text-secondary); margin-top: 2px; }
 .footer { padding: 60px 24px 40px; text-align: center; color: var(--text-secondary); font-size: 0.85rem; }
 .footer a { color: var(--accent-blue); }
+
+/* Language Switcher */
+.lang-switch { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; gap: 6px; }
+.lang-switch a { padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 700; color: #8b949e; background: #21262d; border: 1px solid #30363d; cursor: pointer; text-decoration: none; transition: all 0.2s; }
+.lang-switch a:hover { color: #58a6ff; border-color: #58a6ff; }
+.lang-switch a.active { color: #58a6ff; border-color: #58a6ff; background: rgba(88, 166, 255, 0.1); }
+
 @media (max-width: 768px) {
   .bom-table { font-size: 12px; }
   .bom-table th, .bom-table td { padding: 8px 10px; }
   .cat-header { flex-direction: column; gap: 8px; align-items: flex-start; }
   .total-bar { flex-direction: column; gap: 12px; text-align: center; }
+  .lang-switch { top: 12px; right: 12px; gap: 4px; }
+  .lang-switch a { padding: 5px 10px; font-size: 12px; }
 }
 </style>
 </head>
 <body>
 
+<!-- Language Switcher -->
+<div class="lang-switch">
+  <a href="#" class="lang-link active" data-lang="ko">KO</a>
+  <a href="#" class="lang-link" data-lang="en">EN</a>
+  <a href="#" class="lang-link" data-lang="zh">中</a>
+  <a href="#" class="lang-link" data-lang="hi">HI</a>
+</div>
+
 <div class="container" style="padding-top:60px; padding-bottom:20px;">
-  <a href="/cnc-milling.html" class="back-link">&larr; CNC-M200 설계서</a>
+  <a href="/cnc-milling.html" class="back-link" data-i18n="backLink">&larr; CNC-M200 설계서</a>
   <div style="margin:20px 0;">
-    <span class="badge badge-blue">BILL OF MATERIALS</span>
-    <span class="badge badge-orange">50+ PARTS</span>
+    <span class="badge badge-blue" data-i18n="bomLabel">BILL OF MATERIALS</span>
+    <span class="badge badge-orange" data-i18n="partsLabel">50+ PARTS</span>
   </div>
-  <h1 style="font-size:2.4rem; margin-bottom:8px;">CNC-M200 <span style="color:var(--accent-blue);">Parts List</span></h1>
-  <p style="color:var(--text-secondary); font-size:1.05rem; margin-bottom:8px;">4-Axis CNC Milling Machine &mdash; 전체 부품 목록</p>
-  <p style="color:var(--text-secondary); font-size:0.9rem;">7개 카테고리 &middot; 50+ 개별 부품 &middot; 상세 사양 포함</p>
+  <h1 style="font-size:2.4rem; margin-bottom:8px;"><span data-i18n="titlePart1">CNC-M200</span> <span style="color:var(--accent-blue);" data-i18n="titlePart2">Parts List</span></h1>
+  <p style="color:var(--text-secondary); font-size:1.05rem; margin-bottom:8px;" data-i18n="subtitle">4-Axis CNC Milling Machine &mdash; 전체 부품 목록</p>
+  <p style="color:var(--text-secondary); font-size:0.9rem;" data-i18n="description">7개 카테고리 &middot; 50+ 개별 부품 &middot; 상세 사양 포함</p>
 </div>
 
 <!-- PRICE LOCK GATE -->
 <div class="container">
   <div id="lock-gate" style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:48px 40px; text-align:center; margin:32px 0;">
     <div style="font-size:3rem; margin-bottom:16px; opacity:0.6;">&#128274;</div>
-    <h3 style="margin-bottom:8px; color:var(--text-heading);">Restricted Section</h3>
-    <p style="color:var(--text-secondary); margin-bottom:24px; font-size:0.95rem;">가격 정보는 비공개입니다.</p>
+    <h3 style="margin-bottom:8px; color:var(--text-heading);" data-i18n="restrictedTitle">Restricted Section</h3>
+    <p style="color:var(--text-secondary); margin-bottom:24px; font-size:0.95rem;" data-i18n="restrictedDesc">가격 정보는 비공개입니다.</p>
     <div style="display:inline-flex; gap:8px; align-items:center;">
       <input type="password" id="lock-pw" placeholder="Password" style="background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 16px; color:var(--text-primary); font-size:14px; width:180px; outline:none; font-family:var(--font-main);" onfocus="this.style.borderColor='var(--accent-blue)'" onblur="this.style.borderColor='var(--border)'">
-      <button onclick="unlock()" style="background:var(--accent-blue); color:#fff; border:none; border-radius:var(--radius-sm); padding:10px 20px; font-size:14px; font-weight:600; cursor:pointer; font-family:var(--font-main);">Unlock</button>
+      <button onclick="unlock()" style="background:var(--accent-blue); color:#fff; border:none; border-radius:var(--radius-sm); padding:10px 20px; font-size:14px; font-weight:600; cursor:pointer; font-family:var(--font-main);" data-i18n="unlockBtn">Unlock</button>
     </div>
-    <p id="lock-err" style="color:var(--accent-red); margin-top:12px; font-size:0.85rem; display:none;">Incorrect password.</p>
+    <p id="lock-err" style="color:var(--accent-red); margin-top:12px; font-size:0.85rem; display:none;" data-i18n="incorrectPw">Incorrect password.</p>
   </div>
 </div>
 
@@ -107,17 +127,24 @@ a:hover { text-decoration: underline; }
      A. 기구부 (프레임)
      ═══════════════════════════════════════════ -->
 <div class="cat-header">
-  <h3><span class="cat-id">A</span> 기구부 (프레임)</h3>
+  <h3><span class="cat-id">A</span> <span data-i18n="catA">기구부 (프레임)</span></h3>
   <span class="cat-sub">&#8361;590,000</span>
 </div>
 <table class="bom-table">
-  <thead><tr><th>#</th><th>품명</th><th>사양</th><th class="center">수량</th><th class="num">단가 (&#8361;)</th><th class="num">소계 (&#8361;)</th></tr></thead>
+  <thead><tr>
+    <th>#</th>
+    <th data-i18n="colName">품명</th>
+    <th data-i18n="colSpec">사양</th>
+    <th class="center" data-i18n="colQty">수량</th>
+    <th class="num" data-i18n="colUnitPrice">단가 (&#8361;)</th>
+    <th class="num" data-i18n="colSubtotal">소계 (&#8361;)</th>
+  </tr></thead>
   <tbody>
-    <tr><td class="center">1</td><td class="item-name">6061-T6 알루미늄 플레이트</td><td class="spec">P1~P9 + 거셋 6매, ~54kg 총중량</td><td class="center">12매</td><td class="num">-</td><td class="num">450,000</td></tr>
-    <tr><td class="center">2</td><td class="item-name">T-슬롯 테이블</td><td class="spec">250&times;250mm, 작업면 고정용</td><td class="center">1</td><td class="num">60,000</td><td class="num">60,000</td></tr>
-    <tr><td class="center">3</td><td class="item-name">볼트/나사</td><td class="spec">M5~M10 Grade 10.9, 소켓볼트 믹스</td><td class="center">lot</td><td class="num">-</td><td class="num">50,000</td></tr>
-    <tr><td class="center">4</td><td class="item-name">다웰핀</td><td class="spec">6mm, 8mm &mdash; 정밀 위치결정용</td><td class="center">20</td><td class="num">-</td><td class="num">10,000</td></tr>
-    <tr><td class="center">5</td><td class="item-name">방진 레벨링 발</td><td class="spec">M10, 고무 + 스틸, 높이 조절</td><td class="center">4</td><td class="num">5,000</td><td class="num">20,000</td></tr>
+    <tr><td class="center">1</td><td class="item-name" data-i18n="a1Name">6061-T6 알루미늄 플레이트</td><td class="spec" data-i18n="a1Spec">P1~P9 + 거셋 6매, ~54kg 총중량</td><td class="center">12매</td><td class="num">-</td><td class="num">450,000</td></tr>
+    <tr><td class="center">2</td><td class="item-name" data-i18n="a2Name">T-슬롯 테이블</td><td class="spec" data-i18n="a2Spec">250&times;250mm, 작업면 고정용</td><td class="center">1</td><td class="num">60,000</td><td class="num">60,000</td></tr>
+    <tr><td class="center">3</td><td class="item-name" data-i18n="a3Name">볼트/나사</td><td class="spec" data-i18n="a3Spec">M5~M10 Grade 10.9, 소켓볼트 믹스</td><td class="center">lot</td><td class="num">-</td><td class="num">50,000</td></tr>
+    <tr><td class="center">4</td><td class="item-name" data-i18n="a4Name">다웰핀</td><td class="spec" data-i18n="a4Spec">6mm, 8mm &mdash; 정밀 위치결정용</td><td class="center">20</td><td class="num">-</td><td class="num">10,000</td></tr>
+    <tr><td class="center">5</td><td class="item-name" data-i18n="a5Name">방진 레벨링 발</td><td class="spec" data-i18n="a5Spec">M10, 고무 + 스틸, 높이 조절</td><td class="center">4</td><td class="num">5,000</td><td class="num">20,000</td></tr>
   </tbody>
 </table>
 
@@ -125,19 +152,26 @@ a:hover { text-decoration: underline; }
      B. 리니어 모션
      ═══════════════════════════════════════════ -->
 <div class="cat-header">
-  <h3><span class="cat-id">B</span> 리니어 모션</h3>
+  <h3><span class="cat-id">B</span> <span data-i18n="catB">리니어 모션</span></h3>
   <span class="cat-sub">&#8361;414,000</span>
 </div>
 <table class="bom-table">
-  <thead><tr><th>#</th><th>품명</th><th>사양</th><th class="center">수량</th><th class="num">단가 (&#8361;)</th><th class="num">소계 (&#8361;)</th></tr></thead>
+  <thead><tr>
+    <th>#</th>
+    <th data-i18n="colName">품명</th>
+    <th data-i18n="colSpec">사양</th>
+    <th class="center" data-i18n="colQty">수량</th>
+    <th class="num" data-i18n="colUnitPrice">단가 (&#8361;)</th>
+    <th class="num" data-i18n="colSubtotal">소계 (&#8361;)</th>
+  </tr></thead>
   <tbody>
-    <tr><td class="center">6</td><td class="item-name">HGR20 리니어 레일</td><td class="spec">X: 500mm &times;2, Y: 450mm &times;2, Z: 350mm &times;2</td><td class="center">6</td><td class="num">~23,000</td><td class="num">136,000</td></tr>
-    <tr><td class="center">7</td><td class="item-name">HGH20CA 블록</td><td class="spec">25kN 동적하중, 4블록/축</td><td class="center">12</td><td class="num">12,000</td><td class="num">144,000</td></tr>
-    <tr><td class="center">8</td><td class="item-name">SFU1605 볼스크류</td><td class="spec">&empty;16, 리드 5mm, C7. X:400 Y:350 Z:250mm</td><td class="center">3</td><td class="num">~16,000</td><td class="num">47,000</td></tr>
-    <tr><td class="center">9</td><td class="item-name">BK12 고정단 베어링</td><td class="spec">볼스크류 지지용</td><td class="center">3</td><td class="num">10,000</td><td class="num">30,000</td></tr>
-    <tr><td class="center">10</td><td class="item-name">BF12 자유단 베어링</td><td class="spec">볼스크류 지지용</td><td class="center">3</td><td class="num">8,000</td><td class="num">24,000</td></tr>
-    <tr><td class="center">11</td><td class="item-name">DSG16H 너트 하우징</td><td class="spec">볼스크류 너트 고정</td><td class="center">3</td><td class="num">6,000</td><td class="num">18,000</td></tr>
-    <tr><td class="center">12</td><td class="item-name">스파이더 커플링 8&times;10</td><td class="spec">모터축-스크류축 연결, 탄성 흡수</td><td class="center">3</td><td class="num">5,000</td><td class="num">15,000</td></tr>
+    <tr><td class="center">6</td><td class="item-name" data-i18n="b1Name">HGR20 리니어 레일</td><td class="spec" data-i18n="b1Spec">X: 500mm &times;2, Y: 450mm &times;2, Z: 350mm &times;2</td><td class="center">6</td><td class="num">~23,000</td><td class="num">136,000</td></tr>
+    <tr><td class="center">7</td><td class="item-name" data-i18n="b2Name">HGH20CA 블록</td><td class="spec" data-i18n="b2Spec">25kN 동적하중, 4블록/축</td><td class="center">12</td><td class="num">12,000</td><td class="num">144,000</td></tr>
+    <tr><td class="center">8</td><td class="item-name" data-i18n="b3Name">SFU1605 볼스크류</td><td class="spec" data-i18n="b3Spec">&empty;16, 리드 5mm, C7. X:400 Y:350 Z:250mm</td><td class="center">3</td><td class="num">~16,000</td><td class="num">47,000</td></tr>
+    <tr><td class="center">9</td><td class="item-name" data-i18n="b4Name">BK12 고정단 베어링</td><td class="spec" data-i18n="b4Spec">볼스크류 지지용</td><td class="center">3</td><td class="num">10,000</td><td class="num">30,000</td></tr>
+    <tr><td class="center">10</td><td class="item-name" data-i18n="b5Name">BF12 자유단 베어링</td><td class="spec" data-i18n="b5Spec">볼스크류 지지용</td><td class="center">3</td><td class="num">8,000</td><td class="num">24,000</td></tr>
+    <tr><td class="center">11</td><td class="item-name" data-i18n="b6Name">DSG16H 너트 하우징</td><td class="spec" data-i18n="b6Spec">볼스크류 너트 고정</td><td class="center">3</td><td class="num">6,000</td><td class="num">18,000</td></tr>
+    <tr><td class="center">12</td><td class="item-name" data-i18n="b7Name">스파이더 커플링 8&times;10</td><td class="spec" data-i18n="b7Spec">모터축-스크류축 연결, 탄성 흡수</td><td class="center">3</td><td class="num">5,000</td><td class="num">15,000</td></tr>
   </tbody>
 </table>
 
@@ -145,19 +179,26 @@ a:hover { text-decoration: underline; }
      C. 스핀들 시스템
      ═══════════════════════════════════════════ -->
 <div class="cat-header">
-  <h3><span class="cat-id">C</span> 스핀들 시스템</h3>
+  <h3><span class="cat-id">C</span> <span data-i18n="catC">스핀들 시스템</span></h3>
   <span class="cat-sub">&#8361;314,000</span>
 </div>
 <table class="bom-table">
-  <thead><tr><th>#</th><th>품명</th><th>사양</th><th class="center">수량</th><th class="num">단가 (&#8361;)</th><th class="num">소계 (&#8361;)</th></tr></thead>
+  <thead><tr>
+    <th>#</th>
+    <th data-i18n="colName">품명</th>
+    <th data-i18n="colSpec">사양</th>
+    <th class="center" data-i18n="colQty">수량</th>
+    <th class="num" data-i18n="colUnitPrice">단가 (&#8361;)</th>
+    <th class="num" data-i18n="colSubtotal">소계 (&#8361;)</th>
+  </tr></thead>
   <tbody>
-    <tr><td class="center">13</td><td class="item-name">수냉 스핀들</td><td class="spec">1kW 브러시리스, ER11, 65mm, 0~24,000 RPM</td><td class="center">1</td><td class="num">130,000</td><td class="num">130,000</td></tr>
-    <tr><td class="center">14</td><td class="item-name">VFD 인버터</td><td class="spec">1.5kW Huanyang, 단상 220V &rarr; 3상</td><td class="center">1</td><td class="num">90,000</td><td class="num">90,000</td></tr>
-    <tr><td class="center">15</td><td class="item-name">수중펌프</td><td class="spec">80W, 냉각수 순환용</td><td class="center">1</td><td class="num">25,000</td><td class="num">25,000</td></tr>
-    <tr><td class="center">16</td><td class="item-name">실리콘 튜브 + 호스클램프</td><td class="spec">내경 8mm, 내열 200&deg;C</td><td class="center">lot</td><td class="num">-</td><td class="num">11,000</td></tr>
-    <tr><td class="center">17</td><td class="item-name">물통</td><td class="spec">10~20L, 냉각수 저장</td><td class="center">1</td><td class="num">5,000</td><td class="num">5,000</td></tr>
-    <tr><td class="center">18</td><td class="item-name">스핀들 클램프</td><td class="spec">65mm, 알루미늄 CNC가공</td><td class="center">1</td><td class="num">25,000</td><td class="num">25,000</td></tr>
-    <tr><td class="center">19</td><td class="item-name">ER11 콜렛 세트</td><td class="spec">13pc (1~7mm) + 너트 + 렌치</td><td class="center">1 set</td><td class="num">-</td><td class="num">28,000</td></tr>
+    <tr><td class="center">13</td><td class="item-name" data-i18n="c1Name">수냉 스핀들</td><td class="spec" data-i18n="c1Spec">1kW 브러시리스, ER11, 65mm, 0~24,000 RPM</td><td class="center">1</td><td class="num">130,000</td><td class="num">130,000</td></tr>
+    <tr><td class="center">14</td><td class="item-name" data-i18n="c2Name">VFD 인버터</td><td class="spec" data-i18n="c2Spec">1.5kW Huanyang, 단상 220V &rarr; 3상</td><td class="center">1</td><td class="num">90,000</td><td class="num">90,000</td></tr>
+    <tr><td class="center">15</td><td class="item-name" data-i18n="c3Name">수중펌프</td><td class="spec" data-i18n="c3Spec">80W, 냉각수 순환용</td><td class="center">1</td><td class="num">25,000</td><td class="num">25,000</td></tr>
+    <tr><td class="center">16</td><td class="item-name" data-i18n="c4Name">실리콘 튜브 + 호스클램프</td><td class="spec" data-i18n="c4Spec">내경 8mm, 내열 200&deg;C</td><td class="center">lot</td><td class="num">-</td><td class="num">11,000</td></tr>
+    <tr><td class="center">17</td><td class="item-name" data-i18n="c5Name">물통</td><td class="spec" data-i18n="c5Spec">10~20L, 냉각수 저장</td><td class="center">1</td><td class="num">5,000</td><td class="num">5,000</td></tr>
+    <tr><td class="center">18</td><td class="item-name" data-i18n="c6Name">스핀들 클램프</td><td class="spec" data-i18n="c6Spec">65mm, 알루미늄 CNC가공</td><td class="center">1</td><td class="num">25,000</td><td class="num">25,000</td></tr>
+    <tr><td class="center">19</td><td class="item-name" data-i18n="c7Name">ER11 콜렛 세트</td><td class="spec" data-i18n="c7Spec">13pc (1~7mm) + 너트 + 렌치</td><td class="center">1 set</td><td class="num">-</td><td class="num">28,000</td></tr>
   </tbody>
 </table>
 
@@ -165,15 +206,22 @@ a:hover { text-decoration: underline; }
      D. 4축 로터리
      ═══════════════════════════════════════════ -->
 <div class="cat-header">
-  <h3><span class="cat-id">D</span> 4축 로터리</h3>
+  <h3><span class="cat-id">D</span> <span data-i18n="catD">4축 로터리</span></h3>
   <span class="cat-sub">&#8361;375,000</span>
 </div>
 <table class="bom-table">
-  <thead><tr><th>#</th><th>품명</th><th>사양</th><th class="center">수량</th><th class="num">단가 (&#8361;)</th><th class="num">소계 (&#8361;)</th></tr></thead>
+  <thead><tr>
+    <th>#</th>
+    <th data-i18n="colName">품명</th>
+    <th data-i18n="colSpec">사양</th>
+    <th class="center" data-i18n="colQty">수량</th>
+    <th class="num" data-i18n="colUnitPrice">단가 (&#8361;)</th>
+    <th class="num" data-i18n="colSubtotal">소계 (&#8361;)</th>
+  </tr></thead>
   <tbody>
-    <tr><td class="center">20</td><td class="item-name">4축 로터리 헤드</td><td class="spec">K11-100 3jaw 척, 90:1 웜기어, 셀프록킹</td><td class="center">1</td><td class="num">250,000</td><td class="num">250,000</td></tr>
-    <tr><td class="center">21</td><td class="item-name">NEMA23 스테퍼 (A축)</td><td class="spec">3.0Nm, 2상, A축 전용</td><td class="center">1</td><td class="num">35,000</td><td class="num">35,000</td></tr>
-    <tr><td class="center">22</td><td class="item-name">심압대</td><td class="spec">MT2 테이퍼, 65mm 중심높이</td><td class="center">1</td><td class="num">90,000</td><td class="num">90,000</td></tr>
+    <tr><td class="center">20</td><td class="item-name" data-i18n="d1Name">4축 로터리 헤드</td><td class="spec" data-i18n="d1Spec">K11-100 3jaw 척, 90:1 웜기어, 셀프록킹</td><td class="center">1</td><td class="num">250,000</td><td class="num">250,000</td></tr>
+    <tr><td class="center">21</td><td class="item-name" data-i18n="d2Name">NEMA23 스테퍼 (A축)</td><td class="spec" data-i18n="d2Spec">3.0Nm, 2상, A축 전용</td><td class="center">1</td><td class="num">35,000</td><td class="num">35,000</td></tr>
+    <tr><td class="center">22</td><td class="item-name" data-i18n="d3Name">심압대</td><td class="spec" data-i18n="d3Spec">MT2 테이퍼, 65mm 중심높이</td><td class="center">1</td><td class="num">90,000</td><td class="num">90,000</td></tr>
   </tbody>
 </table>
 
@@ -181,16 +229,23 @@ a:hover { text-decoration: underline; }
      E. 모터 + 드라이버 + 전원
      ═══════════════════════════════════════════ -->
 <div class="cat-header">
-  <h3><span class="cat-id">E</span> 모터 + 드라이버 + 전원</h3>
+  <h3><span class="cat-id">E</span> <span data-i18n="catE">모터 + 드라이버 + 전원</span></h3>
   <span class="cat-sub">&#8361;355,000</span>
 </div>
 <table class="bom-table">
-  <thead><tr><th>#</th><th>품명</th><th>사양</th><th class="center">수량</th><th class="num">단가 (&#8361;)</th><th class="num">소계 (&#8361;)</th></tr></thead>
+  <thead><tr>
+    <th>#</th>
+    <th data-i18n="colName">품명</th>
+    <th data-i18n="colSpec">사양</th>
+    <th class="center" data-i18n="colQty">수량</th>
+    <th class="num" data-i18n="colUnitPrice">단가 (&#8361;)</th>
+    <th class="num" data-i18n="colSubtotal">소계 (&#8361;)</th>
+  </tr></thead>
   <tbody>
-    <tr><td class="center">23</td><td class="item-name">NEMA23 스테퍼 (XYZ)</td><td class="spec">3.0Nm, 2상, 56mm 길이</td><td class="center">3</td><td class="num">35,000</td><td class="num">105,000</td></tr>
-    <tr><td class="center">24</td><td class="item-name">DM556 드라이버</td><td class="spec">디지털 스텝 드라이버, 20~50V, 5.6A 피크</td><td class="center">4</td><td class="num">25,000</td><td class="num">100,000</td></tr>
-    <tr><td class="center">25</td><td class="item-name">Mean Well RSP-750-48</td><td class="spec">48V 750W 스위칭 PSU, 메인 전원</td><td class="center">1</td><td class="num">120,000</td><td class="num">120,000</td></tr>
-    <tr><td class="center">26</td><td class="item-name">Mean Well MDR-60-24</td><td class="spec">24V 60W DIN레일 PSU, 보조 전원</td><td class="center">1</td><td class="num">30,000</td><td class="num">30,000</td></tr>
+    <tr><td class="center">23</td><td class="item-name" data-i18n="e1Name">NEMA23 스테퍼 (XYZ)</td><td class="spec" data-i18n="e1Spec">3.0Nm, 2상, 56mm 길이</td><td class="center">3</td><td class="num">35,000</td><td class="num">105,000</td></tr>
+    <tr><td class="center">24</td><td class="item-name" data-i18n="e2Name">DM556 드라이버</td><td class="spec" data-i18n="e2Spec">디지털 스텝 드라이버, 20~50V, 5.6A 피크</td><td class="center">4</td><td class="num">25,000</td><td class="num">100,000</td></tr>
+    <tr><td class="center">25</td><td class="item-name" data-i18n="e3Name">Mean Well RSP-750-48</td><td class="spec" data-i18n="e3Spec">48V 750W 스위칭 PSU, 메인 전원</td><td class="center">1</td><td class="num">120,000</td><td class="num">120,000</td></tr>
+    <tr><td class="center">26</td><td class="item-name" data-i18n="e4Name">Mean Well MDR-60-24</td><td class="spec" data-i18n="e4Spec">24V 60W DIN레일 PSU, 보조 전원</td><td class="center">1</td><td class="num">30,000</td><td class="num">30,000</td></tr>
   </tbody>
 </table>
 
@@ -198,25 +253,32 @@ a:hover { text-decoration: underline; }
      F. 컨트롤러 + 전자부품
      ═══════════════════════════════════════════ -->
 <div class="cat-header">
-  <h3><span class="cat-id">F</span> 컨트롤러 + 전자부품</h3>
+  <h3><span class="cat-id">F</span> <span data-i18n="catF">컨트롤러 + 전자부품</span></h3>
   <span class="cat-sub">&#8361;316,500</span>
 </div>
 <table class="bom-table">
-  <thead><tr><th>#</th><th>품명</th><th>사양</th><th class="center">수량</th><th class="num">단가 (&#8361;)</th><th class="num">소계 (&#8361;)</th></tr></thead>
+  <thead><tr>
+    <th>#</th>
+    <th data-i18n="colName">품명</th>
+    <th data-i18n="colSpec">사양</th>
+    <th class="center" data-i18n="colQty">수량</th>
+    <th class="num" data-i18n="colUnitPrice">단가 (&#8361;)</th>
+    <th class="num" data-i18n="colSubtotal">소계 (&#8361;)</th>
+  </tr></thead>
   <tbody>
-    <tr><td class="center">27</td><td class="item-name">grblHAL 보드</td><td class="spec">STM32F446 또는 ESP32, 4축 XYZA</td><td class="center">1</td><td class="num">50,000</td><td class="num">50,000</td></tr>
-    <tr><td class="center">28</td><td class="item-name">74HCT245 레벨시프터</td><td class="spec">3.3V &rarr; 5V, DM556 옵토커플러 구동</td><td class="center">1</td><td class="num">3,000</td><td class="num">3,000</td></tr>
-    <tr><td class="center">29</td><td class="item-name">PWM&rarr;0-10V 변환 모듈</td><td class="spec">스핀들 RPM 제어, VFD AI1 입력</td><td class="center">1</td><td class="num">5,000</td><td class="num">5,000</td></tr>
-    <tr><td class="center">30</td><td class="item-name">NPN 근접센서 (M12)</td><td class="spec">리미트 스위치, NC 로직, 24V</td><td class="center">7</td><td class="num">3,000</td><td class="num">21,000</td></tr>
-    <tr><td class="center">31</td><td class="item-name">SSR 40A</td><td class="spec">쿨런트/미스트 제어, M7/M8 G-code</td><td class="center">2</td><td class="num">8,000</td><td class="num">16,000</td></tr>
-    <tr><td class="center">32</td><td class="item-name">릴레이 모듈 24V</td><td class="spec">보조 출력 제어</td><td class="center">2</td><td class="num">4,000</td><td class="num">8,000</td></tr>
-    <tr><td class="center">33</td><td class="item-name">비상정지 버튼</td><td class="spec">NC 접점, 하드웨어 콘택터 연동</td><td class="center">1</td><td class="num">5,000</td><td class="num">5,000</td></tr>
-    <tr><td class="center">34</td><td class="item-name">콘택터</td><td class="spec">24V 코일, AC 메인 차단</td><td class="center">1</td><td class="num">20,000</td><td class="num">20,000</td></tr>
-    <tr><td class="center">35</td><td class="item-name">터미널 블록 + DIN레일</td><td class="spec">전장함 배선 정리</td><td class="center">lot</td><td class="num">-</td><td class="num">55,000</td></tr>
-    <tr><td class="center">36</td><td class="item-name">케이블 체인</td><td class="spec">X+Y+Z축, 15&times;30mm 내경</td><td class="center">3</td><td class="num">~14,000</td><td class="num">41,000</td></tr>
-    <tr><td class="center">37</td><td class="item-name">배선</td><td class="spec">18AWG 차폐 10m + 신호선</td><td class="center">lot</td><td class="num">-</td><td class="num">40,000</td></tr>
-    <tr><td class="center">38</td><td class="item-name">GX16 항공커넥터</td><td class="spec">모터/센서 착탈식 연결</td><td class="center">9 set</td><td class="num">2,500</td><td class="num">22,500</td></tr>
-    <tr><td class="center">39</td><td class="item-name">기타</td><td class="spec">페라이트 코어, 퓨즈, 메인 스위치 등</td><td class="center">lot</td><td class="num">-</td><td class="num">30,000</td></tr>
+    <tr><td class="center">27</td><td class="item-name" data-i18n="f1Name">grblHAL 보드</td><td class="spec" data-i18n="f1Spec">STM32F446 또는 ESP32, 4축 XYZA</td><td class="center">1</td><td class="num">50,000</td><td class="num">50,000</td></tr>
+    <tr><td class="center">28</td><td class="item-name" data-i18n="f2Name">74HCT245 레벨시프터</td><td class="spec" data-i18n="f2Spec">3.3V &rarr; 5V, DM556 옵토커플러 구동</td><td class="center">1</td><td class="num">3,000</td><td class="num">3,000</td></tr>
+    <tr><td class="center">29</td><td class="item-name" data-i18n="f3Name">PWM&rarr;0-10V 변환 모듈</td><td class="spec" data-i18n="f3Spec">스핀들 RPM 제어, VFD AI1 입력</td><td class="center">1</td><td class="num">5,000</td><td class="num">5,000</td></tr>
+    <tr><td class="center">30</td><td class="item-name" data-i18n="f4Name">NPN 근접센서 (M12)</td><td class="spec" data-i18n="f4Spec">리미트 스위치, NC 로직, 24V</td><td class="center">7</td><td class="num">3,000</td><td class="num">21,000</td></tr>
+    <tr><td class="center">31</td><td class="item-name" data-i18n="f5Name">SSR 40A</td><td class="spec" data-i18n="f5Spec">쿨런트/미스트 제어, M7/M8 G-code</td><td class="center">2</td><td class="num">8,000</td><td class="num">16,000</td></tr>
+    <tr><td class="center">32</td><td class="item-name" data-i18n="f6Name">릴레이 모듈 24V</td><td class="spec" data-i18n="f6Spec">보조 출력 제어</td><td class="center">2</td><td class="num">4,000</td><td class="num">8,000</td></tr>
+    <tr><td class="center">33</td><td class="item-name" data-i18n="f7Name">비상정지 버튼</td><td class="spec" data-i18n="f7Spec">NC 접점, 하드웨어 콘택터 연동</td><td class="center">1</td><td class="num">5,000</td><td class="num">5,000</td></tr>
+    <tr><td class="center">34</td><td class="item-name" data-i18n="f8Name">콘택터</td><td class="spec" data-i18n="f8Spec">24V 코일, AC 메인 차단</td><td class="center">1</td><td class="num">20,000</td><td class="num">20,000</td></tr>
+    <tr><td class="center">35</td><td class="item-name" data-i18n="f9Name">터미널 블록 + DIN레일</td><td class="spec" data-i18n="f9Spec">전장함 배선 정리</td><td class="center">lot</td><td class="num">-</td><td class="num">55,000</td></tr>
+    <tr><td class="center">36</td><td class="item-name" data-i18n="f10Name">케이블 체인</td><td class="spec" data-i18n="f10Spec">X+Y+Z축, 15&times;30mm 내경</td><td class="center">3</td><td class="num">~14,000</td><td class="num">41,000</td></tr>
+    <tr><td class="center">37</td><td class="item-name" data-i18n="f11Name">배선</td><td class="spec" data-i18n="f11Spec">18AWG 차폐 10m + 신호선</td><td class="center">lot</td><td class="num">-</td><td class="num">40,000</td></tr>
+    <tr><td class="center">38</td><td class="item-name" data-i18n="f12Name">GX16 항공커넥터</td><td class="spec" data-i18n="f12Spec">모터/센서 착탈식 연결</td><td class="center">9 set</td><td class="num">2,500</td><td class="num">22,500</td></tr>
+    <tr><td class="center">39</td><td class="item-name" data-i18n="f13Name">기타</td><td class="spec" data-i18n="f13Spec">페라이트 코어, 퓨즈, 메인 스위치 등</td><td class="center">lot</td><td class="num">-</td><td class="num">30,000</td></tr>
   </tbody>
 </table>
 
@@ -224,47 +286,449 @@ a:hover { text-decoration: underline; }
      G. 공구 + 액세서리
      ═══════════════════════════════════════════ -->
 <div class="cat-header">
-  <h3><span class="cat-id">G</span> 공구 + 액세서리</h3>
+  <h3><span class="cat-id">G</span> <span data-i18n="catG">공구 + 액세서리</span></h3>
   <span class="cat-sub">&#8361;399,000</span>
 </div>
 <table class="bom-table">
-  <thead><tr><th>#</th><th>품명</th><th>사양</th><th class="num">소계 (&#8361;)</th></tr></thead>
+  <thead><tr>
+    <th>#</th>
+    <th data-i18n="colName">품명</th>
+    <th data-i18n="colSpec">사양</th>
+    <th class="num" data-i18n="colSubtotal">소계 (&#8361;)</th>
+  </tr></thead>
   <tbody>
-    <tr><td class="center">40</td><td class="item-name">CNC 바이스 QKG73</td><td class="spec">정밀 공작물 고정</td><td class="num">100,000</td></tr>
-    <tr><td class="center">41</td><td class="item-name">2날 카바이드 엔드밀</td><td class="spec">&empty;2, 3, 4, 6mm</td><td class="num">20,000</td></tr>
-    <tr><td class="center">42</td><td class="item-name">볼노즈 엔드밀</td><td class="spec">&empty;2, 3, 4mm &mdash; 3D 곡면</td><td class="num">15,000</td></tr>
-    <tr><td class="center">43</td><td class="item-name">V-bit 세트</td><td class="spec">30&deg; / 60&deg; / 90&deg;</td><td class="num">12,000</td></tr>
-    <tr><td class="center">44</td><td class="item-name">드릴 비트 세트</td><td class="spec">1~6mm 카바이드</td><td class="num">15,000</td></tr>
-    <tr><td class="center">45</td><td class="item-name">다이얼 인디케이터</td><td class="spec">0.01mm + 마그네틱 베이스 &mdash; 트래밍용</td><td class="num">55,000</td></tr>
-    <tr><td class="center">46</td><td class="item-name">에지 파인더</td><td class="spec">기계식, 원점 설정</td><td class="num">15,000</td></tr>
-    <tr><td class="center">47</td><td class="item-name">자동 툴세터</td><td class="spec">공구 길이 프로빙, G38.x</td><td class="num">60,000</td></tr>
-    <tr><td class="center">48</td><td class="item-name">안전안경</td><td class="spec">절삭유/칩 방호</td><td class="num">12,000</td></tr>
-    <tr><td class="center">49</td><td class="item-name">웨이오일 + 볼스크류 그리스</td><td class="spec">ISO 68 웨이오일, 리튬 그리스</td><td class="num">35,000</td></tr>
-    <tr><td class="center">50</td><td class="item-name">MQL 미스트 시스템</td><td class="spec">최소량윤활, 에어+오일 분무</td><td class="num">30,000</td></tr>
-    <tr><td class="center">51</td><td class="item-name">패럴럴 바 세트</td><td class="spec">정밀 높이맞춤, 바이스 사용</td><td class="num">30,000</td></tr>
+    <tr><td class="center">40</td><td class="item-name" data-i18n="g1Name">CNC 바이스 QKG73</td><td class="spec" data-i18n="g1Spec">정밀 공작물 고정</td><td class="num">100,000</td></tr>
+    <tr><td class="center">41</td><td class="item-name" data-i18n="g2Name">2날 카바이드 엔드밀</td><td class="spec" data-i18n="g2Spec">&empty;2, 3, 4, 6mm</td><td class="num">20,000</td></tr>
+    <tr><td class="center">42</td><td class="item-name" data-i18n="g3Name">볼노즈 엔드밀</td><td class="spec" data-i18n="g3Spec">&empty;2, 3, 4mm &mdash; 3D 곡면</td><td class="num">15,000</td></tr>
+    <tr><td class="center">43</td><td class="item-name" data-i18n="g4Name">V-bit 세트</td><td class="spec" data-i18n="g4Spec">30&deg; / 60&deg; / 90&deg;</td><td class="num">12,000</td></tr>
+    <tr><td class="center">44</td><td class="item-name" data-i18n="g5Name">드릴 비트 세트</td><td class="spec" data-i18n="g5Spec">1~6mm 카바이드</td><td class="num">15,000</td></tr>
+    <tr><td class="center">45</td><td class="item-name" data-i18n="g6Name">다이얼 인디케이터</td><td class="spec" data-i18n="g6Spec">0.01mm + 마그네틱 베이스 &mdash; 트래밍용</td><td class="num">55,000</td></tr>
+    <tr><td class="center">46</td><td class="item-name" data-i18n="g7Name">에지 파인더</td><td class="spec" data-i18n="g7Spec">기계식, 원점 설정</td><td class="num">15,000</td></tr>
+    <tr><td class="center">47</td><td class="item-name" data-i18n="g8Name">자동 툴세터</td><td class="spec" data-i18n="g8Spec">공구 길이 프로빙, G38.x</td><td class="num">60,000</td></tr>
+    <tr><td class="center">48</td><td class="item-name" data-i18n="g9Name">안전안경</td><td class="spec" data-i18n="g9Spec">절삭유/칩 방호</td><td class="num">12,000</td></tr>
+    <tr><td class="center">49</td><td class="item-name" data-i18n="g10Name">웨이오일 + 볼스크류 그리스</td><td class="spec" data-i18n="g10Spec">ISO 68 웨이오일, 리튬 그리스</td><td class="num">35,000</td></tr>
+    <tr><td class="center">50</td><td class="item-name" data-i18n="g11Name">MQL 미스트 시스템</td><td class="spec" data-i18n="g11Spec">최소량윤활, 에어+오일 분무</td><td class="num">30,000</td></tr>
+    <tr><td class="center">51</td><td class="item-name" data-i18n="g12Name">패럴럴 바 세트</td><td class="spec" data-i18n="g12Spec">정밀 높이맞춤, 바이스 사용</td><td class="num">30,000</td></tr>
   </tbody>
 </table>
 
 <!-- TOTAL -->
 <div class="total-bar">
   <div>
-    <h3>CNC-M200 총 부품 원가</h3>
-    <p style="color:var(--text-secondary); font-size:0.9rem;">7개 카테고리 &middot; 51개 항목</p>
+    <h3 data-i18n="totalLabel">CNC-M200 총 부품 원가</h3>
+    <p style="color:var(--text-secondary); font-size:0.9rem;" data-i18n="totalDesc">7개 카테고리 &middot; 51개 항목</p>
   </div>
   <div style="text-align:right;">
     <div class="total-num">&#8361;2,763,500</div>
-    <div class="total-usd">~$2,000 USD</div>
+    <div class="total-usd" data-i18n="totalUsd">~$2,000 USD</div>
   </div>
 </div>
 
 </div><!-- /container data-locked -->
 
 <div class="footer">
-  <p style="margin-bottom:8px;"><a href="/cnc-milling.html">&larr; CNC-M200 설계서</a> &nbsp;&middot;&nbsp; <a href="/pcb-drill-bom.html">PCB-D300 Parts List &rarr;</a></p>
+  <p style="margin-bottom:8px;"><a href="/cnc-milling.html" data-i18n="footerSpec">&larr; CNC-M200 설계서</a> &nbsp;&middot;&nbsp; <a href="/pcb-drill-bom.html" data-i18n="footerPcb">PCB-D300 Parts List &rarr;</a></p>
   <p>&copy; 2026 SY-BAEK Engineering</p>
 </div>
 
 <script>
+// Translation object
+const T = {
+  ko: {
+    pageTitle: 'CNC-M200 Parts List — SY-BAEK Engineering',
+    pageDesc: 'CNC-M200 4축 밀링머신 — 전체 부품 목록 (BOM). 7개 카테고리, 50+ 부품.',
+    backLink: '&larr; CNC-M200 설계서',
+    bomLabel: 'BILL OF MATERIALS',
+    partsLabel: '50+ PARTS',
+    titlePart1: 'CNC-M200',
+    titlePart2: 'Parts List',
+    subtitle: '4-Axis CNC Milling Machine &mdash; 전체 부품 목록',
+    description: '7개 카테고리 &middot; 50+ 개별 부품 &middot; 상세 사양 포함',
+    restrictedTitle: 'Restricted Section',
+    restrictedDesc: '가격 정보는 비공개입니다.',
+    unlockBtn: 'Unlock',
+    incorrectPw: 'Incorrect password.',
+    colName: '품명',
+    colSpec: '사양',
+    colQty: '수량',
+    colUnitPrice: '단가 (₩)',
+    colSubtotal: '소계 (₩)',
+    catA: '기구부 (프레임)',
+    catB: '리니어 모션',
+    catC: '스핀들 시스템',
+    catD: '4축 로터리',
+    catE: '모터 + 드라이버 + 전원',
+    catF: '컨트롤러 + 전자부품',
+    catG: '공구 + 액세서리',
+    a1Name: '6061-T6 알루미늄 플레이트', a1Spec: 'P1~P9 + 거셋 6매, ~54kg 총중량',
+    a2Name: 'T-슬롯 테이블', a2Spec: '250×250mm, 작업면 고정용',
+    a3Name: '볼트/나사', a3Spec: 'M5~M10 Grade 10.9, 소켓볼트 믹스',
+    a4Name: '다웰핀', a4Spec: '6mm, 8mm — 정밀 위치결정용',
+    a5Name: '방진 레벨링 발', a5Spec: 'M10, 고무 + 스틸, 높이 조절',
+    b1Name: 'HGR20 리니어 레일', b1Spec: 'X: 500mm ×2, Y: 450mm ×2, Z: 350mm ×2',
+    b2Name: 'HGH20CA 블록', b2Spec: '25kN 동적하중, 4블록/축',
+    b3Name: 'SFU1605 볼스크류', b3Spec: 'Ø16, 리드 5mm, C7. X:400 Y:350 Z:250mm',
+    b4Name: 'BK12 고정단 베어링', b4Spec: '볼스크류 지지용',
+    b5Name: 'BF12 자유단 베어링', b5Spec: '볼스크류 지지용',
+    b6Name: 'DSG16H 너트 하우징', b6Spec: '볼스크류 너트 고정',
+    b7Name: '스파이더 커플링 8×10', b7Spec: '모터축-스크류축 연결, 탄성 흡수',
+    c1Name: '수냉 스핀들', c1Spec: '1kW 브러시리스, ER11, 65mm, 0~24,000 RPM',
+    c2Name: 'VFD 인버터', c2Spec: '1.5kW Huanyang, 단상 220V → 3상',
+    c3Name: '수중펌프', c3Spec: '80W, 냉각수 순환용',
+    c4Name: '실리콘 튜브 + 호스클램프', c4Spec: '내경 8mm, 내열 200°C',
+    c5Name: '물통', c5Spec: '10~20L, 냉각수 저장',
+    c6Name: '스핀들 클램프', c6Spec: '65mm, 알루미늄 CNC가공',
+    c7Name: 'ER11 콜렛 세트', c7Spec: '13pc (1~7mm) + 너트 + 렌치',
+    d1Name: '4축 로터리 헤드', d1Spec: 'K11-100 3jaw 척, 90:1 웜기어, 셀프록킹',
+    d2Name: 'NEMA23 스테퍼 (A축)', d2Spec: '3.0Nm, 2상, A축 전용',
+    d3Name: '심압대', d3Spec: 'MT2 테이퍼, 65mm 중심높이',
+    e1Name: 'NEMA23 스테퍼 (XYZ)', e1Spec: '3.0Nm, 2상, 56mm 길이',
+    e2Name: 'DM556 드라이버', e2Spec: '디지털 스텝 드라이버, 20~50V, 5.6A 피크',
+    e3Name: 'Mean Well RSP-750-48', e3Spec: '48V 750W 스위칭 PSU, 메인 전원',
+    e4Name: 'Mean Well MDR-60-24', e4Spec: '24V 60W DIN레일 PSU, 보조 전원',
+    f1Name: 'grblHAL 보드', f1Spec: 'STM32F446 또는 ESP32, 4축 XYZA',
+    f2Name: '74HCT245 레벨시프터', f2Spec: '3.3V → 5V, DM556 옵토커플러 구동',
+    f3Name: 'PWM→0-10V 변환 모듈', f3Spec: '스핀들 RPM 제어, VFD AI1 입력',
+    f4Name: 'NPN 근접센서 (M12)', f4Spec: '리미트 스위치, NC 로직, 24V',
+    f5Name: 'SSR 40A', f5Spec: '쿨런트/미스트 제어, M7/M8 G-code',
+    f6Name: '릴레이 모듈 24V', f6Spec: '보조 출력 제어',
+    f7Name: '비상정지 버튼', f7Spec: 'NC 접점, 하드웨어 콘택터 연동',
+    f8Name: '콘택터', f8Spec: '24V 코일, AC 메인 차단',
+    f9Name: '터미널 블록 + DIN레일', f9Spec: '전장함 배선 정리',
+    f10Name: '케이블 체인', f10Spec: 'X+Y+Z축, 15×30mm 내경',
+    f11Name: '배선', f11Spec: '18AWG 차폐 10m + 신호선',
+    f12Name: 'GX16 항공커넥터', f12Spec: '모터/센서 착탈식 연결',
+    f13Name: '기타', f13Spec: '페라이트 코어, 퓨즈, 메인 스위치 등',
+    g1Name: 'CNC 바이스 QKG73', g1Spec: '정밀 공작물 고정',
+    g2Name: '2날 카바이드 엔드밀', g2Spec: 'Ø2, 3, 4, 6mm',
+    g3Name: '볼노즈 엔드밀', g3Spec: 'Ø2, 3, 4mm — 3D 곡면',
+    g4Name: 'V-bit 세트', g4Spec: '30° / 60° / 90°',
+    g5Name: '드릴 비트 세트', g5Spec: '1~6mm 카바이드',
+    g6Name: '다이얼 인디케이터', g6Spec: '0.01mm + 마그네틱 베이스 — 트래밍용',
+    g7Name: '에지 파인더', g7Spec: '기계식, 원점 설정',
+    g8Name: '자동 툴세터', g8Spec: '공구 길이 프로빙, G38.x',
+    g9Name: '안전안경', g9Spec: '절삭유/칩 방호',
+    g10Name: '웨이오일 + 볼스크류 그리스', g10Spec: 'ISO 68 웨이오일, 리튬 그리스',
+    g11Name: 'MQL 미스트 시스템', g11Spec: '최소량윤활, 에어+오일 분무',
+    g12Name: '패럴럴 바 세트', g12Spec: '정밀 높이맞춤, 바이스 사용',
+    totalLabel: 'CNC-M200 총 부품 원가',
+    totalDesc: '7개 카테고리 &middot; 51개 항목',
+    totalUsd: '~$2,000 USD',
+    footerSpec: '&larr; CNC-M200 설계서',
+    footerPcb: 'PCB-D300 Parts List &rarr;'
+  },
+  en: {
+    pageTitle: 'CNC-M200 Bill of Materials — SY-BAEK Engineering',
+    pageDesc: 'CNC-M200 4-Axis Milling Machine — Complete parts list (BOM). 7 categories, 50+ parts.',
+    backLink: '&larr; CNC-M200 Design',
+    bomLabel: 'BILL OF MATERIALS',
+    partsLabel: '50+ PARTS',
+    titlePart1: 'CNC-M200',
+    titlePart2: 'Parts List',
+    subtitle: '4-Axis CNC Milling Machine — Complete parts list',
+    description: '7 categories · 50+ individual parts · Detailed specifications',
+    restrictedTitle: 'Restricted Section',
+    restrictedDesc: 'Price information is confidential.',
+    unlockBtn: 'Unlock',
+    incorrectPw: 'Incorrect password.',
+    colName: 'Part Name',
+    colSpec: 'Specification',
+    colQty: 'Qty',
+    colUnitPrice: 'Unit Price ($)',
+    colSubtotal: 'Subtotal ($)',
+    catA: 'Structural Frame',
+    catB: 'Linear Motion',
+    catC: 'Spindle System',
+    catD: '4-Axis Rotary',
+    catE: 'Motors + Drivers + Power',
+    catF: 'Controller + Electronics',
+    catG: 'Tools + Accessories',
+    a1Name: '6061-T6 Aluminum Plate', a1Spec: 'P1~P9 + 6 gussets, ~54kg total weight',
+    a2Name: 'T-Slot Table', a2Spec: '250×250mm, workpiece mounting',
+    a3Name: 'Bolts/Screws', a3Spec: 'M5~M10 Grade 10.9, socket head mix',
+    a4Name: 'Dowel Pins', a4Spec: '6mm, 8mm — precision alignment',
+    a5Name: 'Anti-Vibration Leveling Feet', a5Spec: 'M10, rubber + steel, height adjustable',
+    b1Name: 'HGR20 Linear Rails', b1Spec: 'X: 500mm ×2, Y: 450mm ×2, Z: 350mm ×2',
+    b2Name: 'HGH20CA Blocks', b2Spec: '25kN dynamic load, 4 blocks per axis',
+    b3Name: 'SFU1605 Ball Screws', b3Spec: 'Ø16, 5mm pitch, C7. X:400 Y:350 Z:250mm',
+    b4Name: 'BK12 Fixed Bearing', b4Spec: 'Ball screw support',
+    b5Name: 'BF12 Free Bearing', b5Spec: 'Ball screw support',
+    b6Name: 'DSG16H Nut Housing', b6Spec: 'Ball screw nut mounting',
+    b7Name: 'Spider Coupling 8×10', b7Spec: 'Motor shaft to screw shaft, elastic damping',
+    c1Name: 'Water-Cooled Spindle', c1Spec: '1kW brushless, ER11, 65mm, 0~24,000 RPM',
+    c2Name: 'VFD Inverter', c2Spec: '1.5kW Huanyang, single-phase 220V → 3-phase',
+    c3Name: 'Submersible Pump', c3Spec: '80W, coolant circulation',
+    c4Name: 'Silicone Tube + Hose Clamps', c4Spec: 'Inner diameter 8mm, heat resistant 200°C',
+    c5Name: 'Coolant Tank', c5Spec: '10~20L, coolant storage',
+    c6Name: 'Spindle Clamp', c6Spec: '65mm, aluminum CNC machined',
+    c7Name: 'ER11 Collet Set', c7Spec: '13pc (1~7mm) + nut + wrench',
+    d1Name: '4-Axis Rotary Head', d1Spec: 'K11-100 3-jaw chuck, 90:1 worm gear, self-locking',
+    d2Name: 'NEMA23 Stepper (A-axis)', d2Spec: '3.0Nm, 2-phase, A-axis only',
+    d3Name: 'Tailstock', d3Spec: 'MT2 taper, 65mm center height',
+    e1Name: 'NEMA23 Stepper (XYZ)', e1Spec: '3.0Nm, 2-phase, 56mm length',
+    e2Name: 'DM556 Driver', e2Spec: 'Digital step driver, 20~50V, 5.6A peak',
+    e3Name: 'Mean Well RSP-750-48', e3Spec: '48V 750W switching PSU, main power',
+    e4Name: 'Mean Well MDR-60-24', e4Spec: '24V 60W DIN-rail PSU, auxiliary power',
+    f1Name: 'grblHAL Board', f1Spec: 'STM32F446 or ESP32, 4-axis XYZA',
+    f2Name: '74HCT245 Level Shifter', f2Spec: '3.3V → 5V, DM556 optocoupler drive',
+    f3Name: 'PWM→0-10V Converter Module', f3Spec: 'Spindle RPM control, VFD AI1 input',
+    f4Name: 'NPN Proximity Sensor (M12)', f4Spec: 'Limit switch, NC logic, 24V',
+    f5Name: 'SSR 40A', f5Spec: 'Coolant/mist control, M7/M8 G-code',
+    f6Name: '24V Relay Module', f6Spec: 'Auxiliary output control',
+    f7Name: 'Emergency Stop Button', f7Spec: 'NC contact, hardware contactor coupled',
+    f8Name: 'Contactor', f8Spec: '24V coil, AC main disconnect',
+    f9Name: 'Terminal Blocks + DIN Rail', f9Spec: 'Control panel wiring organization',
+    f10Name: 'Cable Chains', f10Spec: 'X+Y+Z axes, 15×30mm inner diameter',
+    f11Name: 'Wiring', f11Spec: '18AWG shielded 10m + signal cables',
+    f12Name: 'GX16 Aviation Connectors', f12Spec: 'Motor/sensor quick-disconnect',
+    f13Name: 'Miscellaneous', f13Spec: 'Ferrite cores, fuses, main switch, etc.',
+    g1Name: 'CNC Vise QKG73', g1Spec: 'Precision workpiece clamping',
+    g2Name: '2-Flute Carbide Endmills', g2Spec: 'Ø2, 3, 4, 6mm',
+    g3Name: 'Ball Nose Endmills', g3Spec: 'Ø2, 3, 4mm — 3D curved surfaces',
+    g4Name: 'V-Bit Set', g4Spec: '30° / 60° / 90°',
+    g5Name: 'Drill Bit Set', g5Spec: '1~6mm carbide',
+    g6Name: 'Dial Indicator', g6Spec: '0.01mm + magnetic base — tramming',
+    g7Name: 'Edge Finder', g7Spec: 'Mechanical, datum setting',
+    g8Name: 'Automatic Tool Setter', g8Spec: 'Tool length probing, G38.x',
+    g9Name: 'Safety Glasses', g9Spec: 'Cutting fluid/chip protection',
+    g10Name: 'Way Oil + Ball Screw Grease', g10Spec: 'ISO 68 way oil, lithium grease',
+    g11Name: 'MQL Mist System', g11Spec: 'Minimum quantity lubrication, air+oil mist',
+    g12Name: 'Parallels Set', g12Spec: 'Precision height matching, vise use',
+    totalLabel: 'CNC-M200 Total Parts Cost',
+    totalDesc: '7 categories · 51 items',
+    totalUsd: '~$2,000 USD',
+    footerSpec: '&larr; CNC-M200 Design',
+    footerPcb: 'PCB-D300 Parts List &rarr;'
+  },
+  zh: {
+    pageTitle: 'CNC-M200 物料清单 — SY-BAEK Engineering',
+    pageDesc: 'CNC-M200 四轴铣床 — 完整物料清单（BOM）。7个分类，50+ 个部件。',
+    backLink: '&larr; CNC-M200 设计书',
+    bomLabel: '物料清单',
+    partsLabel: '50+ 个部件',
+    titlePart1: 'CNC-M200',
+    titlePart2: '物料清单',
+    subtitle: '四轴数控铣床 — 完整物料清单',
+    description: '7 个分类 · 50+ 个单品 · 详细规格说明',
+    restrictedTitle: '限制区域',
+    restrictedDesc: '价格信息保密。',
+    unlockBtn: '解锁',
+    incorrectPw: '密码错误。',
+    colName: '部件名称',
+    colSpec: '规格',
+    colQty: '数量',
+    colUnitPrice: '单价 (¥)',
+    colSubtotal: '小计 (¥)',
+    catA: '结构框架',
+    catB: '直线运动',
+    catC: '主轴系统',
+    catD: '四轴转台',
+    catE: '电机 + 驱动 + 电源',
+    catF: '控制器 + 电子部件',
+    catG: '工具 + 配件',
+    a1Name: '6061-T6 铝板', a1Spec: 'P1~P9 + 6个补板，总重量~54kg',
+    a2Name: 'T型槽工作台', a2Spec: '250×250mm，工件固定用',
+    a3Name: '螺栓/螺钉', a3Spec: 'M5~M10 Grade 10.9，内六角混合',
+    a4Name: '定位销', a4Spec: '6mm、8mm — 精密定位',
+    a5Name: '防振调平脚', a5Spec: 'M10，橡胶+钢铁，高度可调',
+    b1Name: 'HGR20 直线导轨', b1Spec: 'X: 500mm ×2，Y: 450mm ×2，Z: 350mm ×2',
+    b2Name: 'HGH20CA 滑块', b2Spec: '25kN 动态负荷，每轴4个滑块',
+    b3Name: 'SFU1605 滚珠丝杆', b3Spec: 'Ø16，5mm 导程，C7。X:400 Y:350 Z:250mm',
+    b4Name: 'BK12 固定轴承', b4Spec: '滚珠丝杆支撑',
+    b5Name: 'BF12 自由轴承', b5Spec: '滚珠丝杆支撑',
+    b6Name: 'DSG16H 螺母座', b6Spec: '滚珠丝杆螺母固定',
+    b7Name: '弹性联轴器 8×10', b7Spec: '电机轴到丝杆轴，弹性缓冲',
+    c1Name: '水冷主轴', c1Spec: '1kW 无刷，ER11，65mm，0~24000 转/分',
+    c2Name: 'VFD 变频器', c2Spec: '1.5kW 华阳，单相 220V → 三相',
+    c3Name: '潜水泵', c3Spec: '80W，冷却液循环',
+    c4Name: '硅胶管 + 软管夹', c4Spec: '内径 8mm，耐热 200°C',
+    c5Name: '冷却液箱', c5Spec: '10~20L，冷却液存储',
+    c6Name: '主轴夹头', c6Spec: '65mm，铝合金 CNC 加工',
+    c7Name: 'ER11 夹头套装', c7Spec: '13 件（1~7mm）+ 螺帽 + 扳手',
+    d1Name: '四轴转台', d1Spec: 'K11-100 三爪卡盘，90:1 蜗轮蜗杆，自锁',
+    d2Name: 'NEMA23 步进电机（A轴）', d2Spec: '3.0Nm，2 相，仅 A 轴',
+    d3Name: '尾座', d3Spec: 'MT2 锥度，65mm 中心高',
+    e1Name: 'NEMA23 步进电机（XYZ）', e1Spec: '3.0Nm，2 相，56mm 长度',
+    e2Name: 'DM556 驱动器', e2Spec: '数字步进驱动器，20~50V，5.6A 峰值',
+    e3Name: 'Mean Well RSP-750-48', e3Spec: '48V 750W 开关电源，主电源',
+    e4Name: 'Mean Well MDR-60-24', e4Spec: '24V 60W 导轨电源，辅助电源',
+    f1Name: 'grblHAL 控制板', f1Spec: 'STM32F446 或 ESP32，4 轴 XYZA',
+    f2Name: '74HCT245 电平转换器', f2Spec: '3.3V → 5V，DM556 光耦驱动',
+    f3Name: 'PWM→0-10V 转换模块', f3Spec: '主轴 RPM 控制，VFD AI1 输入',
+    f4Name: 'NPN 接近传感器（M12）', f4Spec: '限位开关，NC 逻辑，24V',
+    f5Name: 'SSR 40A', f5Spec: '冷却/雾化控制，M7/M8 G 代码',
+    f6Name: '24V 继电器模块', f6Spec: '辅助输出控制',
+    f7Name: '紧急停止按钮', f7Spec: 'NC 触点，硬件接触器耦联',
+    f8Name: '接触器', f8Spec: '24V 线圈，交流主电源断开',
+    f9Name: '接线柱 + 导轨', f9Spec: '控制面板布线整理',
+    f10Name: '拖链', f10Spec: 'X+Y+Z 轴，15×30mm 内径',
+    f11Name: '电缆', f11Spec: '18AWG 屏蔽 10m + 信号线',
+    f12Name: 'GX16 航空连接器', f12Spec: '电机/传感器快速断开',
+    f13Name: '杂项', f13Spec: '铁氧体磁芯、保险丝、主开关等',
+    g1Name: 'CNC 台钳 QKG73', g1Spec: '精密工件夹紧',
+    g2Name: '双刃硬质合金铣刀', g2Spec: 'Ø2、3、4、6mm',
+    g3Name: '球鼻铣刀', g3Spec: 'Ø2、3、4mm — 3D 曲面',
+    g4Name: 'V 形刀片套装', g4Spec: '30° / 60° / 90°',
+    g5Name: '钻头套装', g5Spec: '1~6mm 硬质合金',
+    g6Name: '百分表', g6Spec: '0.01mm + 磁性座 — 跳动测量',
+    g7Name: '寻边器', g7Spec: '机械式，基准点设置',
+    g8Name: '自动刀具测长仪', g8Spec: '刀具长度探测，G38.x',
+    g9Name: '安全眼镜', g9Spec: '切削液/切屑防护',
+    g10Name: '导轨油 + 滚珠丝杆油脂', g10Spec: 'ISO 68 导轨油，锂基油脂',
+    g11Name: 'MQL 雾化系统', g11Spec: '最小量润滑，气+油雾喷',
+    g12Name: '平行规套装', g12Spec: '精密高度匹配，台钳用',
+    totalLabel: 'CNC-M200 总物料成本',
+    totalDesc: '7 个分类 · 51 个项目',
+    totalUsd: '~$2,000 USD',
+    footerSpec: '&larr; CNC-M200 设计书',
+    footerPcb: 'PCB-D300 物料清单 &rarr;'
+  },
+  hi: {
+    pageTitle: 'CNC-M200 भाग सूची — SY-BAEK Engineering',
+    pageDesc: 'CNC-M200 4-अक्ष मिलिंग मशीन — संपूर्ण भाग सूची (BOM)। 7 श्रेणियां, 50+ भाग।',
+    backLink: '&larr; CNC-M200 डिज़ाइन',
+    bomLabel: 'भाग सूची',
+    partsLabel: '50+ भाग',
+    titlePart1: 'CNC-M200',
+    titlePart2: 'भाग सूची',
+    subtitle: '4-अक्ष CNC मिलिंग मशीन — संपूर्ण भाग सूची',
+    description: '7 श्रेणियां · 50+ व्यक्तिगत भाग · विस्तृत विनिर्देश',
+    restrictedTitle: 'प्रतिबंधित अनुभाग',
+    restrictedDesc: 'मूल्य जानकारी गोपनीय है।',
+    unlockBtn: 'अनलॉक',
+    incorrectPw: 'गलत पासवर्ड।',
+    colName: 'भाग का नाम',
+    colSpec: 'विनिर्देश',
+    colQty: 'मात्रा',
+    colUnitPrice: 'यूनिट मूल्य (₹)',
+    colSubtotal: 'उपकुल (₹)',
+    catA: 'संरचनात्मक फ्रेम',
+    catB: 'रैखिक गति',
+    catC: 'स्पिंडल प्रणाली',
+    catD: '4-अक्ष रोटरी',
+    catE: 'मोटर्स + ड्राइवर्स + पावर',
+    catF: 'नियंत्रक + इलेक्ट्रॉनिक्स',
+    catG: 'उपकरण + सहायक',
+    a1Name: '6061-T6 एल्यूमिनियम प्लेट', a1Spec: 'P1~P9 + 6 ब्रेसिंग, ~54kg कुल वजन',
+    a2Name: 'T-स्लॉट टेबल', a2Spec: '250×250mm, वर्कपीस माउंटिंग',
+    a3Name: 'बोल्ट/पेंच', a3Spec: 'M5~M10 ग्रेड 10.9, सॉकेट हेड मिश्रण',
+    a4Name: 'डाउएल पिन', a4Spec: '6mm, 8mm — सटीक संरेखण',
+    a5Name: 'कंपन रोधी समतलन पैर', a5Spec: 'M10, रबर + स्टील, ऊंचाई समायोज्य',
+    b1Name: 'HGR20 रैखिक रेल', b1Spec: 'X: 500mm ×2, Y: 450mm ×2, Z: 350mm ×2',
+    b2Name: 'HGH20CA ब्लॉक', b2Spec: '25kN गतिशील भार, प्रति अक्ष 4 ब्लॉक',
+    b3Name: 'SFU1605 बॉल स्क्रू', b3Spec: 'Ø16, 5mm पिच, C7। X:400 Y:350 Z:250mm',
+    b4Name: 'BK12 स्थिर बेयरिंग', b4Spec: 'बॉल स्क्रू समर्थन',
+    b5Name: 'BF12 मुक्त बेयरिंग', b5Spec: 'बॉल स्क्रू समर्थन',
+    b6Name: 'DSG16H नट आवास', b6Spec: 'बॉल स्क्रू नट माउंटिंग',
+    b7Name: 'स्पाइडर कपलिंग 8×10', b7Spec: 'मोटर शाफ्ट से स्क्रू शाफ्ट, लोचदार नम',
+    c1Name: 'जल-शीतित स्पिंडल', c1Spec: '1kW ब्रशलेस, ER11, 65mm, 0~24,000 RPM',
+    c2Name: 'VFD इन्वर्टर', c2Spec: '1.5kW Huanyang, सिंगल-फेज 220V → 3-फेज',
+    c3Name: 'जलमग्न पंप', c3Spec: '80W, शीतलक परिसंचरण',
+    c4Name: 'सिलिकॉन ट्यूब + होज क्लैम्प', c4Spec: 'आंतरिक व्यास 8mm, ताप प्रतिरोधी 200°C',
+    c5Name: 'शीतलक टैंक', c5Spec: '10~20L, शीतलक भंडारण',
+    c6Name: 'स्पिंडल क्लैम्प', c6Spec: '65mm, एल्यूमिनियम CNC मशीनी',
+    c7Name: 'ER11 कोलेट सेट', c7Spec: '13pc (1~7mm) + नट + रेंच',
+    d1Name: '4-अक्ष रोटरी हेड', d1Spec: 'K11-100 3-jaw चक, 90:1 वर्म गियर, स्व-लॉकिंग',
+    d2Name: 'NEMA23 स्टेपर (A-अक्ष)', d2Spec: '3.0Nm, 2-फेज, केवल A-अक्ष',
+    d3Name: 'टेलस्टॉक', d3Spec: 'MT2 टेपर, 65mm केंद्र ऊंचाई',
+    e1Name: 'NEMA23 स्टेपर (XYZ)', e1Spec: '3.0Nm, 2-फेज, 56mm लंबाई',
+    e2Name: 'DM556 ड्राइवर', e2Spec: 'डिजिटल स्टेप ड्राइवर, 20~50V, 5.6A पीक',
+    e3Name: 'Mean Well RSP-750-48', e3Spec: '48V 750W स्विचिंग PSU, मुख्य पावर',
+    e4Name: 'Mean Well MDR-60-24', e4Spec: '24V 60W DIN-रेल PSU, सहायक शक्ति',
+    f1Name: 'grblHAL बोर्ड', f1Spec: 'STM32F446 या ESP32, 4-अक्ष XYZA',
+    f2Name: '74HCT245 स्तर शिफ्टर', f2Spec: '3.3V → 5V, DM556 ऑप्टोकप्लर ड्राइव',
+    f3Name: 'PWM→0-10V कनवर्टर मॉड्यूल', f3Spec: 'स्पिंडल RPM नियंत्रण, VFD AI1 इनपुट',
+    f4Name: 'NPN निकटता सेंसर (M12)', f4Spec: 'सीमा स्विच, NC तर्क, 24V',
+    f5Name: 'SSR 40A', f5Spec: 'शीतलक/धुंध नियंत्रण, M7/M8 G-कोड',
+    f6Name: '24V रिले मॉड्यूल', f6Spec: 'सहायक आउटपुट नियंत्रण',
+    f7Name: 'आपातकालीन स्टॉप बटन', f7Spec: 'NC संपर्क, हार्डवेयर संपर्ककर्ता युग्मित',
+    f8Name: 'संपर्ककर्ता', f8Spec: '24V कॉइल, AC मुख्य डिस्कनेक्ट',
+    f9Name: 'टर्मिनल ब्लॉक + DIN रेल', f9Spec: 'नियंत्रण पैनल वायरिंग संगठन',
+    f10Name: 'केबल चेन', f10Spec: 'X+Y+Z अक्ष, 15×30mm आंतरिक व्यास',
+    f11Name: 'वायरिंग', f11Spec: '18AWG ढाल 10m + संकेत केबल',
+    f12Name: 'GX16 विमान कनेक्टर', f12Spec: 'मोटर/सेंसर त्वरित-डिस्कनेक्ट',
+    f13Name: 'विविध', f13Spec: 'फेराइट कोर, फ्यूज, मुख्य स्विच, आदि',
+    g1Name: 'CNC वाइस QKG73', g1Spec: 'सटीक वर्कपीस क्लैम्पिंग',
+    g2Name: '2-फ्लूट कार्बाइड एंडमिल', g2Spec: 'Ø2, 3, 4, 6mm',
+    g3Name: 'बॉल नोज एंडमिल', g3Spec: 'Ø2, 3, 4mm — 3D घुमावदार सतहें',
+    g4Name: 'V-बिट सेट', g4Spec: '30° / 60° / 90°',
+    g5Name: 'ड्रिल बिट सेट', g5Spec: '1~6mm कार्बाइड',
+    g6Name: 'डायल संकेतक', g6Spec: '0.01mm + चुंबकीय आधार — रैमिंग',
+    g7Name: 'एज फाइंडर', g7Spec: 'मैकेनिकल, डेटम सेटिंग',
+    g8Name: 'स्वचालित उपकरण सेटर', g8Spec: 'उपकरण लंबाई परीक्षण, G38.x',
+    g9Name: 'सुरक्षा चश्मा', g9Spec: 'काटने वाले द्रव/चिप सुरक्षा',
+    g10Name: 'वे ऑयल + बॉल स्क्रू ग्रीस', g10Spec: 'ISO 68 वे ऑयल, लिथियम ग्रीस',
+    g11Name: 'MQL धुंध प्रणाली', g11Spec: 'न्यूनतम मात्रा में स्नेहन, हवा+तेल धुंध',
+    g12Name: 'समानांतर सेट', g12Spec: 'सटीक ऊंचाई मिलान, वाइस उपयोग',
+    totalLabel: 'CNC-M200 कुल भाग लागत',
+    totalDesc: '7 श्रेणियां · 51 आइटम',
+    totalUsd: '~$2,000 USD',
+    footerSpec: '&larr; CNC-M200 डिज़ाइन',
+    footerPcb: 'PCB-D300 भाग सूची &rarr;'
+  }
+};
+
+// Get current language from URL or localStorage
+function getCurrentLang() {
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get('lang');
+  if (urlLang && T[urlLang]) return urlLang;
+  const saved = localStorage.getItem('cnc_bom_lang');
+  if (saved && T[saved]) return saved;
+  return 'ko';
+}
+
+// Apply language to entire page
+function applyLang(lang) {
+  if (!T[lang]) lang = 'ko';
+  document.documentElement.lang = lang;
+  localStorage.setItem('cnc_bom_lang', lang);
+
+  // Update title and meta
+  document.title = T[lang].pageTitle;
+  document.querySelector('meta[data-i18n="pageDesc"]').setAttribute('content', T[lang].pageDesc);
+
+  // Update all elements with data-i18n
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (T[lang][key]) {
+      if (el.getAttribute('placeholder')) {
+        el.setAttribute('placeholder', T[lang][key]);
+      } else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        el.value = T[lang][key];
+      } else if (el.getAttribute('content') !== null) {
+        el.setAttribute('content', T[lang][key]);
+      } else {
+        el.innerHTML = T[lang][key];
+      }
+    }
+  });
+
+  // Update active language button
+  document.querySelectorAll('.lang-link').forEach(link => {
+    if (link.getAttribute('data-lang') === lang) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+}
+
+// Language switch event listeners
+document.querySelectorAll('.lang-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const lang = this.getAttribute('data-lang');
+    applyLang(lang);
+  });
+});
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+  applyLang(getCurrentLang());
+});
+
+// Unlock function
 function unlock(){var p=document.getElementById('lock-pw');if(p.value==='seung'){document.querySelectorAll('[data-locked]').forEach(function(el){el.style.display='';});document.getElementById('lock-gate').style.display='none';}else{document.getElementById('lock-err').style.display='block';p.value='';p.focus();}}
 document.getElementById('lock-pw').addEventListener('keydown',function(e){if(e.key==='Enter')unlock();});
 </script>

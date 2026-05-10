@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" id="htmlLang">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CNC-M200: 4-Axis Milling Machine — SY-BAEK Engineering</title>
-<meta name="description" content="CNC-M200 4-Axis Milling Machine. 알루미늄 정밀가공을 위한 고정 컬럼 박스 구조. grblHAL 4축 제어. 전체 설계 제안서.">
-<meta property="og:title" content="CNC-M200: 4-Axis Milling Machine — SY-BAEK Engineering">
-<meta property="og:description" content="4-Axis CNC Mill for aluminum precision machining. Fixed column box frame, grblHAL 4-axis, 1kW water-cooled spindle. Full engineering proposal with BOM.">
+<title data-i18n-key="pageTitle">CNC-M200: 4-Axis Milling Machine — SY-BAEK Engineering</title>
+<meta name="description" id="metaDesc" content="CNC-M200 4-Axis Milling Machine. 알루미늄 정밀가공을 위한 고정 컬럼 박스 구조. grblHAL 4축 제어. 전체 설계 제안서.">
+<meta property="og:title" id="ogTitle" content="CNC-M200: 4-Axis Milling Machine — SY-BAEK Engineering">
+<meta property="og:description" id="ogDesc" content="4-Axis CNC Mill for aluminum precision machining. Fixed column box frame, grblHAL 4-axis, 1kW water-cooled spindle. Full engineering proposal with BOM.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,6 +123,27 @@ strong { color: var(--text-heading); font-weight: 700; }
 .footer { padding: 60px 24px 40px; text-align: center; color: var(--text-secondary); font-size: 0.85rem; }
 .footer a { color: var(--accent-blue); }
 .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border-light), transparent); margin: 60px 0; }
+.step-num { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; font-size:0.8rem; font-weight:800; margin-bottom:8px; }
+.cat { margin:28px 0 8px; padding:12px 18px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); display:flex; align-items:center; gap:12px; }
+.cat-id { width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:800; }
+.cat-name { font-size:0.95rem; font-weight:700; color:var(--text-heading); flex:1; }
+.cat-cnt { font-size:0.78rem; color:var(--text-secondary); }
+.data-table .name { font-weight:600; color:var(--text-heading); font-size:0.85rem; }
+.data-table .spec { color:var(--text-secondary); font-size:0.78rem; }
+.data-table .vendor a { color:var(--accent-green); font-weight:600; }
+.data-table .vendor .alt { color:var(--text-secondary); font-size:0.72rem; display:block; margin-top:2px; }
+.data-table .cad a { color:var(--accent-orange); font-weight:600; }
+.data-table .cad .src { color:var(--text-secondary); font-size:0.7rem; }
+.cad-dl { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; margin:24px 0; }
+.cad-dl a { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px 16px; display:flex; gap:12px; align-items:center; transition:all var(--transition); text-decoration:none; color:inherit; }
+.cad-dl a:hover { border-color:var(--accent-orange); background:var(--bg-card-hover); text-decoration:none; }
+.cad-dl .ci { width:36px; height:36px; border-radius:8px; background:rgba(240,136,62,0.12); color:var(--accent-orange); display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:800; flex-shrink:0; }
+.cad-dl .cn { font-size:0.85rem; font-weight:700; color:var(--text-heading); }
+.cad-dl .cs { font-size:0.75rem; color:var(--text-secondary); }
+.lang-switcher { position: fixed; top: 20px; right: 24px; display: flex; gap: 8px; z-index: 1000; background: rgba(13, 17, 23, 0.95); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); }
+.lang-btn { padding: 6px 12px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-secondary); border-radius: 6px; cursor: pointer; font-size: 0.75rem; font-weight: 600; transition: all 0.2s ease; }
+.lang-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+.lang-btn.active { background: var(--accent-blue); color: #0d1117; border-color: var(--accent-blue); }
 @media (max-width: 768px) {
   h1 { font-size: 2rem; }
   h2 { font-size: 1.5rem; }
@@ -136,10 +157,752 @@ strong { color: var(--text-heading); font-weight: 700; }
   .product-header h2 { font-size: 1.6rem; }
   .cost-big { font-size: 2.2rem; }
   .diagram-box { font-size: 11px; padding: 20px; }
+  .lang-switcher { top: 12px; right: 12px; padding: 8px 12px; gap: 6px; }
+  .lang-btn { padding: 5px 10px; font-size: 0.7rem; }
 }
 </style>
 </head>
 <body>
+
+<div class="lang-switcher">
+  <button class="lang-btn active" data-lang="ko">KO</button>
+  <button class="lang-btn" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="zh">中</button>
+  <button class="lang-btn" data-lang="hi">HI</button>
+</div>
+
+<script>
+const T = {
+  ko: {
+    pageTitle: "CNC-M200: 4축 밀링 머신 — SY-BAEK 엔지니어링",
+    metaDesc: "CNC-M200 4축 밀링 머신. 알루미늄 정밀가공을 위한 고정 컬럼 박스 구조. grblHAL 4축 제어. 전체 설계 제안서.",
+    ogTitle: "CNC-M200: 4축 밀링 머신 — SY-BAEK 엔지니어링",
+    ogDesc: "4축 CNC 밀링머신. 알루미늄 정밀가공용 고정 컬럼 박스 프레임, grblHAL 4축, 1kW 수냉 스핀들. 완전 설계 및 BOM.",
+    backLink: "← sy-baek.shop",
+    engineeringProposal: "기술 제안서",
+    cncMilling: "CNC 밀링",
+    spec: "사양",
+    fourAxisMilling: "4축 밀링 머신",
+    aluminumPrecision: "알루미늄 정밀가공을 위한 고정 컬럼 박스 프레임 구조.",
+    plateAssembly: "6061-T6 플레이트 볼트 조립.",
+    grblHAL4Axis: "grblHAL 4축 동시 보간. 1kW 수냉 스핀들.",
+    grblHAL4AxisBadge: "grblHAL 4축",
+    spindle1kw: "1kW 스핀들",
+    aluminumMachining: "알루미늄 가공",
+    fusion360CNCjs: "Fusion 360 + CNCjs",
+    tableOfContents: "목차",
+    specifications: "사양 총괄",
+    frameDesign: "프레임 구조 설계",
+    linearMotion: "리니어 모션 시스템",
+    spindleSystem: "스핀들 시스템",
+    fourthAxis: "4축 로터리 시스템",
+    controller: "컨트롤러 + 전자부",
+    software: "소프트웨어 스택",
+    assembly: "조립 순서",
+    procurement: "부품 구매 + 3D CAD",
+    bom: "BOM + 원가",
+    budget: "예산 총괄",
+    roadmap: "개발 로드맵",
+    workArea: "작업 영역 (XYZ)",
+    workAreaValue: "200 × 200 × 100mm",
+    fourthAxisRotation: "4축 (A)",
+    fourthAxisRotationValue: "360° 연속 회전",
+    spindle: "스핀들",
+    spindleValue: "1kW 수냉 ER11",
+    rpm: "RPM",
+    rpmValue: "0 ~ 24,000",
+    linearRails: "리니어 레일",
+    linearRailsValue: "HGR20 × 6",
+    ballScrew: "볼스크류",
+    ballScrewValue: "SFU1605 (16mm, 5mm 리드)",
+    motor: "모터",
+    motorValue: "NEMA23 3.0Nm × 4",
+    driver: "드라이버",
+    driverValue: "DM556 × 4",
+    controllerLabel: "컨트롤러",
+    controllerValue: "grblHAL (STM32F446)",
+    resolution: "해상도",
+    resolutionValue: "0.00156mm (1.56µm)",
+    frame: "프레임",
+    frameValue: "6061-T6, 20~25mm 플레이트",
+    totalWeight: "총 중량",
+    totalWeightValue: "~76 kg",
+    designPrinciple: "설계 원칙:",
+    designPrincipleText: "무게 = 강성 = 정밀도. 76kg 목표 중량은 Sieg X2(73kg)와 동급. 모든 직각 접합부에 거셋 삼각 보강. 최대 비지지 스팬 200mm 제한.",
+    plateSpec: "플레이트 명세",
+    no: "번호",
+    name: "명칭",
+    dimension: "치수 (W×H×T)",
+    material: "재질",
+    weight: "중량",
+    basePlate: "베이스 플레이트",
+    columnBack: "컬럼 뒷판",
+    columnLeftRight: "컬럼 좌/우판 (×2)",
+    columnTopCap: "컬럼 상판 캡",
+    zAxisCarriage: "Z축 캐리지",
+    spindleMount: "스핀들 마운트",
+    yAxisSaddle: "Y축 새들",
+    xAxisTable: "X축 테이블",
+    tSlotSubplate: "T-슬롯 서브플레이트",
+    gussetReinforcement: "거셋 보강판 (×6)",
+    plateTotal: "플레이트 합계",
+    structureDiagram: "구조 다이어그램",
+    rigidityVerification: "강성 검증",
+    columnDeflection: "컬럼 변위 검증",
+    lateralForce: "100N 횡력 @ 300mm 지점",
+    boxSectionI: "박스 단면 I = 215,653,333 mm⁴",
+    columnDeflectionValue: "0.06 µm",
+    columnMargin: "허용치 10µm 대비 167배 여유",
+    baseDeflection: "베이스 변위 검증",
+    distributedLoad: "245N (25kg) 분포하중, 200mm 스팬",
+    plateI: "25mm 플레이트 I = 520,833 mm⁴",
+    baseDeflectionValue: "0.7 µm",
+    baseMargin: "허용치 10µm 대비 14배 여유",
+    linearMotionDesc: "HGR20 리니어 레일 + SFU1605 볼스크류. 블록당 25kN 동적 하중 — 알루미늄 가공에 충분한 강성.",
+    axis: "축",
+    rail: "레일",
+    length: "길이",
+    quantity: "수량",
+    block: "블록",
+    railSpacing: "레일 간격",
+    ballScrewLabel: "볼스크류",
+    bearing: "베어링",
+    xAxis: "X",
+    yAxis: "Y",
+    zAxis: "Z",
+    resolution2: "해상도:",
+    resolutionCalc: "(200step × 16µstep) / 5mm = 640 steps/mm = 1.56µm/step. 알루미늄 일반 공차 ±0.05mm 대비 32배 정밀.",
+    spindleSystemDesc: "1kW 수냉 브러시리스 스핀들. 소형 알루미늄 부품(손바닥 이하)에 최적화된 출력.",
+    power: "출력",
+    powerValue: "1kW (연속)",
+    rpmRange: "RPM 범위",
+    rpmRangeValue: "3,000 ~ 24,000",
+    diameter: "직경",
+    diameterValue: "65mm",
+    collet: "콜렛",
+    colletValue: "ER11 (max ∅7mm)",
+    cooling: "냉각",
+    coolingValue: "수냉 (펌프 + 물통)",
+    vfd: "VFD",
+    vfdValue: "1.5kW (150% 여유)",
+    machiningCapability: "소재별 가공 능력",
+    depthOfCut: "절입 깊이",
+    endMill: "엔드밀",
+    feedRate: "이송속도",
+    evaluation: "평가",
+    aluminum: "알루미늄 6061",
+    aluminumDepth: "1~3mm",
+    aluminumMill: "∅6 2날",
+    aluminumFeed: "500~1,500 mm/min",
+    aluminumEval: "쾌적",
+    brass: "황동",
+    brassDepth: "1~2mm",
+    brassMill: "∅6 2날",
+    brassFeed: "300~800 mm/min",
+    brassEval: "양호",
+    plastic: "PVC / ABS / 아크릴",
+    plasticDepth: "2~5mm",
+    plasticMill: "∅4 1날",
+    plasticFeed: "1,000~3,000 mm/min",
+    plasticEval: "여유",
+    steel: "연강 (SS400)",
+    steelDepth: "0.3~1mm",
+    steelMill: "∅4 4날",
+    steelFeed: "200~500 mm/min",
+    steelEval: "가능 (느림)",
+    pcb: "PCB (FR4)",
+    pcbDepth: "관통",
+    pcbMill: "V-bit",
+    pcbFeed: "특수",
+    pcbEval: "여유",
+    rotarySystemDesc: "K11-100 3jaw 척 + 90:1 웜기어. 원통 내/외경 가공, 다면 인덱싱, 샤프트 커플링 제작.",
+    chuck: "척",
+    chuckValue: "K11-100 3jaw (자동센터링)",
+    reductionRatio: "감속비",
+    reductionRatioValue: "90:1 (웜기어, 셀프록킹)",
+    motorRotary: "모터",
+    motorRotaryValue: "NEMA23 3.0Nm",
+    resolutionRotary: "해상도",
+    resolutionRotaryValue: "800 steps/deg (0.00125°)",
+    centerHeight: "심압대",
+    centerHeightValue: "MT2 테이퍼, 65mm 중심높이",
+    maxRotationSpeed: "최대 회전속도",
+    maxRotationSpeedValue: "10 RPM",
+    shaftCouplingExample: "활용 예시: 샤프트 커플링 가공",
+    couplingDiagram: "예: ∅8 샤프트 ↔ ∅12 샤프트 연결 커플링\n\n1. ∅20 알루미늄 원봉 → A축 척에 장착\n2. 한쪽: ∅8 보어 (내경 밀링)    [스핀들]\n3. 반대쪽: ∅12 보어              ↓\n4. A축 90° 회전 → 세트스크류 홀   ========○========\n5. 외경 절삭: 원하는 외경으로 가공        [척]      [심압대]",
+    electronicsDesc: "grblHAL on STM32F446. 4축 동시 보간. DM556 × 4 외부 드라이버. 48V/24V/5V 3단 전원 구성.",
+    systemBlockDiagram: "시스템 블록도",
+    pinAssignment: "핀 할당표",
+    function: "기능",
+    pin: "핀",
+    connection: "연결",
+    note: "비고",
+    levelShifterRequired: "레벨 시프터 필수:",
+    levelShifterText: "STM32 (3.3V) → 74HCT245 → DM556 (5V 옵토커플러). 3.3V 직결 시 구동 전류 부족으로 신호 불안정.",
+    dm556Settings: "DM556 DIP 스위치 설정",
+    current: "전류 (피크)",
+    sw1: "SW1",
+    sw2: "SW2",
+    sw3: "SW3",
+    microstep: "마이크로스텝",
+    stepsPerRev: "Steps/Rev",
+  },
+  en: {
+    pageTitle: "CNC-M200: 4-Axis Milling Machine — SY-BAEK Engineering",
+    metaDesc: "CNC-M200 4-Axis Milling Machine. Fixed column box frame for aluminum precision machining. grblHAL 4-axis control. Complete engineering proposal.",
+    ogTitle: "CNC-M200: 4-Axis Milling Machine — SY-BAEK Engineering",
+    ogDesc: "4-Axis CNC milling machine. Fixed column box frame for aluminum precision machining, grblHAL 4-axis, 1kW water-cooled spindle. Complete design and BOM.",
+    backLink: "← sy-baek.shop",
+    engineeringProposal: "ENGINEERING PROPOSAL",
+    cncMilling: "CNC MILLING",
+    spec: "2026-04",
+    fourAxisMilling: "4-Axis Milling Machine",
+    aluminumPrecision: "Fixed column box frame structure for aluminum precision machining.",
+    plateAssembly: "6061-T6 aluminum plate bolt assembly.",
+    grblHAL4Axis: "grblHAL 4-axis simultaneous interpolation. 1kW water-cooled spindle.",
+    grblHAL4AxisBadge: "grblHAL 4-Axis",
+    spindle1kw: "1kW Spindle",
+    aluminumMachining: "Aluminum Machining",
+    fusion360CNCjs: "Fusion 360 + CNCjs",
+    tableOfContents: "TABLE OF CONTENTS",
+    specifications: "Specifications Overview",
+    frameDesign: "Frame Design",
+    linearMotion: "Linear Motion System",
+    spindleSystem: "Spindle System",
+    fourthAxis: "4th Axis Rotary System",
+    controller: "Controller + Electronics",
+    software: "Software Stack",
+    assembly: "Assembly Guide",
+    procurement: "Procurement + 3D CAD",
+    bom: "BOM + Costing",
+    budget: "Budget Summary",
+    roadmap: "Development Roadmap",
+    workArea: "Work Area (XYZ)",
+    workAreaValue: "200 × 200 × 100mm",
+    fourthAxisRotation: "4th Axis (A)",
+    fourthAxisRotationValue: "360° continuous rotation",
+    spindle: "Spindle",
+    spindleValue: "1kW water-cooled ER11",
+    rpm: "RPM",
+    rpmValue: "0 ~ 24,000",
+    linearRails: "Linear Rails",
+    linearRailsValue: "HGR20 × 6",
+    ballScrew: "Ball Screw",
+    ballScrewValue: "SFU1605 (16mm, 5mm pitch)",
+    motor: "Motor",
+    motorValue: "NEMA23 3.0Nm × 4",
+    driver: "Driver",
+    driverValue: "DM556 × 4",
+    controllerLabel: "Controller",
+    controllerValue: "grblHAL (STM32F446)",
+    resolution: "Resolution",
+    resolutionValue: "0.00156mm (1.56µm)",
+    frame: "Frame",
+    frameValue: "6061-T6, 20~25mm plate",
+    totalWeight: "Total Weight",
+    totalWeightValue: "~76 kg",
+    designPrinciple: "Design Principle:",
+    designPrincipleText: "Weight = Rigidity = Precision. 76kg target weight matches Sieg X2 (73kg). All right-angle joints reinforced with gusset triangles. Maximum unsupported span limited to 200mm.",
+    plateSpec: "Plate Specifications",
+    no: "No.",
+    name: "Name",
+    dimension: "Dimension (W×H×T)",
+    material: "Material",
+    weight: "Weight",
+    basePlate: "Base Plate",
+    columnBack: "Column Back",
+    columnLeftRight: "Column Left/Right Plate (×2)",
+    columnTopCap: "Column Top Cap",
+    zAxisCarriage: "Z-Axis Carriage",
+    spindleMount: "Spindle Mount",
+    yAxisSaddle: "Y-Axis Saddle",
+    xAxisTable: "X-Axis Table",
+    tSlotSubplate: "T-Slot Subplate",
+    gussetReinforcement: "Gusset Reinforcement (×6)",
+    plateTotal: "Plate Total",
+    structureDiagram: "Structure Diagram",
+    rigidityVerification: "Rigidity Verification",
+    columnDeflection: "Column Deflection Verification",
+    lateralForce: "100N lateral force @ 300mm point",
+    boxSectionI: "Box section I = 215,653,333 mm⁴",
+    columnDeflectionValue: "0.06 µm",
+    columnMargin: "167× margin vs 10µm allowance",
+    baseDeflection: "Base Deflection Verification",
+    distributedLoad: "245N (25kg) distributed load, 200mm span",
+    plateI: "25mm plate I = 520,833 mm⁴",
+    baseDeflectionValue: "0.7 µm",
+    baseMargin: "14× margin vs 10µm allowance",
+    linearMotionDesc: "HGR20 linear rails + SFU1605 ball screws. 25kN dynamic load per block — sufficient rigidity for aluminum machining.",
+    axis: "Axis",
+    rail: "Rail",
+    length: "Length",
+    quantity: "Qty",
+    block: "Block",
+    railSpacing: "Rail Spacing",
+    ballScrewLabel: "Ball Screw",
+    bearing: "Bearing",
+    xAxis: "X",
+    yAxis: "Y",
+    zAxis: "Z",
+    resolution2: "Resolution:",
+    resolutionCalc: "(200step × 16µstep) / 5mm = 640 steps/mm = 1.56µm/step. 32× finer than aluminum general tolerance ±0.05mm.",
+    spindleSystemDesc: "1kW water-cooled brushless spindle. Optimized for small aluminum parts (palm-sized or smaller).",
+    power: "Power",
+    powerValue: "1kW (continuous)",
+    rpmRange: "RPM Range",
+    rpmRangeValue: "3,000 ~ 24,000",
+    diameter: "Diameter",
+    diameterValue: "65mm",
+    collet: "Collet",
+    colletValue: "ER11 (max ∅7mm)",
+    cooling: "Cooling",
+    coolingValue: "Water-cooled (pump + reservoir)",
+    vfd: "VFD",
+    vfdValue: "1.5kW (150% margin)",
+    machiningCapability: "Machining Capability by Material",
+    depthOfCut: "Depth of Cut",
+    endMill: "End Mill",
+    feedRate: "Feed Rate",
+    evaluation: "Assessment",
+    aluminum: "Aluminum 6061",
+    aluminumDepth: "1~3mm",
+    aluminumMill: "∅6 2-flute",
+    aluminumFeed: "500~1,500 mm/min",
+    aluminumEval: "Excellent",
+    brass: "Brass",
+    brassDepth: "1~2mm",
+    brassMill: "∅6 2-flute",
+    brassFeed: "300~800 mm/min",
+    brassEval: "Good",
+    plastic: "PVC / ABS / Acrylic",
+    plasticDepth: "2~5mm",
+    plasticMill: "∅4 1-flute",
+    plasticFeed: "1,000~3,000 mm/min",
+    plasticEval: "Ample",
+    steel: "Mild Steel (SS400)",
+    steelDepth: "0.3~1mm",
+    steelMill: "∅4 4-flute",
+    steelFeed: "200~500 mm/min",
+    steelEval: "Possible (slow)",
+    pcb: "PCB (FR4)",
+    pcbDepth: "Through",
+    pcbMill: "V-bit",
+    pcbFeed: "Special",
+    pcbEval: "Ample",
+    rotarySystemDesc: "K11-100 3-jaw chuck + 90:1 worm gear. For internal/external turning, multi-face indexing, shaft coupling fabrication.",
+    chuck: "Chuck",
+    chuckValue: "K11-100 3-jaw (auto-centering)",
+    reductionRatio: "Reduction Ratio",
+    reductionRatioValue: "90:1 (worm gear, self-locking)",
+    motorRotary: "Motor",
+    motorRotaryValue: "NEMA23 3.0Nm",
+    resolutionRotary: "Resolution",
+    resolutionRotaryValue: "800 steps/deg (0.00125°)",
+    centerHeight: "Center Height",
+    centerHeightValue: "MT2 taper, 65mm center height",
+    maxRotationSpeed: "Max Rotation Speed",
+    maxRotationSpeedValue: "10 RPM",
+    shaftCouplingExample: "Example: Shaft Coupling Fabrication",
+    couplingDiagram: "Example: ∅8 shaft ↔ ∅12 shaft coupling\n\n1. ∅20 aluminum rod → mount on A-axis chuck\n2. One end: ∅8 bore (internal milling)    [Spindle]\n3. Other end: ∅12 bore                   ↓\n4. Rotate A-axis 90° → set screw hole   ========○========\n5. External cutting: machine to desired OD       [Chuck]      [Tail]\n                                           [Stock]",
+    electronicsDesc: "grblHAL on STM32F446. 4-axis simultaneous interpolation. 4× DM556 external drivers. 48V/24V/5V 3-stage power architecture.",
+    systemBlockDiagram: "System Block Diagram",
+    pinAssignment: "Pin Assignment Table",
+    function: "Function",
+    pin: "Pin",
+    connection: "Connection",
+    note: "Note",
+    levelShifterRequired: "Level Shifter Required:",
+    levelShifterText: "STM32 (3.3V) → 74HCT245 → DM556 (5V optocoupler). Direct 3.3V connection causes insufficient drive current and signal instability.",
+    dm556Settings: "DM556 DIP Switch Settings",
+    current: "Current (Peak)",
+    sw1: "SW1",
+    sw2: "SW2",
+    sw3: "SW3",
+    microstep: "Microstep",
+    stepsPerRev: "Steps/Rev",
+  },
+  zh: {
+    pageTitle: "CNC-M200: 4轴铣床 — SY-BAEK 工程",
+    metaDesc: "CNC-M200 4轴铣床。固定立柱箱体结构，用于铝合金精密加工。grblHAL 4轴控制。完整工程设计方案。",
+    ogTitle: "CNC-M200: 4轴铣床 — SY-BAEK 工程",
+    ogDesc: "4轴CNC铣床。固定立柱箱体框架，用于铝合金精密加工，grblHAL 4轴，1kW水冷主轴。完整设计和物料清单。",
+    backLink: "← sy-baek.shop",
+    engineeringProposal: "工程设计方案",
+    cncMilling: "CNC铣削",
+    spec: "2026-04",
+    fourAxisMilling: "4轴铣床",
+    aluminumPrecision: "用于铝合金精密加工的固定立柱箱体框架结构。",
+    plateAssembly: "6061-T6铝板螺栓组装。",
+    grblHAL4Axis: "grblHAL 4轴同时插补。1kW水冷主轴。",
+    grblHAL4AxisBadge: "grblHAL 4轴",
+    spindle1kw: "1kW主轴",
+    aluminumMachining: "铝合金加工",
+    fusion360CNCjs: "Fusion 360 + CNCjs",
+    tableOfContents: "目录",
+    specifications: "规格概览",
+    frameDesign: "框架设计",
+    linearMotion: "直线运动系统",
+    spindleSystem: "主轴系统",
+    fourthAxis: "第4轴旋转系统",
+    controller: "控制器+电子部件",
+    software: "软件堆栈",
+    assembly: "装配指南",
+    procurement: "采购+3D CAD",
+    bom: "物料清单+成本",
+    budget: "预算总结",
+    roadmap: "开发路线图",
+    workArea: "工作区域 (XYZ)",
+    workAreaValue: "200 × 200 × 100mm",
+    fourthAxisRotation: "第4轴 (A)",
+    fourthAxisRotationValue: "360°连续旋转",
+    spindle: "主轴",
+    spindleValue: "1kW水冷ER11",
+    rpm: "转速",
+    rpmValue: "0 ~ 24,000",
+    linearRails: "直线导轨",
+    linearRailsValue: "HGR20 × 6",
+    ballScrew: "滚珠丝杆",
+    ballScrewValue: "SFU1605 (16mm, 5mm导程)",
+    motor: "电机",
+    motorValue: "NEMA23 3.0Nm × 4",
+    driver: "驱动器",
+    driverValue: "DM556 × 4",
+    controllerLabel: "控制器",
+    controllerValue: "grblHAL (STM32F446)",
+    resolution: "分辨率",
+    resolutionValue: "0.00156mm (1.56µm)",
+    frame: "框架",
+    frameValue: "6061-T6, 20~25mm板材",
+    totalWeight: "总重量",
+    totalWeightValue: "~76 kg",
+    designPrinciple: "设计原则:",
+    designPrincipleText: "重量=刚性=精度。76kg目标重量与Sieg X2(73kg)相当。所有直角接头用三角托板加强。最大无支撑跨度限制为200mm。",
+    plateSpec: "板材规格",
+    no: "编号",
+    name: "名称",
+    dimension: "尺寸 (W×H×T)",
+    material: "材料",
+    weight: "重量",
+    basePlate: "底板",
+    columnBack: "立柱背板",
+    columnLeftRight: "立柱左/右板 (×2)",
+    columnTopCap: "立柱顶盖",
+    zAxisCarriage: "Z轴滑架",
+    spindleMount: "主轴安装座",
+    yAxisSaddle: "Y轴鞍座",
+    xAxisTable: "X轴工作台",
+    tSlotSubplate: "T型槽副板",
+    gussetReinforcement: "三角托板 (×6)",
+    plateTotal: "板材合计",
+    structureDiagram: "结构图",
+    rigidityVerification: "刚性验证",
+    columnDeflection: "立柱挠度验证",
+    lateralForce: "100N横向力 @ 300mm位置",
+    boxSectionI: "矩形截面I = 215,653,333 mm⁴",
+    columnDeflectionValue: "0.06 µm",
+    columnMargin: "相对10µm允差167倍裕度",
+    baseDeflection: "底板挠度验证",
+    distributedLoad: "245N (25kg)分布载荷, 200mm跨度",
+    plateI: "25mm板材I = 520,833 mm⁴",
+    baseDeflectionValue: "0.7 µm",
+    baseMargin: "相对10µm允差14倍裕度",
+    linearMotionDesc: "HGR20直线导轨 + SFU1605滚珠丝杆。每个滑块25kN动负载——足够的刚性用于铝合金加工。",
+    axis: "轴",
+    rail: "导轨",
+    length: "长度",
+    quantity: "数量",
+    block: "滑块",
+    railSpacing: "导轨间距",
+    ballScrewLabel: "滚珠丝杆",
+    bearing: "轴承",
+    xAxis: "X",
+    yAxis: "Y",
+    zAxis: "Z",
+    resolution2: "分辨率:",
+    resolutionCalc: "(200步 × 16µ步) / 5mm = 640 steps/mm = 1.56µm/步。比铝合金一般公差±0.05mm精细32倍。",
+    spindleSystemDesc: "1kW水冷无刷主轴。针对小型铝合金零件(手掌大小或更小)优化。",
+    power: "功率",
+    powerValue: "1kW (连续)",
+    rpmRange: "转速范围",
+    rpmRangeValue: "3,000 ~ 24,000",
+    diameter: "直径",
+    diameterValue: "65mm",
+    collet: "夹头",
+    colletValue: "ER11 (最大∅7mm)",
+    cooling: "冷却",
+    coolingValue: "水冷 (泵+水箱)",
+    vfd: "VFD",
+    vfdValue: "1.5kW (150%裕度)",
+    machiningCapability: "材料加工能力",
+    depthOfCut: "切深",
+    endMill: "立铣刀",
+    feedRate: "进给速度",
+    evaluation: "评价",
+    aluminum: "铝6061",
+    aluminumDepth: "1~3mm",
+    aluminumMill: "∅6 2刃",
+    aluminumFeed: "500~1,500 mm/分",
+    aluminumEval: "优秀",
+    brass: "黄铜",
+    brassDepth: "1~2mm",
+    brassMill: "∅6 2刃",
+    brassFeed: "300~800 mm/分",
+    brassEval: "良好",
+    plastic: "PVC / ABS / 丙烯酸",
+    plasticDepth: "2~5mm",
+    plasticMill: "∅4 1刃",
+    plasticFeed: "1,000~3,000 mm/分",
+    plasticEval: "充足",
+    steel: "软钢 (SS400)",
+    steelDepth: "0.3~1mm",
+    steelMill: "∅4 4刃",
+    steelFeed: "200~500 mm/分",
+    steelEval: "可行 (慢)",
+    pcb: "PCB (FR4)",
+    pcbDepth: "穿透",
+    pcbMill: "V形刀",
+    pcbFeed: "特殊",
+    pcbEval: "充足",
+    rotarySystemDesc: "K11-100 3爪卡盘 + 90:1蜗轮。用于圆筒内/外径加工、多面分度、轴联轴器制造。",
+    chuck: "卡盘",
+    chuckValue: "K11-100 3爪 (自动定心)",
+    reductionRatio: "减速比",
+    reductionRatioValue: "90:1 (蜗轮, 自锁)",
+    motorRotary: "电机",
+    motorRotaryValue: "NEMA23 3.0Nm",
+    resolutionRotary: "分辨率",
+    resolutionRotaryValue: "800 steps/度 (0.00125°)",
+    centerHeight: "尖顶高度",
+    centerHeightValue: "MT2锥体, 65mm尖顶高",
+    maxRotationSpeed: "最大转速",
+    maxRotationSpeedValue: "10 RPM",
+    shaftCouplingExample: "示例: 轴联轴器加工",
+    couplingDiagram: "示例: ∅8轴 ↔ ∅12轴联轴器\n\n1. ∅20铝棒 → 装在A轴卡盘上\n2. 一端: ∅8孔 (内孔铣削)    [主轴]\n3. 另一端: ∅12孔              ↓\n4. A轴旋转90° → 固定螺钉孔   ========○========\n5. 外径切削: 加工到所需外径        [卡盘]      [尖顶]",
+    electronicsDesc: "grblHAL on STM32F446。4轴同时插补。4×DM556外部驱动器。48V/24V/5V 3级电源架构。",
+    systemBlockDiagram: "系统框图",
+    pinAssignment: "引脚分配表",
+    function: "功能",
+    pin: "引脚",
+    connection: "连接",
+    note: "备注",
+    levelShifterRequired: "级联转移必需:",
+    levelShifterText: "STM32 (3.3V) → 74HCT245 → DM556 (5V光隔)。直接3.3V连接会导致驱动电流不足和信号不稳定。",
+    dm556Settings: "DM556 DIP开关设置",
+    current: "电流 (峰值)",
+    sw1: "SW1",
+    sw2: "SW2",
+    sw3: "SW3",
+    microstep: "细分",
+    stepsPerRev: "步数/转",
+  },
+  hi: {
+    pageTitle: "CNC-M200: 4-अक्ष मिलिंग मशीन — SY-BAEK इंजीनियरिंग",
+    metaDesc: "CNC-M200 4-अक्ष मिलिंग मशीन। एल्यूमीनियम सटीक मशीनिंग के लिए फिक्स्ड कॉलम बॉक्स फ्रेम। grblHAL 4-अक्ष नियंत्रण। पूर्ण इंजीनियरिंग डिज़ाइन।",
+    ogTitle: "CNC-M200: 4-अक्ष मिलिंग मशीन — SY-BAEK इंजीनियरिंग",
+    ogDesc: "4-अक्ष CNC मिलिंग मशीन। एल्यूमीनियम सटीक मशीनिंग के लिए फिक्स्ड कॉलम बॉक्स फ्रेम, grblHAL 4-अक्ष, 1kW जल-शीतल स्पिंडल। पूर्ण डिज़ाइन और BOM।",
+    backLink: "← sy-baek.shop",
+    engineeringProposal: "इंजीनियरिंग प्रस्ताव",
+    cncMilling: "CNC मिलिंग",
+    spec: "2026-04",
+    fourAxisMilling: "4-अक्ष मिलिंग मशीन",
+    aluminumPrecision: "एल्यूमीनियम सटीक मशीनिंग के लिए फिक्स्ड कॉलम बॉक्स फ्रेम संरचना।",
+    plateAssembly: "6061-T6 एल्यूमीनियम प्लेट बोल्ट असेंबली।",
+    grblHAL4Axis: "grblHAL 4-अक्ष समवर्ती इंटरपोलेशन। 1kW जल-शीतल स्पिंडल।",
+    grblHAL4AxisBadge: "grblHAL 4-अक्ष",
+    spindle1kw: "1kW स्पिंडल",
+    aluminumMachining: "एल्यूमीनियम मशीनिंग",
+    fusion360CNCjs: "Fusion 360 + CNCjs",
+    tableOfContents: "विषय सूची",
+    specifications: "विशेषताएं अवलोकन",
+    frameDesign: "फ्रेम डिज़ाइन",
+    linearMotion: "रैखिक गति प्रणाली",
+    spindleSystem: "स्पिंडल सिस्टम",
+    fourthAxis: "4th अक्ष घूर्णनशील प्रणाली",
+    controller: "नियंत्रक + इलेक्ट्रॉनिक्स",
+    software: "सॉफ्टवेयर स्टैक",
+    assembly: "असेंबली गाइड",
+    procurement: "खरीद + 3D CAD",
+    bom: "BOM + लागत",
+    budget: "बजट सारांश",
+    roadmap: "विकास रोडमैप",
+    workArea: "कार्य क्षेत्र (XYZ)",
+    workAreaValue: "200 × 200 × 100mm",
+    fourthAxisRotation: "4th अक्ष (A)",
+    fourthAxisRotationValue: "360° निरंतर घूर्णन",
+    spindle: "स्पिंडल",
+    spindleValue: "1kW जल-शीतल ER11",
+    rpm: "RPM",
+    rpmValue: "0 ~ 24,000",
+    linearRails: "रैखिक रेल",
+    linearRailsValue: "HGR20 × 6",
+    ballScrew: "बॉल स्क्रू",
+    ballScrewValue: "SFU1605 (16mm, 5mm पिच)",
+    motor: "मोटर",
+    motorValue: "NEMA23 3.0Nm × 4",
+    driver: "ड्राइवर",
+    driverValue: "DM556 × 4",
+    controllerLabel: "नियंत्रक",
+    controllerValue: "grblHAL (STM32F446)",
+    resolution: "रिज़ॉल्यूशन",
+    resolutionValue: "0.00156mm (1.56µm)",
+    frame: "फ्रेम",
+    frameValue: "6061-T6, 20~25mm प्लेट",
+    totalWeight: "कुल वजन",
+    totalWeightValue: "~76 kg",
+    designPrinciple: "डिज़ाइन सिद्धांत:",
+    designPrincipleText: "वजन = कठोरता = सटीकता। 76kg लक्ष्य वजन Sieg X2 (73kg) के अनुरूप है। सभी समकोण जोड़ों को ट्राएंगुलर ब्रेसिंग से सुदृढ़ किया गया है। अधिकतम बिना समर्थन के स्पैन 200mm तक सीमित है।",
+    plateSpec: "प्लेट विशेषताएं",
+    no: "नहीं।",
+    name: "नाम",
+    dimension: "आयाम (W×H×T)",
+    material: "सामग्री",
+    weight: "वजन",
+    basePlate: "बेस प्लेट",
+    columnBack: "कॉलम बैक प्लेट",
+    columnLeftRight: "कॉलम बायां/दायां प्लेट (×2)",
+    columnTopCap: "कॉलम शीर्ष कैप",
+    zAxisCarriage: "Z-अक्ष कैरिज",
+    spindleMount: "स्पिंडल माउंट",
+    yAxisSaddle: "Y-अक्ष काठी",
+    xAxisTable: "X-अक्ष तालिका",
+    tSlotSubplate: "T-स्लॉट सबप्लेट",
+    gussetReinforcement: "त्रिकोणीय कोष्ठक (×6)",
+    plateTotal: "प्लेट कुल",
+    structureDiagram: "संरचना आरेख",
+    rigidityVerification: "कठोरता सत्यापन",
+    columnDeflection: "कॉलम विक्षेपण सत्यापन",
+    lateralForce: "100N पार्श्व बल @ 300mm बिंदु",
+    boxSectionI: "बॉक्स खंड I = 215,653,333 mm⁴",
+    columnDeflectionValue: "0.06 µm",
+    columnMargin: "10µm सहनशीलता के विरुद्ध 167× मार्जिन",
+    baseDeflection: "बेस विक्षेपण सत्यापन",
+    distributedLoad: "245N (25kg) वितरित भार, 200mm स्पैन",
+    plateI: "25mm प्लेट I = 520,833 mm⁴",
+    baseDeflectionValue: "0.7 µm",
+    baseMargin: "10µm सहनशीलता के विरुद्ध 14× मार्जिन",
+    linearMotionDesc: "HGR20 रैखिक रेल + SFU1605 बॉल स्क्रू। प्रति ब्लॉक 25kN गतिशील लोड — एल्यूमीनियम मशीनिंग के लिए पर्याप्त कठोरता।",
+    axis: "अक्ष",
+    rail: "रेल",
+    length: "लंबाई",
+    quantity: "मात्रा",
+    block: "ब्लॉक",
+    railSpacing: "रेल स्पेसिंग",
+    ballScrewLabel: "बॉल स्क्रू",
+    bearing: "बीयरिंग",
+    xAxis: "X",
+    yAxis: "Y",
+    zAxis: "Z",
+    resolution2: "रिज़ॉल्यूशन:",
+    resolutionCalc: "(200step × 16µstep) / 5mm = 640 steps/mm = 1.56µm/step। एल्यूमीनियम सामान्य सहनशीलता ±0.05mm से 32× बेहतर।",
+    spindleSystemDesc: "1kW जल-शीतल ब्रशलेस स्पिंडल। छोटे एल्यूमीनियम भागों (हथेली आकार या छोटा) के लिए अनुकूलित।",
+    power: "शक्ति",
+    powerValue: "1kW (निरंतर)",
+    rpmRange: "RPM रेंज",
+    rpmRangeValue: "3,000 ~ 24,000",
+    diameter: "व्यास",
+    diameterValue: "65mm",
+    collet: "कोलेट",
+    colletValue: "ER11 (अधिकतम ∅7mm)",
+    cooling: "शीतलन",
+    coolingValue: "जल-शीतल (पंप + टैंक)",
+    vfd: "VFD",
+    vfdValue: "1.5kW (150% मार्जिन)",
+    machiningCapability: "सामग्री द्वारा मशीनिंग क्षमता",
+    depthOfCut: "काट की गहराई",
+    endMill: "एंड मिल",
+    feedRate: "फीड दर",
+    evaluation: "मूल्यांकन",
+    aluminum: "एल्यूमीनियम 6061",
+    aluminumDepth: "1~3mm",
+    aluminumMill: "∅6 2-फ्लूट",
+    aluminumFeed: "500~1,500 mm/मिनट",
+    aluminumEval: "उत्कृष्ट",
+    brass: "पीतल",
+    brassDepth: "1~2mm",
+    brassMill: "∅6 2-फ्लूट",
+    brassFeed: "300~800 mm/मिनट",
+    brassEval: "अच्छा",
+    plastic: "PVC / ABS / एक्रिलिक",
+    plasticDepth: "2~5mm",
+    plasticMill: "∅4 1-फ्लूट",
+    plasticFeed: "1,000~3,000 mm/मिनट",
+    plasticEval: "पर्याप्त",
+    steel: "हल्का स्टील (SS400)",
+    steelDepth: "0.3~1mm",
+    steelMill: "∅4 4-फ्लूट",
+    steelFeed: "200~500 mm/मिनट",
+    steelEval: "संभव (धीमा)",
+    pcb: "PCB (FR4)",
+    pcbDepth: "थ्रु",
+    pcbMill: "V-बिट",
+    pcbFeed: "विशेष",
+    pcbEval: "पर्याप्त",
+    rotarySystemDesc: "K11-100 3-जबड़ा चक + 90:1 वर्म गियर। आंतरिक/बाहरी टर्निंग, बहु-चेहरा इंडेक्सिंग, शाफ्ट युग्मन निर्माण के लिए।",
+    chuck: "चक",
+    chuckValue: "K11-100 3-जबड़ा (स्वचालित-केंद्रण)",
+    reductionRatio: "कमी अनुपात",
+    reductionRatioValue: "90:1 (वर्म गियर, स्व-लॉकिंग)",
+    motorRotary: "मोटर",
+    motorRotaryValue: "NEMA23 3.0Nm",
+    resolutionRotary: "रिज़ॉल्यूशन",
+    resolutionRotaryValue: "800 steps/डिग्री (0.00125°)",
+    centerHeight: "केंद्र ऊंचाई",
+    centerHeightValue: "MT2 टेपर, 65mm केंद्र ऊंचाई",
+    maxRotationSpeed: "अधिकतम घूर्णन गति",
+    maxRotationSpeedValue: "10 RPM",
+    shaftCouplingExample: "उदाहरण: शाफ्ट कपलिंग निर्माण",
+    couplingDiagram: "उदाहरण: ∅8 शाफ्ट ↔ ∅12 शाफ्ट कपलिंग\n\n1. ∅20 एल्यूमीनियम रॉड → A-अक्ष चक पर माउंट करें\n2. एक छोर: ∅8 बोर (आंतरिक मिलिंग)    [स्पिंडल]\n3. दूसरा छोर: ∅12 बोर              ↓\n4. A-अक्ष 90° घुमाएं → सेट स्क्रू होल   ========○========\n5. बाहरी कटिंग: वांछित OD के लिए मशीन        [चक]      [पूंछ]",
+    electronicsDesc: "grblHAL on STM32F446। 4-अक्ष समवर्ती इंटरपोलेशन। 4× DM556 बाहरी ड्राइवर। 48V/24V/5V 3-स्तर विद्युत आर्किटेक्चर।",
+    systemBlockDiagram: "सिस्टम ब्लॉक आरेख",
+    pinAssignment: "पिन असाइनमेंट तालिका",
+    function: "फ़ंक्शन",
+    pin: "पिन",
+    connection: "कनेक्शन",
+    note: "नोट",
+    levelShifterRequired: "लेवल शिफ्टर आवश्यक:",
+    levelShifterText: "STM32 (3.3V) → 74HCT245 → DM556 (5V ऑप्टोकपलर)। सीधा 3.3V कनेक्शन अपर्याप्त ड्राइव करंट और सिग्नल अस्थिरता का कारण बनता है।",
+    dm556Settings: "DM556 DIP स्विच सेटिंग",
+    current: "करंट (शिखर)",
+    sw1: "SW1",
+    sw2: "SW2",
+    sw3: "SW3",
+    microstep: "माइक्रोस्टेप",
+    stepsPerRev: "स्टेप्स/रेव",
+  }
+};
+
+let currentLang = localStorage.getItem('damwon_lang') || new URLSearchParams(window.location.search).get('lang') || 'en';
+
+function applyLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('damwon_lang', lang);
+  document.getElementById('htmlLang').lang = lang;
+  document.querySelectorAll('[data-i18n-key]').forEach(el => {
+    const key = el.getAttribute('data-i18n-key');
+    if (T[lang][key]) { el.textContent = T[lang][key]; }
+  });
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (T[lang][key]) { el.textContent = T[lang][key]; }
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    if (T[lang][key]) { el.innerHTML = T[lang][key]; }
+  });
+  document.getElementById('metaDesc').setAttribute('content', T[lang].metaDesc);
+  document.getElementById('ogTitle').setAttribute('content', T[lang].ogTitle);
+  document.getElementById('ogDesc').setAttribute('content', T[lang].ogDesc);
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+  });
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+});
+
+applyLang(currentLang);
+</script>
 
 <div style="max-width:1200px; margin:0 auto;">
 
@@ -147,23 +910,23 @@ strong { color: var(--text-heading); font-weight: 700; }
      HERO
      ============================================================ -->
 <section style="padding:100px 24px 60px; text-align:center;">
-  <a href="https://sy-baek.shop" class="back-link">&larr; sy-baek.shop</a>
+  <a href="https://sy-baek.shop" class="back-link" data-i18n="backLink"></a>
   <div style="margin-bottom:20px;">
-    <span class="badge badge-green">ENGINEERING PROPOSAL</span>
-    <span class="badge badge-blue">CNC MILLING</span>
-    <span class="badge badge-orange">2026-04</span>
+    <span class="badge badge-green" data-i18n="engineeringProposal"></span>
+    <span class="badge badge-blue" data-i18n="cncMilling"></span>
+    <span class="badge badge-orange" data-i18n="spec"></span>
   </div>
   <h1 style="margin-bottom:16px;"><span style="color:var(--accent-blue);">CNC-M200</span></h1>
-  <p style="color:var(--text-secondary); font-size:1.4rem; max-width:700px; margin:0 auto 12px; font-weight:600;">4-Axis Milling Machine</p>
+  <p style="color:var(--text-secondary); font-size:1.4rem; max-width:700px; margin:0 auto 12px; font-weight:600;" data-i18n="fourAxisMilling"></p>
   <p style="color:var(--text-secondary); font-size:1.05rem; max-width:700px; margin:0 auto 32px;">
-    알루미늄 정밀가공을 위한 고정 컬럼 박스 프레임 구조.<br>
-    6061-T6 플레이트 볼트 조립. <span style="color:var(--accent-blue);">grblHAL 4축</span> 동시 보간. 1kW 수냉 스핀들.
+    <span data-i18n="aluminumPrecision"></span><br>
+    <span data-i18n="plateAssembly"></span> <span style="color:var(--accent-blue);" data-i18n="grblHAL4Axis"></span>
   </p>
   <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-    <span class="badge badge-blue">grblHAL 4-Axis</span>
-    <span class="badge badge-green">1kW Spindle</span>
-    <span class="badge badge-orange">Aluminum Machining</span>
-    <span class="badge badge-cyan">Fusion 360 + CNCjs</span>
+    <span class="badge badge-blue" data-i18n="grblHAL4AxisBadge"></span>
+    <span class="badge badge-green" data-i18n="spindle1kw"></span>
+    <span class="badge badge-orange" data-i18n="aluminumMachining"></span>
+    <span class="badge badge-cyan" data-i18n="fusion360CNCjs"></span>
   </div>
 </section>
 
@@ -172,18 +935,20 @@ strong { color: var(--text-heading); font-weight: 700; }
      ============================================================ -->
 <section style="padding: 0 24px 40px;">
   <div class="toc">
-    <h3>TABLE OF CONTENTS</h3>
+    <h3 data-i18n="tableOfContents"></h3>
     <ol>
-      <li><a href="#p1-spec">사양 총괄</a></li>
-      <li><a href="#p1-frame">프레임 구조 설계</a></li>
-      <li><a href="#p1-linear">리니어 모션 시스템</a></li>
-      <li><a href="#p1-spindle">스핀들 시스템</a></li>
-      <li><a href="#p1-rotary">4축 로터리</a></li>
-      <li><a href="#p1-electronics">컨트롤러 + 전자부</a></li>
-      <li><a href="#p1-software">소프트웨어 스택</a></li>
-      <li><a href="#p1-bom">BOM + 원가</a></li>
-      <li><a href="#budget">예산 총괄</a></li>
-      <li><a href="#roadmap">개발 로드맵</a></li>
+      <li><a href="#p1-spec" data-i18n="specifications"></a></li>
+      <li><a href="#p1-frame" data-i18n="frameDesign"></a></li>
+      <li><a href="#p1-linear" data-i18n="linearMotion"></a></li>
+      <li><a href="#p1-spindle" data-i18n="spindleSystem"></a></li>
+      <li><a href="#p1-rotary" data-i18n="fourthAxis"></a></li>
+      <li><a href="#p1-electronics" data-i18n="controller"></a></li>
+      <li><a href="#p1-software" data-i18n="software"></a></li>
+      <li><a href="#p1-assembly" data-i18n="assembly"></a></li>
+      <li><a href="#p1-procurement" data-i18n="procurement"></a></li>
+      <li><a href="#p1-bom" data-i18n="bom"></a></li>
+      <li><a href="#budget" data-i18n="budget"></a></li>
+      <li><a href="#roadmap" data-i18n="roadmap"></a></li>
     </ol>
   </div>
 </section>
@@ -196,28 +961,28 @@ strong { color: var(--text-heading); font-weight: 700; }
 
     <div class="product-header">
       <span class="badge badge-blue" style="margin-bottom:16px;">CNC-M200</span>
-      <h2>CNC-M200: 4-Axis Milling Machine</h2>
-      <p>고정 컬럼 박스 구조. 6061-T6 알루미늄 플레이트 볼트 조립. 금속 가공을 위한 최대 강성 설계.</p>
+      <h2 data-i18n="fourAxisMilling"></h2>
+      <p><span data-i18n="aluminumPrecision"></span> <span data-i18n="plateAssembly"></span></p>
     </div>
 
     <!-- P1 - SPEC -->
     <div id="p1-spec">
-      <span class="section-label">SPECIFICATIONS</span>
-      <h3 style="margin-bottom:24px;">사양 총괄</h3>
+      <span class="section-label" data-i18n="specifications"></span>
+      <h3 style="margin-bottom:24px;" data-i18n="specifications"></h3>
 
       <div class="spec-grid">
-        <div class="spec-item"><span class="spec-label">작업 영역 (XYZ)</span><span class="spec-value">200 &times; 200 &times; 100mm</span></div>
-        <div class="spec-item"><span class="spec-label">4축 (A)</span><span class="spec-value">360&deg; 연속 회전</span></div>
-        <div class="spec-item"><span class="spec-label">스핀들</span><span class="spec-value">1kW 수냉 ER11</span></div>
-        <div class="spec-item"><span class="spec-label">RPM</span><span class="spec-value">0 ~ 24,000</span></div>
-        <div class="spec-item"><span class="spec-label">리니어 레일</span><span class="spec-value">HGR20 &times; 6</span></div>
-        <div class="spec-item"><span class="spec-label">볼스크류</span><span class="spec-value">SFU1605 (16mm, 5mm 리드)</span></div>
-        <div class="spec-item"><span class="spec-label">모터</span><span class="spec-value">NEMA23 3.0Nm &times; 4</span></div>
-        <div class="spec-item"><span class="spec-label">드라이버</span><span class="spec-value">DM556 &times; 4</span></div>
-        <div class="spec-item"><span class="spec-label">컨트롤러</span><span class="spec-value">grblHAL (STM32F446)</span></div>
-        <div class="spec-item"><span class="spec-label">해상도</span><span class="spec-value">0.00156mm (1.56&micro;m)</span></div>
-        <div class="spec-item"><span class="spec-label">프레임</span><span class="spec-value">6061-T6, 20~25mm 플레이트</span></div>
-        <div class="spec-item"><span class="spec-label">총 중량</span><span class="spec-value">~76 kg</span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="workArea"></span><span class="spec-value" data-i18n="workAreaValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="fourthAxisRotation"></span><span class="spec-value" data-i18n="fourthAxisRotationValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="spindle"></span><span class="spec-value" data-i18n="spindleValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="rpm"></span><span class="spec-value" data-i18n="rpmValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="linearRails"></span><span class="spec-value" data-i18n="linearRailsValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="ballScrew"></span><span class="spec-value" data-i18n="ballScrewValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="motor"></span><span class="spec-value" data-i18n="motorValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="driver"></span><span class="spec-value" data-i18n="driverValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="controllerLabel"></span><span class="spec-value" data-i18n="controllerValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="resolution"></span><span class="spec-value" data-i18n="resolutionValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="frame"></span><span class="spec-value" data-i18n="frameValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="totalWeight"></span><span class="spec-value" data-i18n="totalWeightValue"></span></div>
       </div>
     </div>
 
@@ -225,35 +990,35 @@ strong { color: var(--text-heading); font-weight: 700; }
 
     <!-- P1 - FRAME -->
     <div id="p1-frame">
-      <span class="section-label">FRAME DESIGN</span>
-      <h3 style="margin-bottom:12px;">프레임 구조 설계</h3>
-      <p class="section-desc">고정 컬럼 박스 구조(Fixed Column Box). 상용 벤치탑 밀(Tormach PCNC440, Sieg X2)과 동일한 토폴로지. 금속 절삭의 횡력(50~200N)을 최단 경로로 전달.</p>
+      <span class="section-label" data-i18n="frameDesign"></span>
+      <h3 style="margin-bottom:12px;" data-i18n="frameDesign"></h3>
+      <p class="section-desc" data-i18n="aluminumPrecision"></p>
 
       <div class="note-box">
-        <strong>설계 원칙:</strong> 무게 = 강성 = 정밀도. 76kg 목표 중량은 Sieg X2(73kg)와 동급. 모든 직각 접합부에 거셋 삼각 보강. 최대 비지지 스팬 200mm 제한.
+        <strong data-i18n="designPrinciple"></strong> <span data-i18n="designPrincipleText"></span>
       </div>
 
-      <h4 style="margin:32px 0 16px; color:var(--accent-blue);">플레이트 명세</h4>
+      <h4 style="margin:32px 0 16px; color:var(--accent-blue);" data-i18n="plateSpec"></h4>
       <table class="data-table">
         <thead>
-          <tr><th>번호</th><th>명칭</th><th>치수 (W&times;H&times;T)</th><th>재질</th><th class="num">중량</th></tr>
+          <tr><th data-i18n="no"></th><th data-i18n="name"></th><th data-i18n="dimension"></th><th data-i18n="material"></th><th class="num" data-i18n="weight"></th></tr>
         </thead>
         <tbody>
-          <tr><td class="highlight">P1</td><td>베이스 플레이트</td><td>500 &times; 400 &times; 25mm</td><td>6061-T6</td><td class="num">13.5 kg</td></tr>
-          <tr><td class="highlight">P2</td><td>컬럼 뒷판</td><td>300 &times; 400 &times; 20mm</td><td>6061-T6</td><td class="num">6.5 kg</td></tr>
-          <tr><td class="highlight">P3L/R</td><td>컬럼 좌/우판 (&times;2)</td><td>200 &times; 400 &times; 20mm</td><td>6061-T6</td><td class="num">8.6 kg</td></tr>
-          <tr><td class="highlight">P4</td><td>컬럼 상판 캡</td><td>300 &times; 200 &times; 20mm</td><td>6061-T6</td><td class="num">3.2 kg</td></tr>
-          <tr><td class="highlight">P5</td><td>Z축 캐리지</td><td>250 &times; 250 &times; 20mm</td><td>6061-T6</td><td class="num">3.4 kg</td></tr>
-          <tr><td class="highlight">P6</td><td>스핀들 마운트</td><td>150 &times; 200 &times; 25mm</td><td>6061-T6</td><td class="num">2.0 kg</td></tr>
-          <tr><td class="highlight">P7</td><td>Y축 새들</td><td>350 &times; 300 &times; 20mm</td><td>6061-T6</td><td class="num">5.7 kg</td></tr>
-          <tr><td class="highlight">P8</td><td>X축 테이블</td><td>350 &times; 250 &times; 20mm</td><td>6061-T6</td><td class="num">4.7 kg</td></tr>
-          <tr><td class="highlight">P9</td><td>T-슬롯 서브플레이트</td><td>250 &times; 250 &times; 20mm</td><td>6061-T6</td><td class="num">3.4 kg</td></tr>
-          <tr><td class="highlight">G1~6</td><td>거셋 보강판 (&times;6)</td><td>100~150 &times; 15mm</td><td>6061-T6</td><td class="num">3.0 kg</td></tr>
-          <tr class="total-row"><td colspan="4">플레이트 합계</td><td class="num">~54 kg</td></tr>
+          <tr><td class="highlight">P1</td><td data-i18n="basePlate"></td><td>500 × 400 × 25mm</td><td>6061-T6</td><td class="num">13.5 kg</td></tr>
+          <tr><td class="highlight">P2</td><td data-i18n="columnBack"></td><td>300 × 400 × 20mm</td><td>6061-T6</td><td class="num">6.5 kg</td></tr>
+          <tr><td class="highlight">P3L/R</td><td data-i18n="columnLeftRight"></td><td>200 × 400 × 20mm</td><td>6061-T6</td><td class="num">8.6 kg</td></tr>
+          <tr><td class="highlight">P4</td><td data-i18n="columnTopCap"></td><td>300 × 200 × 20mm</td><td>6061-T6</td><td class="num">3.2 kg</td></tr>
+          <tr><td class="highlight">P5</td><td data-i18n="zAxisCarriage"></td><td>250 × 250 × 20mm</td><td>6061-T6</td><td class="num">3.4 kg</td></tr>
+          <tr><td class="highlight">P6</td><td data-i18n="spindleMount"></td><td>150 × 200 × 25mm</td><td>6061-T6</td><td class="num">2.0 kg</td></tr>
+          <tr><td class="highlight">P7</td><td data-i18n="yAxisSaddle"></td><td>350 × 300 × 20mm</td><td>6061-T6</td><td class="num">5.7 kg</td></tr>
+          <tr><td class="highlight">P8</td><td data-i18n="xAxisTable"></td><td>350 × 250 × 20mm</td><td>6061-T6</td><td class="num">4.7 kg</td></tr>
+          <tr><td class="highlight">P9</td><td data-i18n="tSlotSubplate"></td><td>250 × 250 × 20mm</td><td>6061-T6</td><td class="num">3.4 kg</td></tr>
+          <tr><td class="highlight">G1~6</td><td data-i18n="gussetReinforcement"></td><td>100~150 × 15mm</td><td>6061-T6</td><td class="num">3.0 kg</td></tr>
+          <tr class="total-row"><td colspan="4" data-i18n="plateTotal"></td><td class="num">~54 kg</td></tr>
         </tbody>
       </table>
 
-      <h4 style="margin:32px 0 16px; color:var(--accent-blue);">구조 다이어그램</h4>
+      <h4 style="margin:32px 0 16px; color:var(--accent-blue);" data-i18n="structureDiagram"></h4>
       <div class="diagram-box">                        [Z Motor]
                  ___________________
                 |   P4 (Top Cap)   |
@@ -271,29 +1036,29 @@ strong { color: var(--text-heading); font-weight: 700; }
     ===============================================
            Y-Rails (HGR20 x2, 200mm apart)
                     |
-             [P7 SADDLE] ← Y방향 이동
+             [P7 SADDLE] ← Y-axis movement
            X-Rails (HGR20 x2, 150mm apart)
                     |
-             [P8 TABLE] ← X방향 이동
+             [P8 TABLE] ← X-axis movement
                     |
-              [P9 T-SLOT] ← 작업면
+              [P9 T-SLOT] ← Work surface
 </div>
 
-      <h4 style="margin:32px 0 16px; color:var(--accent-blue);">강성 검증</h4>
+      <h4 style="margin:32px 0 16px; color:var(--accent-blue);" data-i18n="rigidityVerification"></h4>
       <div class="card-grid-2">
         <div class="card">
-          <h3 style="color:var(--accent-green);">컬럼 변위 검증</h3>
-          <p>100N 횡력 @ 300mm 지점</p>
-          <p style="margin-top:8px;">박스 단면 I = 215,653,333 mm<sup>4</sup></p>
-          <p style="color:var(--accent-green); font-weight:700; font-size:1.3rem; margin-top:8px;">0.06 &micro;m</p>
-          <p style="color:var(--text-secondary); font-size:0.85rem;">허용치 10&micro;m 대비 167배 여유</p>
+          <h3 style="color:var(--accent-green);" data-i18n="columnDeflection"></h3>
+          <p data-i18n="lateralForce"></p>
+          <p style="margin-top:8px;" data-i18n="boxSectionI"></p>
+          <p style="color:var(--accent-green); font-weight:700; font-size:1.3rem; margin-top:8px;" data-i18n="columnDeflectionValue"></p>
+          <p style="color:var(--text-secondary); font-size:0.85rem;" data-i18n="columnMargin"></p>
         </div>
         <div class="card">
-          <h3 style="color:var(--accent-green);">베이스 변위 검증</h3>
-          <p>245N (25kg) 분포하중, 200mm 스팬</p>
-          <p style="margin-top:8px;">25mm 플레이트 I = 520,833 mm<sup>4</sup></p>
-          <p style="color:var(--accent-green); font-weight:700; font-size:1.3rem; margin-top:8px;">0.7 &micro;m</p>
-          <p style="color:var(--text-secondary); font-size:0.85rem;">허용치 10&micro;m 대비 14배 여유</p>
+          <h3 style="color:var(--accent-green);" data-i18n="baseDeflection"></h3>
+          <p data-i18n="distributedLoad"></p>
+          <p style="margin-top:8px;" data-i18n="plateI"></p>
+          <p style="color:var(--accent-green); font-weight:700; font-size:1.3rem; margin-top:8px;" data-i18n="baseDeflectionValue"></p>
+          <p style="color:var(--text-secondary); font-size:0.85rem;" data-i18n="baseMargin"></p>
         </div>
       </div>
     </div>
@@ -302,21 +1067,21 @@ strong { color: var(--text-heading); font-weight: 700; }
 
     <!-- P1 - LINEAR -->
     <div id="p1-linear">
-      <span class="section-label">LINEAR MOTION</span>
-      <h3 style="margin-bottom:12px;">리니어 모션 시스템</h3>
-      <p class="section-desc">HGR20 리니어 레일 + SFU1605 볼스크류. 블록당 25kN 동적 하중 &mdash; 알루미늄 가공에 충분한 강성.</p>
+      <span class="section-label" data-i18n="linearMotion"></span>
+      <h3 style="margin-bottom:12px;" data-i18n="linearMotion"></h3>
+      <p class="section-desc" data-i18n="linearMotionDesc"></p>
 
       <table class="data-table">
-        <thead><tr><th>축</th><th>레일</th><th>길이</th><th>수량</th><th>블록</th><th>레일 간격</th><th>볼스크류</th><th>베어링</th></tr></thead>
+        <thead><tr><th data-i18n="axis"></th><th data-i18n="rail"></th><th data-i18n="length"></th><th data-i18n="quantity"></th><th data-i18n="block"></th><th data-i18n="railSpacing"></th><th data-i18n="ballScrewLabel"></th><th data-i18n="bearing"></th></tr></thead>
         <tbody>
-          <tr><td class="highlight">X</td><td>HGR20</td><td>500mm</td><td class="center">2</td><td>HGH20CA &times;4</td><td class="center">150mm</td><td>SFU1605 400mm</td><td>BK12 + BF12</td></tr>
-          <tr><td class="highlight">Y</td><td>HGR20</td><td>450mm</td><td class="center">2</td><td>HGH20CA &times;4</td><td class="center">200mm</td><td>SFU1605 350mm</td><td>BK12 + BF12</td></tr>
-          <tr><td class="highlight">Z</td><td>HGR20</td><td>350mm</td><td class="center">2</td><td>HGH20CA &times;4</td><td class="center">150mm</td><td>SFU1605 250mm</td><td>BK12 + BF12</td></tr>
+          <tr><td class="highlight" data-i18n="xAxis"></td><td>HGR20</td><td>500mm</td><td class="center">2</td><td>HGH20CA ×4</td><td class="center">150mm</td><td>SFU1605 400mm</td><td>BK12 + BF12</td></tr>
+          <tr><td class="highlight" data-i18n="yAxis"></td><td>HGR20</td><td>450mm</td><td class="center">2</td><td>HGH20CA ×4</td><td class="center">200mm</td><td>SFU1605 350mm</td><td>BK12 + BF12</td></tr>
+          <tr><td class="highlight" data-i18n="zAxis"></td><td>HGR20</td><td>350mm</td><td class="center">2</td><td>HGH20CA ×4</td><td class="center">150mm</td><td>SFU1605 250mm</td><td>BK12 + BF12</td></tr>
         </tbody>
       </table>
 
       <div class="note-box">
-        <strong>해상도:</strong> (200step &times; 16&micro;step) / 5mm = <strong>640 steps/mm = 1.56&micro;m/step</strong>. 알루미늄 일반 공차 &plusmn;0.05mm 대비 32배 정밀.
+        <strong data-i18n="resolution2"></strong> <span data-i18n="resolutionCalc"></span>
       </div>
     </div>
 
@@ -324,28 +1089,28 @@ strong { color: var(--text-heading); font-weight: 700; }
 
     <!-- P1 - SPINDLE -->
     <div id="p1-spindle">
-      <span class="section-label">SPINDLE SYSTEM</span>
-      <h3 style="margin-bottom:12px;">스핀들 시스템</h3>
-      <p class="section-desc">1kW 수냉 브러시리스 스핀들. 소형 알루미늄 부품(손바닥 이하)에 최적화된 출력.</p>
+      <span class="section-label" data-i18n="spindleSystem"></span>
+      <h3 style="margin-bottom:12px;" data-i18n="spindleSystem"></h3>
+      <p class="section-desc" data-i18n="spindleSystemDesc"></p>
 
       <div class="spec-grid">
-        <div class="spec-item"><span class="spec-label">출력</span><span class="spec-value">1kW (연속)</span></div>
-        <div class="spec-item"><span class="spec-label">RPM 범위</span><span class="spec-value">3,000 ~ 24,000</span></div>
-        <div class="spec-item"><span class="spec-label">직경</span><span class="spec-value">65mm</span></div>
-        <div class="spec-item"><span class="spec-label">콜렛</span><span class="spec-value">ER11 (max &empty;7mm)</span></div>
-        <div class="spec-item"><span class="spec-label">냉각</span><span class="spec-value">수냉 (펌프 + 물통)</span></div>
-        <div class="spec-item"><span class="spec-label">VFD</span><span class="spec-value">1.5kW (150% 여유)</span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="power"></span><span class="spec-value" data-i18n="powerValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="rpmRange"></span><span class="spec-value" data-i18n="rpmRangeValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="diameter"></span><span class="spec-value" data-i18n="diameterValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="collet"></span><span class="spec-value" data-i18n="colletValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="cooling"></span><span class="spec-value" data-i18n="coolingValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="vfd"></span><span class="spec-value" data-i18n="vfdValue"></span></div>
       </div>
 
-      <h4 style="margin:32px 0 16px; color:var(--accent-blue);">소재별 가공 능력</h4>
+      <h4 style="margin:32px 0 16px; color:var(--accent-blue);" data-i18n="machiningCapability"></h4>
       <table class="data-table">
-        <thead><tr><th>소재</th><th>절입 깊이</th><th>엔드밀</th><th>이송속도</th><th>평가</th></tr></thead>
+        <thead><tr><th data-i18n="material"></th><th data-i18n="depthOfCut"></th><th data-i18n="endMill"></th><th data-i18n="feedRate"></th><th data-i18n="evaluation"></th></tr></thead>
         <tbody>
-          <tr><td>알루미늄 6061</td><td>1~3mm</td><td>&empty;6 2날</td><td>500~1,500 mm/min</td><td class="green">쾌적</td></tr>
-          <tr><td>황동</td><td>1~2mm</td><td>&empty;6 2날</td><td>300~800 mm/min</td><td class="green">양호</td></tr>
-          <tr><td>PVC / ABS / 아크릴</td><td>2~5mm</td><td>&empty;4 1날</td><td>1,000~3,000 mm/min</td><td class="green">여유</td></tr>
-          <tr><td>연강 (SS400)</td><td>0.3~1mm</td><td>&empty;4 4날</td><td>200~500 mm/min</td><td class="orange">가능 (느림)</td></tr>
-          <tr><td>PCB (FR4)</td><td>관통</td><td>V-bit</td><td>특수</td><td class="green">여유</td></tr>
+          <tr><td data-i18n="aluminum"></td><td data-i18n="aluminumDepth"></td><td data-i18n="aluminumMill"></td><td data-i18n="aluminumFeed"></td><td class="green" data-i18n="aluminumEval"></td></tr>
+          <tr><td data-i18n="brass"></td><td data-i18n="brassDepth"></td><td data-i18n="brassMill"></td><td data-i18n="brassFeed"></td><td class="green" data-i18n="brassEval"></td></tr>
+          <tr><td data-i18n="plastic"></td><td data-i18n="plasticDepth"></td><td data-i18n="plasticMill"></td><td data-i18n="plasticFeed"></td><td class="green" data-i18n="plasticEval"></td></tr>
+          <tr><td data-i18n="steel"></td><td data-i18n="steelDepth"></td><td data-i18n="steelMill"></td><td data-i18n="steelFeed"></td><td class="orange" data-i18n="steelEval"></td></tr>
+          <tr><td data-i18n="pcb"></td><td data-i18n="pcbDepth"></td><td data-i18n="pcbMill"></td><td data-i18n="pcbFeed"></td><td class="green" data-i18n="pcbEval"></td></tr>
         </tbody>
       </table>
     </div>
@@ -354,39 +1119,33 @@ strong { color: var(--text-heading); font-weight: 700; }
 
     <!-- P1 - ROTARY -->
     <div id="p1-rotary">
-      <span class="section-label">4TH AXIS ROTARY</span>
-      <h3 style="margin-bottom:12px;">4축 로터리 시스템</h3>
-      <p class="section-desc">K11-100 3jaw 척 + 90:1 웜기어. 원통 내/외경 가공, 다면 인덱싱, 샤프트 커플링 제작.</p>
+      <span class="section-label" data-i18n="fourthAxis"></span>
+      <h3 style="margin-bottom:12px;" data-i18n="fourthAxis"></h3>
+      <p class="section-desc" data-i18n="rotarySystemDesc"></p>
 
       <div class="spec-grid">
-        <div class="spec-item"><span class="spec-label">척</span><span class="spec-value">K11-100 3jaw (자동센터링)</span></div>
-        <div class="spec-item"><span class="spec-label">감속비</span><span class="spec-value">90:1 (웜기어, 셀프록킹)</span></div>
-        <div class="spec-item"><span class="spec-label">모터</span><span class="spec-value">NEMA23 3.0Nm</span></div>
-        <div class="spec-item"><span class="spec-label">해상도</span><span class="spec-value">800 steps/deg (0.00125&deg;)</span></div>
-        <div class="spec-item"><span class="spec-label">심압대</span><span class="spec-value">MT2 테이퍼, 65mm 중심높이</span></div>
-        <div class="spec-item"><span class="spec-label">최대 회전속도</span><span class="spec-value">10 RPM</span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="chuck"></span><span class="spec-value" data-i18n="chuckValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="reductionRatio"></span><span class="spec-value" data-i18n="reductionRatioValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="motorRotary"></span><span class="spec-value" data-i18n="motorRotaryValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="resolutionRotary"></span><span class="spec-value" data-i18n="resolutionRotaryValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="centerHeight"></span><span class="spec-value" data-i18n="centerHeightValue"></span></div>
+        <div class="spec-item"><span class="spec-label" data-i18n="maxRotationSpeed"></span><span class="spec-value" data-i18n="maxRotationSpeedValue"></span></div>
       </div>
 
-      <h4 style="margin:32px 0 16px; color:var(--accent-blue);">활용 예시: 샤프트 커플링 가공</h4>
-      <div class="diagram-box">예: &empty;8 샤프트 &harr; &empty;12 샤프트 연결 커플링
-
-1. &empty;20 알루미늄 원봉 &rarr; A축 척에 장착
-2. 한쪽: &empty;8 보어 (내경 밀링)    [스핀들]
-3. 반대쪽: &empty;12 보어              ↓
-4. A축 90&deg; 회전 &rarr; 세트스크류 홀   ========○========
-5. 외경 절삭: 원하는 외경으로 가공        [척]      [심압대]</div>
+      <h4 style="margin:32px 0 16px; color:var(--accent-blue);" data-i18n="shaftCouplingExample"></h4>
+      <div class="diagram-box" data-i18n-html="couplingDiagram"></div>
     </div>
 
     <div class="divider"></div>
 
     <!-- P1 - ELECTRONICS -->
     <div id="p1-electronics">
-      <span class="section-label">ELECTRONICS</span>
-      <h3 style="margin-bottom:12px;">컨트롤러 + 전자부</h3>
-      <p class="section-desc">grblHAL on STM32F446. 4축 동시 보간. DM556 &times; 4 외부 드라이버. 48V/24V/5V 3단 전원 구성.</p>
+      <span class="section-label" data-i18n="controller"></span>
+      <h3 style="margin-bottom:12px;" data-i18n="controller"></h3>
+      <p class="section-desc" data-i18n="electronicsDesc"></p>
 
-      <h4 style="margin:24px 0 16px; color:var(--accent-blue);">시스템 블록도</h4>
-      <div class="diagram-box">AC 220V &rarr; [E-STOP NC] &rarr; [CONTACTOR]
+      <h4 style="margin:24px 0 16px; color:var(--accent-blue);" data-i18n="systemBlockDiagram"></h4>
+      <div class="diagram-box">AC 220V → [E-STOP NC] → [CONTACTOR]
                                   |
               ┌───────────────────┼───────────────────┐
               |                   |                   |
@@ -404,256 +1163,38 @@ strong { color: var(--text-heading); font-weight: 700; }
               |                   |
          ┌────┴───────────────────┴────┐
          |      STM32F446 (grblHAL)    |
-         |  USB &harr; PC (CNCjs/UGS)       |
+         |  USB ↔ PC (CNCjs/UGS)       |
          └─────────────────────────────┘</div>
 
-      <h4 style="margin:32px 0 16px; color:var(--accent-blue);">핀 할당표</h4>
+      <h4 style="margin:32px 0 16px; color:var(--accent-blue);" data-i18n="pinAssignment"></h4>
       <table class="data-table">
-        <thead><tr><th>기능</th><th>핀</th><th>연결</th><th>비고</th></tr></thead>
+        <thead><tr><th data-i18n="function"></th><th data-i18n="pin"></th><th data-i18n="connection"></th><th data-i18n="note"></th></tr></thead>
         <tbody>
-          <tr><td>X_STEP / X_DIR</td><td class="highlight">PA0 / PA1</td><td>DM556 #1 PUL+ / DIR+</td><td>330&ohm; &rarr; 74HCT245</td></tr>
+          <tr><td>X_STEP / X_DIR</td><td class="highlight">PA0 / PA1</td><td>DM556 #1 PUL+ / DIR+</td><td>330Ω → 74HCT245</td></tr>
           <tr><td>Y_STEP / Y_DIR</td><td class="highlight">PA2 / PA3</td><td>DM556 #2</td><td></td></tr>
           <tr><td>Z_STEP / Z_DIR</td><td class="highlight">PA4 / PA5</td><td>DM556 #3</td><td></td></tr>
           <tr><td>A_STEP / A_DIR</td><td class="highlight">PA6 / PA7</td><td>DM556 #4</td><td></td></tr>
           <tr><td>ENABLE (ALL)</td><td class="highlight">PB12</td><td>All DM556 ENA+</td><td>Active LOW</td></tr>
-          <tr><td>SPINDLE PWM</td><td class="highlight">PA8</td><td>PWM&rarr;0-10V &rarr; VFD AI1</td><td>변환 모듈 사용</td></tr>
-          <tr><td>LIMITS (X~A)</td><td class="highlight">PB0~PB6</td><td>NPN 근접센서 &times;7</td><td>NC 로직, 풀업</td></tr>
+          <tr><td>SPINDLE PWM</td><td class="highlight">PA8</td><td>PWM→0-10V → VFD AI1</td><td>변환 모듈 사용</td></tr>
+          <tr><td>LIMITS (X~A)</td><td class="highlight">PB0~PB6</td><td>NPN 근접센서 ×7</td><td>NC 로직, 풀업</td></tr>
           <tr><td>PROBE</td><td class="highlight">PB7</td><td>터치 플레이트</td><td>공구 길이 측정</td></tr>
           <tr><td>E-STOP</td><td class="highlight">PB8</td><td>비상정지 NC 접점</td><td>하드웨어 콘택터 병행</td></tr>
-          <tr><td>COOLANT</td><td class="highlight">PB10/11</td><td>SSR &rarr; 쿨런트/미스트</td><td>M7/M8 G-code</td></tr>
+          <tr><td>COOLANT</td><td class="highlight">PB10/11</td><td>SSR → 쿨런트/미스트</td><td>M7/M8 G-code</td></tr>
         </tbody>
       </table>
 
       <div class="warn-box">
-        <strong>레벨 시프터 필수:</strong> STM32 (3.3V) &rarr; 74HCT245 &rarr; DM556 (5V 옵토커플러). 3.3V 직결 시 구동 전류 부족으로 신호 불안정.
+        <strong data-i18n="levelShifterRequired"></strong> <span data-i18n="levelShifterText"></span>
       </div>
 
-      <h4 style="margin:32px 0 16px; color:var(--accent-blue);">DM556 DIP 스위치 설정</h4>
+      <h4 style="margin:32px 0 16px; color:var(--accent-blue);" data-i18n="dm556Settings"></h4>
       <table class="data-table">
-        <thead><tr><th>축</th><th>전류 (피크)</th><th>SW1</th><th>SW2</th><th>SW3</th><th>마이크로스텝</th><th>Steps/Rev</th></tr></thead>
+        <thead><tr><th data-i18n="axis"></th><th data-i18n="current"></th><th data-i18n="sw1"></th><th data-i18n="sw2"></th><th data-i18n="sw3"></th><th data-i18n="microstep"></th><th data-i18n="stepsPerRev"></th></tr></thead>
         <tbody>
-          <tr><td class="highlight">X</td><td>4.5A</td><td>ON</td><td>OFF</td><td>OFF</td><td>1/16</td><td class="num">3,200</td></tr>
-          <tr><td class="highlight">Y</td><td>5.0A</td><td>OFF</td><td>ON</td><td>OFF</td><td>1/16</td><td class="num">3,200</td></tr>
-          <tr><td class="highlight">Z</td><td>5.0A</td><td>OFF</td><td>ON</td><td>OFF</td><td>1/16</td><td class="num">3,200</td></tr>
-          <tr><td class="highlight">A</td><td>4.0A</td><td>ON</td><td>ON</td><td>OFF</td><td>1/16</td><td class="num">3,200</td></tr>
+          <tr><td class="highlight" data-i18n="xAxis"></td><td>4.5A</td><td>ON</td><td>OFF</td><td>OFF</td><td>1/16</td><td class="num">3,200</td></tr>
+          <tr><td class="highlight" data-i18n="yAxis"></td><td>5.0A</td><td>OFF</td><td>ON</td><td>OFF</td><td>1/16</td><td class="num">3,200</td></tr>
+          <tr><td class="highlight" data-i18n="zAxis"></td><td>5.0A</td><td>OFF</td><td>ON</td><td>OFF</td><td>1/16</td><td class="num">3,200</td></tr>
+          <tr><td class="highlight" data-i18n="motorRotary"></td><td>4.0A</td><td>ON</td><td>ON</td><td>OFF</td><td>1/16</td><td class="num">3,200</td></tr>
         </tbody>
       </table>
     </div>
-
-    <div class="divider"></div>
-
-    <!-- P1 - SOFTWARE -->
-    <div id="p1-software">
-      <span class="section-label-purple">SOFTWARE STACK</span>
-      <h3 style="margin-bottom:12px;">소프트웨어 스택</h3>
-      <p class="section-desc">오픈소스 기반 풀스택. 설계부터 가공까지 제로 라이선스 비용.</p>
-
-      <div class="card-grid">
-        <div class="card">
-          <div class="card-icon">&#9997;</div>
-          <h3>CAD: Fusion 360</h3>
-          <p>3D 모델링, 개인용 무료. 4축 CAM 포함. 알루미늄 적응형 클리어링.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">&#9881;</div>
-          <h3>펌웨어: grblHAL</h3>
-          <p>STM32F446. 4축 XYZA, VFD Modbus, 프로빙, 공구 테이블. 액티브 개발.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">&#128187;</div>
-          <h3>G-code: CNCjs</h3>
-          <p>Raspberry Pi 웹 UI. 4축 DRO, 매크로, 원격 접속. Node.js 기반.</p>
-        </div>
-      </div>
-
-      <h4 style="margin:32px 0 16px; color:var(--accent-blue);">grblHAL 핵심 파라미터</h4>
-      <div class="diagram-box">$100=640    ; X steps/mm (SFU1605 + 1/16 microstep)
-$101=640    ; Y steps/mm
-$102=640    ; Z steps/mm
-$103=800    ; A steps/degree (90:1 worm gear)
-
-$110=4000   ; X max rate (mm/min)
-$111=4000   ; Y max rate
-$112=2000   ; Z max rate
-$113=3600   ; A max rate (deg/min) = 10 RPM
-
-$120=200    ; X acceleration (mm/sec&sup2;)
-$121=200    ; Y acceleration
-$122=100    ; Z acceleration
-$123=30     ; A acceleration (deg/sec&sup2;)
-
-$22=1       ; Homing enable
-$30=24000   ; Max spindle RPM
-$1=255      ; Step idle = always ON (hold position)</div>
-
-      <h4 style="margin:32px 0 16px; color:var(--accent-blue);">워크플로우</h4>
-      <div class="diagram-box">Fusion 360 CAD  &rarr;  Fusion 360 CAM  &rarr;  grbl Post  &rarr;  .gcode
-                            (Toolpath)     (Processor)      |
-                                                             &darr;
-   Monitor &larr; CNCjs (Web UI) &larr; USB Serial &larr; grblHAL (STM32)
-     Feed Override                Raspberry Pi         4x DM556
-     Spindle Control              Port 8000            4x NEMA23</div>
-    </div>
-
-    <div class="divider"></div>
-
-    <!-- PRICE LOCK GATE -->
-    <div id="lock-gate" style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:48px 40px; text-align:center; margin:40px 0;">
-      <div style="font-size:3rem; margin-bottom:16px; opacity:0.6;">&#128274;</div>
-      <h3 style="margin-bottom:8px; color:var(--text-heading);">Restricted Section</h3>
-      <p style="color:var(--text-secondary); margin-bottom:24px; font-size:0.95rem;">BOM 및 예산 정보는 비공개입니다.</p>
-      <div style="display:inline-flex; gap:8px; align-items:center;">
-        <input type="password" id="lock-pw" placeholder="Password" style="background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 16px; color:var(--text-primary); font-size:14px; width:180px; outline:none; font-family:var(--font-main);" onfocus="this.style.borderColor='var(--accent-blue)'" onblur="this.style.borderColor='var(--border)'">
-        <button onclick="unlock()" style="background:var(--accent-blue); color:#fff; border:none; border-radius:var(--radius-sm); padding:10px 20px; font-size:14px; font-weight:600; cursor:pointer; font-family:var(--font-main); transition:background 0.2s;" onmouseover="this.style.background='#79c0ff'" onmouseout="this.style.background='var(--accent-blue)'">Unlock</button>
-      </div>
-      <p id="lock-err" style="color:var(--accent-red); margin-top:12px; font-size:0.85rem; display:none;">Incorrect password.</p>
-      <p style="margin-top:20px;"><a href="/cnc-milling-bom.html" style="color:var(--accent-blue); font-size:0.9rem;">&#128196; 전체 부품 목록 (Parts List) &rarr;</a></p>
-    </div>
-
-    <!-- P1 - BOM (LOCKED) -->
-    <div id="p1-bom" data-locked style="display:none">
-      <span class="section-label-green">BILL OF MATERIALS</span>
-      <h3 style="margin-bottom:24px;">CNC-M200 BOM + 원가</h3>
-
-      <table class="data-table">
-        <thead><tr><th>카테고리</th><th>항목</th><th class="center">수량</th><th class="num">단가 (&#8361;)</th><th class="num">소계 (&#8361;)</th></tr></thead>
-        <tbody>
-          <tr><td rowspan="5" style="font-weight:700; color:var(--accent-blue); vertical-align:middle;">A. 기구부</td><td>6061-T6 알루미늄 플레이트 (~54kg)</td><td class="center">12매</td><td class="num">-</td><td class="num">450,000</td></tr>
-          <tr><td>T-슬롯 테이블 250&times;250</td><td class="center">1</td><td class="num">60,000</td><td class="num">60,000</td></tr>
-          <tr><td>볼트/나사 (M5~M10)</td><td class="center">lot</td><td class="num">-</td><td class="num">50,000</td></tr>
-          <tr><td>다웰핀 (6mm, 8mm)</td><td class="center">20</td><td class="num">-</td><td class="num">10,000</td></tr>
-          <tr><td>방진 레벨링 발</td><td class="center">4</td><td class="num">5,000</td><td class="num">20,000</td></tr>
-
-          <tr><td rowspan="4" style="font-weight:700; color:var(--accent-blue); vertical-align:middle;">B. 리니어</td><td>HGR20 레일 (500+450+350mm)</td><td class="center">6</td><td class="num">~23,000</td><td class="num">136,000</td></tr>
-          <tr><td>HGH20CA 블록</td><td class="center">12</td><td class="num">12,000</td><td class="num">144,000</td></tr>
-          <tr><td>SFU1605 볼스크류 + BK/BF12</td><td class="center">3 set</td><td class="num">-</td><td class="num">119,000</td></tr>
-          <tr><td>커플링 + 너트하우징</td><td class="center">3</td><td class="num">-</td><td class="num">33,000</td></tr>
-
-          <tr><td rowspan="4" style="font-weight:700; color:var(--accent-blue); vertical-align:middle;">C. 스핀들</td><td>1kW 수냉 ER11 (65mm)</td><td class="center">1</td><td class="num">130,000</td><td class="num">130,000</td></tr>
-          <tr><td>1.5kW VFD (Huanyang)</td><td class="center">1</td><td class="num">90,000</td><td class="num">90,000</td></tr>
-          <tr><td>수냉킷 (펌프+튜브+물통)</td><td class="center">1</td><td class="num">-</td><td class="num">41,000</td></tr>
-          <tr><td>65mm 클램프 + ER11 풀세트</td><td class="center">1</td><td class="num">-</td><td class="num">53,000</td></tr>
-
-          <tr><td rowspan="3" style="font-weight:700; color:var(--accent-blue); vertical-align:middle;">D. 4축</td><td>로터리 헤드 (K11-100, 90:1)</td><td class="center">1</td><td class="num">250,000</td><td class="num">250,000</td></tr>
-          <tr><td>NEMA23 A축 모터</td><td class="center">1</td><td class="num">35,000</td><td class="num">35,000</td></tr>
-          <tr><td>심압대 (MT2, 65mm)</td><td class="center">1</td><td class="num">90,000</td><td class="num">90,000</td></tr>
-
-          <tr><td rowspan="3" style="font-weight:700; color:var(--accent-blue); vertical-align:middle;">E. 전동부</td><td>NEMA23 3.0Nm (XYZ)</td><td class="center">3</td><td class="num">35,000</td><td class="num">105,000</td></tr>
-          <tr><td>DM556 드라이버</td><td class="center">4</td><td class="num">25,000</td><td class="num">100,000</td></tr>
-          <tr><td>PSU (48V 750W + 24V 60W)</td><td class="center">2</td><td class="num">-</td><td class="num">150,000</td></tr>
-
-          <tr><td rowspan="2" style="font-weight:700; color:var(--accent-blue); vertical-align:middle;">F. 전자부</td><td>grblHAL 보드 + 센서 + 릴레이</td><td class="center">lot</td><td class="num">-</td><td class="num">166,500</td></tr>
-          <tr><td>배선 (케이블체인 + 커넥터 등)</td><td class="center">lot</td><td class="num">-</td><td class="num">150,000</td></tr>
-
-          <tr><td style="font-weight:700; color:var(--accent-blue);">G. 공구</td><td>바이스 + 엔드밀 + 계측기구 등</td><td class="center">lot</td><td class="num">-</td><td class="num">399,000</td></tr>
-
-          <tr class="total-row"><td colspan="4">CNC-M200 총 원가</td><td class="num" style="font-size:1.1rem;">&#8361;2,763,500</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============================================================
-     BUDGET SUMMARY
-     ============================================================ -->
-<section class="section" id="budget" data-locked style="display:none">
-  <div class="container">
-    <span class="section-label-orange">TOTAL BUDGET</span>
-    <h2 class="section-title">예산 총괄</h2>
-
-    <div class="cost-summary">
-      <div style="text-align:center;">
-        <div class="cost-label">CNC-M200 총 원가</div>
-        <div class="cost-big" style="color:var(--accent-blue);">&#8361;2,763,500</div>
-        <div class="cost-label" style="margin-top:4px;">~$2,000 USD</div>
-      </div>
-    </div>
-
-    <h4 style="margin:32px 0 16px; color:var(--accent-orange);">카테고리별 비용 구성</h4>
-    <table class="data-table">
-      <thead><tr><th>카테고리</th><th>내역</th><th class="num">금액 (&#8361;)</th><th class="num">비율</th></tr></thead>
-      <tbody>
-        <tr><td class="highlight">A. 기구부</td><td>알루미늄 플레이트, T-슬롯, 볼트, 다웰핀, 레벨링 발</td><td class="num">590,000</td><td class="num">21.4%</td></tr>
-        <tr><td class="highlight">B. 리니어</td><td>HGR20 레일, HGH20CA 블록, SFU1605 볼스크류, 커플링</td><td class="num">414,000</td><td class="num">15.0%</td></tr>
-        <tr><td class="highlight">C. 스핀들</td><td>1kW 수냉 스핀들, VFD, 수냉킷, 클램프+콜렛</td><td class="num">314,000</td><td class="num">11.4%</td></tr>
-        <tr><td class="highlight">D. 4축</td><td>로터리 헤드, A축 모터, 심압대</td><td class="num">375,000</td><td class="num">13.6%</td></tr>
-        <tr><td class="highlight">E. 전동부</td><td>NEMA23 모터, DM556 드라이버, PSU</td><td class="num">355,000</td><td class="num">12.8%</td></tr>
-        <tr><td class="highlight">F. 전자부</td><td>grblHAL 보드, 센서, 릴레이, 배선</td><td class="num">316,500</td><td class="num">11.5%</td></tr>
-        <tr><td class="highlight">G. 공구</td><td>바이스, 엔드밀, 계측기구</td><td class="num">399,000</td><td class="num">14.4%</td></tr>
-        <tr class="total-row"><td colspan="2">TOTAL</td><td class="num" style="font-size:1.1rem;">&#8361;2,763,500</td><td class="num">100%</td></tr>
-      </tbody>
-    </table>
-
-    <div class="note-box">
-      <strong>구매 전략:</strong> AliExpress 직구 시 국내 대비 30~50% 절감. 모터+드라이버 4세트 번들 구매 시 추가 15% 할인. Mean Well PSU는 국내 정품 구매 권장 (노이즈/안정성).
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     ROADMAP
-     ============================================================ -->
-<section class="section" id="roadmap">
-  <div class="container">
-    <span class="section-label-purple">DEVELOPMENT ROADMAP</span>
-    <h2 class="section-title">개발 로드맵</h2>
-    <p class="section-desc">부품 조달부터 첫 가공까지의 마일스톤.</p>
-
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-dot blue"></div>
-        <div class="timeline-date">Phase 1</div>
-        <div class="timeline-title">부품 조달 + BOM 확정</div>
-        <div class="timeline-desc">AliExpress 주문 (2~3주 배송). 알루미늄 플레이트 국내 절단 발주. 리니어 레일/볼스크류 세트 번들 주문.</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot blue"></div>
-        <div class="timeline-date">Phase 2</div>
-        <div class="timeline-title">프레임 가공 + 조립</div>
-        <div class="timeline-desc">플레이트 면삭, 볼트홀/다웰핀홀 가공. 베이스 &rarr; 컬럼 박스 &rarr; Z축 &rarr; 테이블 순차 조립.</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot green"></div>
-        <div class="timeline-date">Phase 3</div>
-        <div class="timeline-title">전자부 + 펌웨어</div>
-        <div class="timeline-desc">DIN레일 전장함 조립. grblHAL 플래시 + 파라미터 설정. DM556 전류/마이크로스텝 세팅. 호밍 테스트.</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot green"></div>
-        <div class="timeline-date">Phase 4</div>
-        <div class="timeline-title">캘리브레이션 + 첫 가공</div>
-        <div class="timeline-desc">트래밍 (다이얼 인디케이터). 알루미늄 테스트컷. 4축 로터리 정렬. 공구 길이 프로빙 매크로.</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot orange"></div>
-        <div class="timeline-date">Phase 5</div>
-        <div class="timeline-title">인클로저 + 최적화</div>
-        <div class="timeline-desc">폴리카보네이트 안전 인클로저. MQL 미스트 시스템. CNCjs 대시보드 커스텀. 운영 안정화.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     FOOTER
-     ============================================================ -->
-<div class="footer">
-  <p style="margin-bottom:12px;">
-    <a href="/pcb-drill.html">다른 프로젝트: PCB-D300 자동 드릴링 &rarr;</a>
-  </p>
-  <p style="margin-bottom:8px;">
-    <a href="https://sy-baek.shop">&larr; sy-baek.shop</a>
-  </p>
-  <p>CNC-M200: 4-Axis Milling Machine &mdash; Engineering Proposal v1.0</p>
-  <p>&copy; 2026 SY-BAEK Engineering. All rights reserved.</p>
-</div>
-
-</div>
-<script>
-function unlock(){var p=document.getElementById('lock-pw');if(p.value==='seung'){document.querySelectorAll('[data-locked]').forEach(function(el){el.style.display='';});document.getElementById('lock-gate').style.display='none';}else{document.getElementById('lock-err').style.display='block';p.value='';p.focus();}}
-document.getElementById('lock-pw').addEventListener('keydown',function(e){if(e.key==='Enter')unlock();});
-</script>
-</body>
-</html>

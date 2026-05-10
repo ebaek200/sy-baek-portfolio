@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html id="htmlRoot" lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PCB-D300 3D Assembly</title>
+<title id="pageTitle">PCB-D300 3D Assembly</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0d1117;overflow:hidden;font-family:'Noto Sans KR',sans-serif}
@@ -14,20 +14,31 @@ body{background:#0d1117;overflow:hidden;font-family:'Noto Sans KR',sans-serif}
 #legend div{display:flex;align-items:center;gap:8px;margin:3px 0}
 #legend span{width:12px;height:12px;border-radius:3px;display:inline-block}
 canvas{display:block}
+.lang-switch{position:fixed;top:16px;right:16px;z-index:9999;display:flex;gap:6px}
+.lang-switch a{padding:6px 12px;border-radius:6px;font-size:13px;font-weight:700;color:#8b949e;background:#21262d;border:1px solid #30363d;cursor:pointer;text-decoration:none;transition:all 0.2s;font-family:'Noto Sans KR',-apple-system,sans-serif}
+.lang-switch a.active{color:#58a6ff;border-color:#58a6ff;background:rgba(88,166,255,0.1)}
+.lang-switch a:hover{color:#58a6ff;border-color:#58a6ff}
 </style>
 </head>
 <body>
+<div class="lang-switch">
+  <a href="#" data-lang="ko" class="active">KO</a>
+  <a href="#" data-lang="en">EN</a>
+  <a href="#" data-lang="zh">中</a>
+  <a href="#" data-lang="hi">HI</a>
+</div>
+<a href="/pcb-drill.html" id="backLink" style="position:fixed;top:16px;left:16px;z-index:30;color:#8b949e;font-size:13px;font-weight:600;background:rgba(22,27,34,0.88);border:1px solid #30363d;border-radius:8px;padding:7px 16px;text-decoration:none;font-family:'Noto Sans KR',-apple-system,sans-serif;transition:color 0.2s,border-color 0.2s;" onmouseover="this.style.color='#58a6ff';this.style.borderColor='#58a6ff'" onmouseout="this.style.color='#8b949e';this.style.borderColor='#30363d'">&larr; <span data-i18n="backBtn">PCB-D300</span></a>
 <div id="info">
-  <h2>PCB-D300 — Auto-Drilling System</h2>
-  <span>마우스 드래그: 회전 | 스크롤: 줌 | 우클릭 드래그: 이동 | 부품 호버: 이름 표시</span>
+  <h2 data-i18n="title">PCB-D300 — Auto-Drilling System</h2>
+  <span data-i18n="instructions">마우스 드래그: 회전 | 스크롤: 줌 | 우클릭 드래그: 이동 | 부품 호버: 이름 표시</span>
 </div>
 <div id="label"></div>
 <div id="legend">
-  <div><span style="background:#7ee787"></span>A. 프레임/리니어</div>
-  <div><span style="background:#f0883e"></span>B. 전자부</div>
-  <div><span style="background:#bc8cff"></span>C. 워크홀딩</div>
-  <div><span style="background:#79c0ff"></span>D. 스핀들/드릴</div>
-  <div><span style="background:#e3b341"></span>PCB 작업영역</div>
+  <div><span style="background:#7ee787"></span><span data-i18n="catA">A. 프레임/리니어</span></div>
+  <div><span style="background:#f0883e"></span><span data-i18n="catB">B. 전자부</span></div>
+  <div><span style="background:#bc8cff"></span><span data-i18n="catC">C. 워크홀딩</span></div>
+  <div><span style="background:#79c0ff"></span><span data-i18n="catD">D. 스핀들/드릴</span></div>
+  <div><span style="background:#e3b341"></span><span data-i18n="catE">PCB 작업영역</span></div>
 </div>
 
 <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
@@ -94,102 +105,148 @@ function cyl(r,h,x,y,z,m,name,rx=0,rz=0){
 
 /* ===== Scale: 1 unit = 1cm ===== */
 
+const parts_i18n={
+  alBase:{ko:'알루미늄 베이스 (400×500×10mm)',en:'Aluminum Base (400×500×10mm)',zh:'铝基板 (400×500×10mm)',hi:'एल्यूमिनियम बेस (400×500×10mm)'},
+  xBeamFront:{ko:'2040 V-slot X축 빔 (전면 500mm)',en:'2040 V-slot X Beam (Front 500mm)',zh:'2040 V-slot X轴梁(前 500mm)',hi:'2040 V-slot X बीम (आगे 500mm)'},
+  xBeamRear:{ko:'2040 V-slot X축 빔 (후면 500mm)',en:'2040 V-slot X Beam (Rear 500mm)',zh:'2040 V-slot X轴梁(后 500mm)',hi:'2040 V-slot X बीम (पीछे 500mm)'},
+  gantryL:{ko:'갠트리 사이드 플레이트 L',en:'Gantry Side Plate L',zh:'门架侧板 L',hi:'गैंट्री साइड प्लेट L'},
+  gantryR:{ko:'갠트리 사이드 플레이트 R',en:'Gantry Side Plate R',zh:'门架侧板 R',hi:'गैंट्री साइड प्लेट R'},
+  yBeam:{ko:'2040 V-slot Y축 빔 (갠트리 400mm)',en:'2040 V-slot Y Beam (Gantry 400mm)',zh:'2040 V-slot Y轴梁(门架 400mm)',hi:'2040 V-slot Y बीम (गैंट्री 400mm)'},
+  zBeam:{ko:'2040 V-slot Z축 빔 (200mm)',en:'2040 V-slot Z Beam (200mm)',zh:'2040 V-slot Z轴梁(200mm)',hi:'2040 V-slot Z बीम (200mm)'},
+  zCarriage:{ko:'Z축 캐리지 플레이트',en:'Z Carriage Plate',zh:'Z轴滑车板',hi:'Z कैरिज प्लेट'},
+  xRailFront:{ko:'MGN12H X축 레일 (전면 300mm)',en:'MGN12H X Rail (Front 300mm)',zh:'MGN12H X轴导轨(前 300mm)',hi:'MGN12H X रेल (आगे 300mm)'},
+  xRailRear:{ko:'MGN12H X축 레일 (후면 300mm)',en:'MGN12H X Rail (Rear 300mm)',zh:'MGN12H X轴导轨(后 300mm)',hi:'MGN12H X रेल (पीछे 300mm)'},
+  xBlock:{ko:'MGN12H X블록',en:'MGN12H X Block',zh:'MGN12H X滑块',hi:'MGN12H X ब्लॉक'},
+  yRail:{ko:'MGN12H Y축 레일 (200mm)',en:'MGN12H Y Rail (200mm)',zh:'MGN12H Y轴导轨(200mm)',hi:'MGN12H Y रेल (200mm)'},
+  yBlock:{ko:'MGN12H Y블록',en:'MGN12H Y Block',zh:'MGN12H Y滑块',hi:'MGN12H Y ब्लॉक'},
+  zRail:{ko:'MGN9H Z축 레일 (100mm)',en:'MGN9H Z Rail (100mm)',zh:'MGN9H Z轴导轨(100mm)',hi:'MGN9H Z रेल (100mm)'},
+  zBlock:{ko:'MGN9H Z블록',en:'MGN9H Z Block',zh:'MGN9H Z滑块',hi:'MGN9H Z ब्लॉक'},
+  xScrew:{ko:'T8 X축 리드스크류 300mm',en:'T8 X Lead Screw 300mm',zh:'T8 X轴丝杆 300mm',hi:'T8 X लीड स्क्रू 300mm'},
+  yScrew:{ko:'T8 Y축 리드스크류 200mm',en:'T8 Y Lead Screw 200mm',zh:'T8 Y轴丝杆 200mm',hi:'T8 Y लीड स्क्रू 200mm'},
+  zScrew:{ko:'T8 Z축 리드스크류 80mm',en:'T8 Z Lead Screw 80mm',zh:'T8 Z轴丝杆 80mm',hi:'T8 Z लीड स्क्रू 80mm'},
+  coupX:{ko:'커플링 X축 5×8',en:'Coupling X 5×8',zh:'联轴器 X 5×8',hi:'युग्मन X 5×8'},
+  coupY:{ko:'커플링 Y축 5×8',en:'Coupling Y 5×8',zh:'联轴器 Y 5×8',hi:'युग्मन Y 5×8'},
+  coupZ:{ko:'커플링 Z축 5×8',en:'Coupling Z 5×8',zh:'联轴器 Z 5×8',hi:'युग्मन Z 5×8'},
+  motorX:{ko:'NEMA17 X축 모터 0.4Nm',en:'NEMA17 X Motor 0.4Nm',zh:'NEMA17 X轴马达 0.4Nm',hi:'NEMA17 X मोटर 0.4Nm'},
+  motorY:{ko:'NEMA17 Y축 모터 0.4Nm',en:'NEMA17 Y Motor 0.4Nm',zh:'NEMA17 Y轴马达 0.4Nm',hi:'NEMA17 Y मोटर 0.4Nm'},
+  motorZ:{ko:'NEMA17 Z축 모터 0.2Nm',en:'NEMA17 Z Motor 0.2Nm',zh:'NEMA17 Z轴马达 0.2Nm',hi:'NEMA17 Z मोटर 0.2Nm'},
+  spindle:{ko:'PCB 스핀들 200W ER11',en:'PCB Spindle 200W ER11',zh:'PCB 主轴 200W ER11',hi:'PCB स्पिंडल 200W ER11'},
+  collet:{ko:'ER11 콜렛',en:'ER11 Collet',zh:'ER11 筒夹',hi:'ER11 कोलेट'},
+  pfoot:{ko:'프레셔 풋 (스프링식)',en:'Pressure Foot (Spring)',zh:'压力脚(弹簧式)',hi:'दबाव पैर (वसंत)'},
+  speedCtrl:{ko:'스핀들 속도 컨트롤러',en:'Spindle Speed Controller',zh:'主轴速度控制器',hi:'स्पिंडल गति नियंत्रक'},
+  board:{ko:'MKS DLC32 GRBL 보드',en:'MKS DLC32 GRBL Board',zh:'MKS DLC32 GRBL 板',hi:'MKS DLC32 GRBL बोर्ड'},
+  driver:{ko:'TMC2209 드라이버',en:'TMC2209 Driver',zh:'TMC2209 驱动器',hi:'TMC2209 चालक'},
+  psu:{ko:'24V 10A PSU',en:'24V 10A PSU',zh:'24V 10A 电源',hi:'24V 10A पावर सप्लाई'},
+  limitSwitch:{ko:'리미트 스위치',en:'Limit Switch',zh:'限位开关',hi:'सीमा स्विच'},
+  estop:{ko:'비상정지 버튼',en:'E-Stop Button',zh:'紧急停止按钮',hi:'आपातकालीन स्टॉप'},
+  mdf:{ko:'희생판 MDF (200×300mm)',en:'Sacrificial Board MDF (200×300mm)',zh:'牺牲板 MDF (200×300mm)',hi:'बलिदान पट्ट MDF (200×300mm)'},
+  pcb:{ko:'PCB 샘플 (100×160×1.6mm)',en:'PCB Sample (100×160×1.6mm)',zh:'PCB 样品(100×160×1.6mm)',hi:'PCB नमूना (100×160×1.6mm)'},
+  clampL:{ko:'PCB 클램프 바 L',en:'PCB Clamp Bar L',zh:'PCB 夹紧杆 L',hi:'PCB क्लैम्प बार L'},
+  clampR:{ko:'PCB 클램프 바 R',en:'PCB Clamp Bar R',zh:'PCB 夹紧杆 R',hi:'PCB क्लैम्प बार R'},
+  dowel:{ko:'다웰핀 1.0mm',en:'Dowel Pin 1.0mm',zh:'定位销 1.0mm',hi:'डोवेल पिन 1.0mm'},
+  camera:{ko:'USB 현미경 카메라 5MP',en:'USB Microscope Camera 5MP',zh:'USB 显微镜摄像头 5MP',hi:'USB माइक्रोस्कोप कैमरा 5MP'}
+};
+
+function getPartName(key,n){
+  return parts_i18n[key]?.[window._lang]||parts_i18n[key]?.ko||(n||key);
+}
+
 /* A. FRAME */
 // Aluminum base plate 40×1×50cm (400×500×10mm)
-box(40,1,50, 0,0.5,0, M.base,'알루미늄 베이스 (400×500×10mm)');
+box(40,1,50, 0,0.5,0, M.base,getPartName('alBase'));
 
 // 2040 V-slot X beams (along X=50cm direction, on each side of base)
-box(50,4,2, 0,3,18, M.profile,'2040 V-slot X축 빔 (전면 500mm)');
-box(50,4,2, 0,3,-18, M.profile,'2040 V-slot X축 빔 (후면 500mm)');
+box(50,4,2, 0,3,18, M.profile,getPartName('xBeamFront'));
+box(50,4,2, 0,3,-18, M.profile,getPartName('xBeamRear'));
 
 // Gantry side plates (vertical, connect X beams to Y bridge)
-box(0.8,14,2, 5,9,18, M.plate,'갠트리 사이드 플레이트 L');
-box(0.8,14,2, 5,9,-18, M.plate,'갠트리 사이드 플레이트 R');
+box(0.8,14,2, 5,9,18, M.plate,getPartName('gantryL'));
+box(0.8,14,2, 5,9,-18, M.plate,getPartName('gantryR'));
 
 // 2040 V-slot Y beams (gantry bridge, along Z=40cm direction)
-box(2,4,36, 5,16,0, M.profile,'2040 V-slot Y축 빔 (갠트리 400mm)');
+box(2,4,36, 5,16,0, M.profile,getPartName('yBeam'));
 
 // Z-axis vertical beam
-box(2,20,4, 5,22,0, M.profile,'2040 V-slot Z축 빔 (200mm)');
+box(2,20,4, 5,22,0, M.profile,getPartName('zBeam'));
 
 // Z carriage plate
-box(0.6,8,8, 7,18,0, M.plate,'Z축 캐리지 플레이트');
+box(0.6,8,8, 7,18,0, M.plate,getPartName('zCarriage'));
 
 /* B. LINEAR RAILS */
 // MGN12H X-axis rails (on X beams, 300mm long)
-box(30,0.8,1.2, 0,5.4,17.5, M.rail,'MGN12H X축 레일 (전면 300mm)');
-box(30,0.8,1.2, 0,5.4,-17.5, M.rail,'MGN12H X축 레일 (후면 300mm)');
+box(30,0.8,1.2, 0,5.4,17.5, M.rail,getPartName('xRailFront'));
+box(30,0.8,1.2, 0,5.4,-17.5, M.rail,getPartName('xRailRear'));
 // X blocks
 [[5,6,17.5],[5,6,-17.5]].forEach((p,i)=>{
-  box(2.7,1.5,2, p[0],p[1],p[2], M.block,'MGN12H X블록 #'+(i+1));
+  box(2.7,1.5,2, p[0],p[1],p[2], M.block,getPartName('xBlock')+' #'+(i+1));
 });
 
 // MGN12H Y-axis rails (on gantry bridge, 200mm)
-box(1.2,0.8,20, 5.8,18.4,0, M.rail,'MGN12H Y축 레일 (200mm)');
+box(1.2,0.8,20, 5.8,18.4,0, M.rail,getPartName('yRail'));
 // Y block
-box(2,1.5,2.7, 5.8,19.3,0, M.block,'MGN12H Y블록');
+box(2,1.5,2.7, 5.8,19.3,0, M.block,getPartName('yBlock'));
 
 // MGN9H Z-axis rail (vertical, 100mm)
-box(0.9,10,0.8, 4.2,22,0, M.rail,'MGN9H Z축 레일 (100mm)');
+box(0.9,10,0.8, 4.2,22,0, M.rail,getPartName('zRail'));
 // Z block
-box(1.5,2,2, 4.2,18,0, M.block,'MGN9H Z블록');
+box(1.5,2,2, 4.2,18,0, M.block,getPartName('zBlock'));
 
 // T8 Lead screws
-cyl(0.4,28, 0,5,0, M.screw,'T8 X축 리드스크류 300mm', 0,Math.PI/2);
-cyl(0.4,18, 5,18,0, M.screw,'T8 Y축 리드스크류 200mm', Math.PI/2,0);
-cyl(0.4,8, 4.5,22,0, M.screw,'T8 Z축 리드스크류 80mm');
+cyl(0.4,28, 0,5,0, M.screw,getPartName('xScrew'), 0,Math.PI/2);
+cyl(0.4,18, 5,18,0, M.screw,getPartName('yScrew'), Math.PI/2,0);
+cyl(0.4,8, 4.5,22,0, M.screw,getPartName('zScrew'));
 
 // Couplings
-cyl(1,2, -15,5,0, M.block,'커플링 X축 5×8');
-cyl(1,2, 5,9,9, M.block,'커플링 Y축 5×8');
-cyl(1,2, 4.5,32,0, M.block,'커플링 Z축 5×8');
+cyl(1,2, -15,5,0, M.block,getPartName('coupX'));
+cyl(1,2, 5,9,9, M.block,getPartName('coupY'));
+cyl(1,2, 4.5,32,0, M.block,getPartName('coupZ'));
 
 /* C. MOTORS */
 // NEMA17 XY motors
-box(4.2,4.2,4, -18,5,0, M.motor,'NEMA17 X축 모터 0.4Nm');
-box(4.2,4.2,4, 5,5,12, M.motor,'NEMA17 Y축 모터 0.4Nm');
+box(4.2,4.2,4, -18,5,0, M.motor,getPartName('motorX'));
+box(4.2,4.2,4, 5,5,12, M.motor,getPartName('motorY'));
 // NEMA17 Z motor (smaller)
-box(4.2,3.4,4.2, 4.5,34,0, M.motor,'NEMA17 Z축 모터 0.2Nm');
+box(4.2,3.4,4.2, 4.5,34,0, M.motor,getPartName('motorZ'));
 
 /* D. SPINDLE */
 // PCB spindle body
-cyl(2,12, 9,14,0, M.spindle,'PCB 스핀들 200W ER11');
+cyl(2,12, 9,14,0, M.spindle,getPartName('spindle'));
 // ER11 collet
-cyl(0.8,2, 9,7,0, M.collet,'ER11 콜렛');
+cyl(0.8,2, 9,7,0, M.collet,getPartName('collet'));
 // Pressure foot
-cyl(1.5,1.5, 9,7.5,0, M.pfoot,'프레셔 풋 (스프링식)');
+cyl(1.5,1.5, 9,7.5,0, M.pfoot,getPartName('pfoot'));
 // Speed controller
-box(5,3,4, 15,2,-18, M.driver,'스핀들 속도 컨트롤러');
+box(5,3,4, 15,2,-18, M.driver,getPartName('speedCtrl'));
 
 /* E. ELECTRONICS */
 // MKS DLC32 board
-box(8,1.5,6, -15,2,-18, M.board,'MKS DLC32 GRBL 보드');
+box(8,1.5,6, -15,2,-18, M.board,getPartName('board'));
 // TMC2209 drivers
 for(let i=0;i<3;i++){
-  box(1.5,1,2, -13+i*2.5,3.2,-18, M.driver,'TMC2209 드라이버 #'+(i+1));
+  box(1.5,1,2, -13+i*2.5,3.2,-18, M.driver,getPartName('driver')+' #'+(i+1));
 }
 // 24V PSU
-box(10,4,6, -15,2,22, M.psu,'24V 10A PSU');
+box(10,4,6, -15,2,22, M.psu,getPartName('psu'));
 // Limit switches (tiny)
 [[-14,5.8,17],[-14,5.8,-17],[5,5.8,17],[5,5.8,-17],[4,27,1],[4,15,1]].forEach((p,i)=>{
-  box(1,0.8,0.8, p[0],p[1],p[2], mat(0xf85149),'리미트 스위치 #'+(i+1));
+  box(1,0.8,0.8, p[0],p[1],p[2], mat(0xf85149),getPartName('limitSwitch')+' #'+(i+1));
 });
 // E-stop
-cyl(1.2,1, -20,3,22, mat(0xf85149),'비상정지 버튼');
+cyl(1.2,1, -20,3,22, mat(0xf85149),getPartName('estop'));
 
 /* F. WORK AREA */
 // MDF sacrificial board
-box(20,0.5,30, 0,1.3,0, M.mdf,'희생판 MDF (200×300mm)');
+box(20,0.5,30, 0,1.3,0, M.mdf,getPartName('mdf'));
 // PCB sample (green)
-box(10,0.16,16, 0,1.7,0, M.pcb,'PCB 샘플 (100×160×1.6mm)');
+box(10,0.16,16, 0,1.7,0, M.pcb,getPartName('pcb'));
 // Clamp bars
-box(1,1.5,30, -10.5,2,0, M.clamp,'PCB 클램프 바 L');
-box(1,1.5,30, 10.5,2,0, M.clamp,'PCB 클램프 바 R');
+box(1,1.5,30, -10.5,2,0, M.clamp,getPartName('clampL'));
+box(1,1.5,30, 10.5,2,0, M.clamp,getPartName('clampR'));
 // Dowel pins
-cyl(0.1,1, -8,2,12, M.dowel,'다웰핀 1.0mm');
-cyl(0.1,1, 8,2,12, M.dowel,'다웰핀 1.0mm');
+cyl(0.1,1, -8,2,12, M.dowel,getPartName('dowel'));
+cyl(0.1,1, 8,2,12, M.dowel,getPartName('dowel'));
 // USB microscope
-cyl(1,3, 15,6,10, M.cam,'USB 현미경 카메라 5MP');
+cyl(1,3, 15,6,10, M.cam,getPartName('camera'));
 
 /* Hover label */
 const raycaster=new THREE.Raycaster();
@@ -222,6 +279,89 @@ window.addEventListener('resize',()=>{
   ctrl.update();
   renderer.render(scene,camera);
 })();
+</script>
+
+<script>
+window._lang='ko';
+
+const T={
+  ko:{
+    title:'PCB-D300 — Auto-Drilling System',
+    instructions:'마우스 드래그: 회전 | 스크롤: 줌 | 우클릭 드래그: 이동 | 부품 호버: 이름 표시',
+    backBtn:'PCB-D300',
+    catA:'A. 프레임/리니어',
+    catB:'B. 전자부',
+    catC:'C. 워크홀딩',
+    catD:'D. 스핀들/드릴',
+    catE:'PCB 작업영역'
+  },
+  en:{
+    title:'PCB-D300 — Auto-Drilling System',
+    instructions:'Mouse Drag: Rotate | Scroll: Zoom | Right-Click Drag: Pan | Hover: Show Part Name',
+    backBtn:'PCB-D300',
+    catA:'A. Frame / Linear Rails',
+    catB:'B. Electronics',
+    catC:'C. Work Holding',
+    catD:'D. Spindle / Drill',
+    catE:'PCB Work Area'
+  },
+  zh:{
+    title:'PCB-D300 — 自动钻孔系统',
+    instructions:'鼠标拖动: 旋转 | 滚轮: 缩放 | 右键拖动: 平移 | 悬停: 显示部件名称',
+    backBtn:'PCB-D300',
+    catA:'A. 框架/线性导轨',
+    catB:'B. 电子部件',
+    catC:'C. 工件夹持',
+    catD:'D. 主轴/钻头',
+    catE:'PCB 工作区'
+  },
+  hi:{
+    title:'PCB-D300 — स्वचालित ड्रिलिंग सिस्टम',
+    instructions:'माउस ड्रैग: घुमाएं | स्क्रॉल: ज़ूम करें | दाहिना क्लिक ड्रैग: पैन करें | होवर: पार्ट नाम दिखाएं',
+    backBtn:'PCB-D300',
+    catA:'A. फ्रेम / रैखिक रेल',
+    catB:'B. इलेक्ट्रॉनिक्स',
+    catC:'C. वर्क होल्डिंग',
+    catD:'D. स्पिंडल / ड्रिल',
+    catE:'PCB कार्य क्षेत्र'
+  }
+};
+
+function applyLang(lang){
+  if(!T[lang]) lang='ko';
+  window._lang=lang;
+  document.documentElement.lang=lang;
+  document.getElementById('pageTitle').textContent=T[lang].title;
+
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    if(T[lang][key]){
+      el.textContent=T[lang][key];
+    }
+  });
+
+  localStorage.setItem('pcb3d_lang',lang);
+
+  document.querySelectorAll('.lang-switch a').forEach(a=>{
+    a.classList.toggle('active',a.dataset.lang===lang);
+  });
+}
+
+function initLang(){
+  const urlLang=new URLSearchParams(location.search).get('lang');
+  const savedLang=localStorage.getItem('pcb3d_lang');
+  const lang=urlLang||savedLang||'ko';
+  applyLang(lang);
+}
+
+document.querySelectorAll('.lang-switch a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    applyLang(a.dataset.lang);
+  });
+});
+
+initLang();
 </script>
 </body>
 </html>

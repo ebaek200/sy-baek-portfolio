@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" id="html-root">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PCB-D300 Parts Photo Catalog</title>
+<title data-i18n="title">PCB-D300 Parts Photo Catalog</title>
+<meta name="description" content="PCB-D300 Parts Catalog - 34 components" data-i18n-attr="content:description">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
@@ -16,6 +17,10 @@
   --font:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
 }
 body{font-family:var(--font);background:var(--bg);color:var(--t1);line-height:1.6;font-size:15px;min-height:100vh;-webkit-font-smoothing:antialiased}
+.lang-switch{position:fixed;top:16px;right:16px;z-index:9999;display:flex;gap:6px}
+.lang-switch a{padding:6px 12px;border-radius:6px;font-size:13px;font-weight:700;color:#8b949e;background:#21262d;border:1px solid #30363d;cursor:pointer;text-decoration:none;transition:all 0.2s}
+.lang-switch a.active{color:#58a6ff;border-color:#58a6ff;background:rgba(88,166,255,0.1)}
+.lang-switch a:hover{color:#79c0ff;border-color:#79c0ff}
 .wrap{max-width:1200px;margin:0 auto;padding:40px 24px 60px}
 h1{color:var(--th);font-size:1.8rem;text-align:center;margin-bottom:6px}
 h1 span{color:var(--green)}
@@ -39,71 +44,362 @@ h1 span{color:var(--green)}
 </style>
 </head>
 <body>
+<div class="lang-switch">
+  <a href="#" data-lang="ko" class="active">KO</a>
+  <a href="#" data-lang="en">EN</a>
+  <a href="#" data-lang="zh">中</a>
+  <a href="#" data-lang="hi">HI</a>
+</div>
+
 <div class="wrap">
+<p style="margin-bottom:24px;">
+  <a href="/pcb-drill.html" style="color:var(--t2);font-size:0.88rem;text-decoration:none;display:inline-flex;align-items:center;gap:4px;" onmouseover="this.style.color=getComputedStyle(document.documentElement).getPropertyValue('--blue')" onmouseout="this.style.color=getComputedStyle(document.documentElement).getPropertyValue('--t2')" data-i18n="backBtn">&larr; PCB-D300 설계서</a>
+</p>
 <h1>PCB-D300 <span>Parts Catalog</span></h1>
-<p class="sub">각 부품을 클릭하면 구글 이미지 검색이 열립니다 — 34개 부품, 4개 카테고리</p>
+<p class="sub" data-i18n="subtitle">각 부품을 클릭하면 구글 이미지 검색이 열립니다 — 34개 부품, 4개 카테고리</p>
 
 <div id="app"></div>
 
-<div class="footer">&copy; 2026 SY-BAEK Engineering &mdash; PCB-D300 Auto-Drilling System</div>
+<div class="footer">
+  <p style="margin-bottom:10px;">
+    <a href="/pcb-drill.html" style="color:var(--green);" data-i18n="footerSpec">&larr; PCB-D300 설계서</a>
+    &nbsp;&middot;&nbsp;
+    <a href="/pcb-drill-purchase.html" style="color:var(--orange);" data-i18n="footerGuide">구매 가이드 + 조립</a>
+    &nbsp;&middot;&nbsp;
+    <a href="/pcb-drill-bom.html" style="color:var(--cyan);" data-i18n="footerBom">BOM + 원가</a>
+    &nbsp;&middot;&nbsp;
+    <a href="/pcb-drill-3d.html" style="color:var(--purple);" data-i18n="footerViewer">3D 조립 뷰어</a>
+  </p>
+  <p><span data-i18n="copyright">&copy; 2026 SY-BAEK Engineering &mdash; PCB-D300 Auto-Drilling System</span></p>
+</div>
 </div>
 
 <script>
+const T={
+  ko:{
+    title:'PCB-D300 부품 카탈로그',
+    description:'PCB-D300 부품 카탈로그 - 34개 부품',
+    backBtn:'← PCB-D300 설계서',
+    subtitle:'각 부품을 클릭하면 구글 이미지 검색이 열립니다 — 34개 부품, 4개 카테고리',
+    footerSpec:'← PCB-D300 설계서',
+    footerGuide:'구매 가이드 + 조립',
+    footerBom:'BOM + 원가',
+    footerViewer:'3D 조립 뷰어',
+    copyright:'© 2026 SY-BAEK Engineering — PCB-D300 자동 드릴링 시스템',
+    catA:'기구부 (프레임 + 리니어)',
+    catB:'전자부 (모터 + 컨트롤러 + 전원)',
+    catC:'워크홀딩 + 정렬',
+    catD:'드릴 비트 + 콜렛',
+    itemCount:'개',
+    clickSearch:'클릭 → 이미지 검색',
+    p1n:'2040 V-slot 프로파일 500mm', p1s:'X축 베이스',
+    p2n:'2040 V-slot 프로파일 400mm', p2s:'Y축',
+    p3n:'2040 V-slot 프로파일 200mm', p3s:'Z축',
+    p4n:'MGN12H 리니어레일 300mm', p4s:'X축, 블록 포함',
+    p5n:'MGN12H 리니어레일 200mm', p5s:'Y축, 블록 포함',
+    p6n:'MGN9H 리니어레일 100mm', p6s:'Z축, 경량',
+    p7n:'T8 리드스크류 300mm', p7s:'2mm 피치, X축',
+    p8n:'T8 리드스크류 200mm', p8s:'2mm 피치, Y축',
+    p9n:'T8 리드스크류 80mm', p9s:'1mm 피치, Z축 미세제어',
+    p10n:'알루미늄 베이스', p10s:'300×400×10mm 머신 베드',
+    p11n:'갠트리/캐리지 플레이트', p11s:'6~8mm 알루미늄 3매',
+    p12n:'커플링 5×8 + 볼트류', p12s:'모터-스크류 연결',
+    p13n:'NEMA17 스테퍼 0.4Nm', p13s:'XY축, 42mm',
+    p14n:'NEMA17 스테퍼 0.2Nm', p14s:'Z축, 경량 고속',
+    p15n:'PCB 스핀들 200W ER11', p15s:'10,000~30,000 RPM 브러시리스',
+    p16n:'스핀들 속도 컨트롤러', p16s:'PWM 제어 RPM 조절',
+    p17n:'GRBL CNC 보드 (MKS DLC32)', p17s:'3축 ESP32 기반',
+    p18n:'TMC2209 드라이버', p18s:'저소음 1/256 마이크로스텝',
+    p19n:'24V 10A PSU', p19s:'메인 전원, 스위칭',
+    p20n:'리미트 스위치', p20s:'마이크로 스위치 XYZ 양단',
+    p21n:'비상정지 + 배선', p21s:'E-Stop 버튼 + 배선',
+    p22n:'희생판 MDF', p22s:'200×300mm 5매',
+    p23n:'PCB 클램프 바', p23s:'알루미늄 L형 고정용',
+    p24n:'정밀 다웰핀 1.0mm', p24s:'PCB 위치결정 반복 정밀도',
+    p25n:'프레셔 풋 (스프링식)', p25s:'2~4N PCB 들림/버 방지',
+    p26n:'USB 현미경 카메라', p26s:'5MP 정렬 확인용',
+    p27n:'∅0.6mm 카바이드 드릴', p27s:'비아 홀, 30,000 RPM',
+    p28n:'∅0.8mm 카바이드 드릴', p28s:'IC 핀, 29,842 RPM',
+    p29n:'∅1.0mm 카바이드 드릴', p29s:'표준 부품, 23,873 RPM',
+    p30n:'∅1.2mm 카바이드 드릴', p30s:'헤더 핀, 19,894 RPM',
+    p31n:'∅1.5mm 카바이드 드릴', p31s:'대형 부품, 15,915 RPM',
+    p32n:'∅2.0mm 카바이드 드릴', p32s:'마운트 홀, 11,937 RPM',
+    p33n:'∅3.175mm (1/8") 카바이드 드릴', p33s:'보드 고정홀, 7,519 RPM',
+    p34n:'ER11 콜렛 세트', p34s:'스핀들 장착용'
+  },
+  en:{
+    title:'PCB-D300 Parts Catalog',
+    description:'PCB-D300 Parts Catalog - 34 Components',
+    backBtn:'← PCB-D300 Schematic',
+    subtitle:'Click each part to view Google Images — 34 components, 4 categories',
+    footerSpec:'← PCB-D300 Schematic',
+    footerGuide:'Purchase Guide + Assembly',
+    footerBom:'BOM + Cost',
+    footerViewer:'3D Assembly Viewer',
+    copyright:'© 2026 SY-BAEK Engineering — PCB-D300 Auto-Drilling System',
+    catA:'Structure (Frame + Linear)',
+    catB:'Electronics (Motor + Controller + Power)',
+    catC:'Workholder + Alignment',
+    catD:'Drill Bits + Collet',
+    itemCount:'parts',
+    clickSearch:'Click → Image Search',
+    p1n:'2040 V-slot Profile 500mm', p1s:'X-axis Base',
+    p2n:'2040 V-slot Profile 400mm', p2s:'Y-axis',
+    p3n:'2040 V-slot Profile 200mm', p3s:'Z-axis',
+    p4n:'MGN12H Linear Rail 300mm', p4s:'X-axis, Block Included',
+    p5n:'MGN12H Linear Rail 200mm', p5s:'Y-axis, Block Included',
+    p6n:'MGN9H Linear Rail 100mm', p6s:'Z-axis, Lightweight',
+    p7n:'T8 Lead Screw 300mm', p7s:'2mm Pitch, X-axis',
+    p8n:'T8 Lead Screw 200mm', p8s:'2mm Pitch, Y-axis',
+    p9n:'T8 Lead Screw 80mm', p9s:'1mm Pitch, Fine Z-control',
+    p10n:'Aluminum Base', p10s:'300×400×10mm Machine Bed',
+    p11n:'Gantry/Carriage Plate', p11s:'6~8mm Aluminum, 3 pcs',
+    p12n:'Coupling 5×8 + Bolts', p12s:'Motor-Screw Connection',
+    p13n:'NEMA17 Stepper 0.4Nm', p13s:'XY-axis, 42mm',
+    p14n:'NEMA17 Stepper 0.2Nm', p14s:'Z-axis, Lightweight High-speed',
+    p15n:'PCB Spindle 200W ER11', p15s:'10,000~30,000 RPM Brushless',
+    p16n:'Spindle Speed Controller', p16s:'PWM Control RPM Adjust',
+    p17n:'GRBL CNC Board (MKS DLC32)', p17s:'3-axis ESP32 Based',
+    p18n:'TMC2209 Driver', p18s:'Silent 1/256 Microstepping',
+    p19n:'24V 10A PSU', p19s:'Main Power, Switched',
+    p20n:'Limit Switch', p20s:'Micro Switch XYZ Both Ends',
+    p21n:'Emergency Stop + Wiring', p21s:'E-Stop Button + Cable Kit',
+    p22n:'MDF Sacrificial Board', p22s:'200×300mm, 5 pcs',
+    p23n:'PCB Clamp Bar', p23s:'Aluminum L-bracket Mount',
+    p24n:'Precision Dowel Pin 1.0mm', p24s:'PCB Positioning Repeatability',
+    p25n:'Pressure Foot (Spring Type)', p25s:'2~4N PCB Lift/Burr Prevention',
+    p26n:'USB Microscope Camera', p26s:'5MP Alignment Check',
+    p27n:'∅0.6mm Carbide Drill', p27s:'Via Hole, 30,000 RPM',
+    p28n:'∅0.8mm Carbide Drill', p28s:'IC Pin, 29,842 RPM',
+    p29n:'∅1.0mm Carbide Drill', p29s:'Standard, 23,873 RPM',
+    p30n:'∅1.2mm Carbide Drill', p30s:'Header Pin, 19,894 RPM',
+    p31n:'∅1.5mm Carbide Drill', p31s:'Large Component, 15,915 RPM',
+    p32n:'∅2.0mm Carbide Drill', p32s:'Mounting Hole, 11,937 RPM',
+    p33n:'∅3.175mm (1/8") Carbide Drill', p33s:'Board Fixing Hole, 7,519 RPM',
+    p34n:'ER11 Collet Set', p34s:'Spindle Mount'
+  },
+  zh:{
+    title:'PCB-D300 零件目录',
+    description:'PCB-D300 零件目录 - 34 个零件',
+    backBtn:'← PCB-D300 设计图纸',
+    subtitle:'点击每个零件查看谷歌图片 — 34 个零件，4 个类别',
+    footerSpec:'← PCB-D300 设计图纸',
+    footerGuide:'采购指南 + 装配',
+    footerBom:'物料清单 + 成本',
+    footerViewer:'3D 装配查看器',
+    copyright:'© 2026 SY-BAEK 工程公司 — PCB-D300 自动钻孔系统',
+    catA:'结构件 (框架 + 直线导轨)',
+    catB:'电气部分 (电机 + 控制器 + 电源)',
+    catC:'夹持 + 对齐',
+    catD:'钻头 + 夹头',
+    itemCount:'个零件',
+    clickSearch:'点击 → 图片搜索',
+    p1n:'2040 V-slot 型材 500mm', p1s:'X 轴底座',
+    p2n:'2040 V-slot 型材 400mm', p2s:'Y 轴',
+    p3n:'2040 V-slot 型材 200mm', p3s:'Z 轴',
+    p4n:'MGN12H 直线导轨 300mm', p4s:'X 轴，含滑块',
+    p5n:'MGN12H 直线导轨 200mm', p5s:'Y 轴，含滑块',
+    p6n:'MGN9H 直线导轨 100mm', p6s:'Z 轴，轻型',
+    p7n:'T8 丝杆 300mm', p7s:'2mm 螺距，X 轴',
+    p8n:'T8 丝杆 200mm', p8s:'2mm 螺距，Y 轴',
+    p9n:'T8 丝杆 80mm', p9s:'1mm 螺距，Z 轴精细控制',
+    p10n:'铝基座', p10s:'300×400×10mm 加工床',
+    p11n:'龙门/托架板', p11s:'6~8mm 铝，3 个',
+    p12n:'联轴器 5×8 + 螺栓', p12s:'电机-丝杆连接',
+    p13n:'NEMA17 步进电机 0.4Nm', p13s:'XY 轴，42mm',
+    p14n:'NEMA17 步进电机 0.2Nm', p14s:'Z 轴，轻量级高速',
+    p15n:'PCB 钻头 200W ER11', p15s:'10,000~30,000 RPM 无刷',
+    p16n:'主轴速度控制器', p16s:'PWM 控制 RPM 调节',
+    p17n:'GRBL CNC 控制板 (MKS DLC32)', p17s:'3 轴 ESP32 基础',
+    p18n:'TMC2209 驱动器', p18s:'静音 1/256 细分',
+    p19n:'24V 10A 电源', p19s:'主电源，开关式',
+    p20n:'限位开关', p20s:'微动开关 XYZ 两端',
+    p21n:'紧急停止 + 布线', p21s:'E-Stop 按钮 + 线缆组件',
+    p22n:'MDF 牺牲板', p22s:'200×300mm，5 个',
+    p23n:'PCB 夹杆', p23s:'铝 L 型支架安装',
+    p24n:'精密定位销 1.0mm', p24s:'PCB 位置重复性',
+    p25n:'压力脚 (弹簧式)', p25s:'2~4N PCB 防抬/防毛刺',
+    p26n:'USB 显微镜摄像头', p26s:'5MP 对齐检查',
+    p27n:'∅0.6mm 硬质合金钻', p27s:'过孔，30,000 RPM',
+    p28n:'∅0.8mm 硬质合金钻', p28s:'IC 引脚，29,842 RPM',
+    p29n:'∅1.0mm 硬质合金钻', p29s:'标准，23,873 RPM',
+    p30n:'∅1.2mm 硬质合金钻', p30s:'排针，19,894 RPM',
+    p31n:'∅1.5mm 硬质合金钻', p31s:'大型器件，15,915 RPM',
+    p32n:'∅2.0mm 硬质合金钻', p32s:'安装孔，11,937 RPM',
+    p33n:'∅3.175mm (1/8") 硬质合金钻', p33s:'板固定孔，7,519 RPM',
+    p34n:'ER11 夹头组件', p34s:'主轴安装'
+  },
+  hi:{
+    title:'PCB-D300 पार्ट्स कैटलॉग',
+    description:'PCB-D300 पार्ट्स कैटलॉग - 34 घटक',
+    backBtn:'← PCB-D300 योजना',
+    subtitle:'प्रत्येक भाग पर क्लिक करके Google इमेजेस देखें — 34 घटक, 4 श्रेणियां',
+    footerSpec:'← PCB-D300 योजना',
+    footerGuide:'खरीद गाइड + असेंबली',
+    footerBom:'बीओएम + लागत',
+    footerViewer:'3D असेंबली व्यूअर',
+    copyright:'© 2026 SY-BAEK इंजीनियरिंग — PCB-D300 ऑटो-ड्रिलिंग सिस्टम',
+    catA:'संरचना (फ्रेम + रैखिक)',
+    catB:'इलेक्ट्रॉनिक्स (मोटर + कंट्रोलर + पावर)',
+    catC:'वर्क होल्डिंग + संरेखण',
+    catD:'ड्रिल बिट्स + कोलेट',
+    itemCount:'भाग',
+    clickSearch:'क्लिक करें → इमेज सर्च',
+    p1n:'2040 V-slot प्रोफाइल 500mm', p1s:'X-अक्ष आधार',
+    p2n:'2040 V-slot प्रोफाइल 400mm', p2s:'Y-अक्ष',
+    p3n:'2040 V-slot प्रोफाइल 200mm', p3s:'Z-अक्ष',
+    p4n:'MGN12H रैखिक रेल 300mm', p4s:'X-अक्ष, ब्लॉक सहित',
+    p5n:'MGN12H रैखिक रेल 200mm', p5s:'Y-अक्ष, ब्लॉक सहित',
+    p6n:'MGN9H रैखिक रेल 100mm', p6s:'Z-अक्ष, हल्के वजन',
+    p7n:'T8 लीड स्क्रू 300mm', p7s:'2mm पिच, X-अक्ष',
+    p8n:'T8 लीड स्क्रू 200mm', p8s:'2mm पिच, Y-अक्ष',
+    p9n:'T8 लीड स्क्रू 80mm', p9s:'1mm पिच, सूक्ष्म Z-नियंत्रण',
+    p10n:'एल्यूमीनियम आधार', p10s:'300×400×10mm मशीन बेड',
+    p11n:'गैंट्री/कैरिज प्लेट', p11s:'6~8mm एल्यूमीनियम, 3 पीसी',
+    p12n:'कपलिंग 5×8 + बोल्ट', p12s:'मोटर-स्क्रू कनेक्शन',
+    p13n:'NEMA17 स्टेपर 0.4Nm', p13s:'XY-अक्ष, 42mm',
+    p14n:'NEMA17 स्टेपर 0.2Nm', p14s:'Z-अक्ष, हल्का उच्च-गति',
+    p15n:'PCB स्पिंडल 200W ER11', p15s:'10,000~30,000 RPM ब्रशलेस',
+    p16n:'स्पिंडल स्पीड कंट्रोलर', p16s:'PWM नियंत्रण RPM समायोजन',
+    p17n:'GRBL CNC बोर्ड (MKS DLC32)', p17s:'3-अक्ष ESP32 आधारित',
+    p18n:'TMC2209 ड्राइवर', p18s:'शांत 1/256 माइक्रोस्टेपिंग',
+    p19n:'24V 10A PSU', p19s:'मुख्य पावर, स्विच्ड',
+    p20n:'सीमा स्विच', p20s:'माइक्रो स्विच XYZ दोनों सिरों',
+    p21n:'आपातकालीन बंद + वायरिंग', p21s:'E-Stop बटन + केबल किट',
+    p22n:'MDF बलिदान बोर्ड', p22s:'200×300mm, 5 पीसी',
+    p23n:'PCB क्लैम्प बार', p23s:'एल्यूमीनियम L-ब्रैकेट माउंट',
+    p24n:'सटीक डॉवेल पिन 1.0mm', p24s:'PCB स्थिति पुनरावृत्ति',
+    p25n:'दबाव फुट (वसंत प्रकार)', p25s:'2~4N PCB लिफ्ट/बर्र रोकथाम',
+    p26n:'USB माइक्रोस्कोप कैमरा', p26s:'5MP संरेखण जांच',
+    p27n:'∅0.6mm कार्बाइड ड्रिल', p27s:'वाया होल, 30,000 RPM',
+    p28n:'∅0.8mm कार्बाइड ड्रिल', p28s:'IC पिन, 29,842 RPM',
+    p29n:'∅1.0mm कार्बाइड ड्रिल', p29s:'मानक, 23,873 RPM',
+    p30n:'∅1.2mm कार्बाइड ड्रिल', p30s:'हेडर पिन, 19,894 RPM',
+    p31n:'∅1.5mm कार्बाइड ड्रिल', p31s:'बड़ा घटक, 15,915 RPM',
+    p32n:'∅2.0mm कार्बाइड ड्रिल', p32s:'माउंटिंग होल, 11,937 RPM',
+    p33n:'∅3.175mm (1/8") कार्बाइड ड्रिल', p33s:'बोर्ड फिक्सिंग होल, 7,519 RPM',
+    p34n:'ER11 कोलेट सेट', p34s:'स्पिंडल माउंट'
+  }
+};
+
+const cats={
+  ko:{A:'기구부 (프레임 + 리니어)',B:'전자부 (모터 + 컨트롤러 + 전원)',C:'워크홀딩 + 정렬',D:'드릴 비트 + 콜렛'},
+  en:{A:'Structure (Frame + Linear)',B:'Electronics (Motor + Controller + Power)',C:'Workholder + Alignment',D:'Drill Bits + Collet'},
+  zh:{A:'结构件 (框架 + 直线导轨)',B:'电气部分 (电机 + 控制器 + 电源)',C:'夹持 + 对齐',D:'钻头 + 夹头'},
+  hi:{A:'संरचना (फ्रेम + रैखिक)',B:'इलेक्ट्रॉनिक्स (मोटर + कंट्रोलर + पावर)',C:'वर्क होल्डिंग + संरेखण',D:'ड्रिल बिट्स + कोलेट'}
+};
+
 const C=[
-{id:'A',name:'기구부 (프레임 + 리니어)',color:'#7ee787',items:[
-{n:1,name:'2040 V-slot 프로파일 500mm',spec:'X축 베이스',qty:'2',q:'2040 V-slot aluminum extrusion profile 500mm'},
-{n:2,name:'2040 V-slot 프로파일 400mm',spec:'Y축',qty:'2',q:'2040 V-slot aluminum extrusion profile 400mm'},
-{n:3,name:'2040 V-slot 프로파일 200mm',spec:'Z축',qty:'1',q:'2040 V-slot aluminum profile 200mm'},
-{n:4,name:'MGN12H 리니어레일 300mm',spec:'X축, 블록 포함',qty:'2',q:'MGN12H linear rail guide 300mm with block'},
-{n:5,name:'MGN12H 리니어레일 200mm',spec:'Y축, 블록 포함',qty:'2',q:'MGN12H linear rail 200mm carriage block'},
-{n:6,name:'MGN9H 리니어레일 100mm',spec:'Z축, 경량',qty:'1',q:'MGN9H miniature linear rail 100mm'},
-{n:7,name:'T8 리드스크류 300mm',spec:'2mm 피치, X축',qty:'1',q:'T8 lead screw 300mm 2mm pitch anti backlash nut'},
-{n:8,name:'T8 리드스크류 200mm',spec:'2mm 피치, Y축',qty:'1',q:'T8 lead screw 200mm 2mm pitch'},
-{n:9,name:'T8 리드스크류 80mm',spec:'1mm 피치, Z축 미세제어',qty:'1',q:'T8 lead screw 1mm pitch fine'},
-{n:10,name:'알루미늄 베이스',spec:'300×400×10mm 머신 베드',qty:'1',q:'aluminum plate 300x400x10mm machined base'},
-{n:11,name:'갠트리/캐리지 플레이트',spec:'6~8mm 알루미늄 3매',qty:'3',q:'CNC gantry plate aluminum 6mm carriage plate'},
-{n:12,name:'커플링 5×8 + 볼트류',spec:'모터-스크류 연결',qty:'lot',q:'flexible coupling 5x8mm motor coupler'}
+{id:'A',color:'#7ee787',items:[
+{n:1,qty:'2',q:'2040 V-slot aluminum extrusion profile 500mm'},
+{n:2,qty:'2',q:'2040 V-slot aluminum extrusion profile 400mm'},
+{n:3,qty:'1',q:'2040 V-slot aluminum profile 200mm'},
+{n:4,qty:'2',q:'MGN12H linear rail guide 300mm with block'},
+{n:5,qty:'2',q:'MGN12H linear rail 200mm carriage block'},
+{n:6,qty:'1',q:'MGN9H miniature linear rail 100mm'},
+{n:7,qty:'1',q:'T8 lead screw 300mm 2mm pitch anti backlash nut'},
+{n:8,qty:'1',q:'T8 lead screw 200mm 2mm pitch'},
+{n:9,qty:'1',q:'T8 lead screw 1mm pitch fine'},
+{n:10,qty:'1',q:'aluminum plate 300x400x10mm machined base'},
+{n:11,qty:'3',q:'CNC gantry plate aluminum 6mm carriage plate'},
+{n:12,qty:'lot',q:'flexible coupling 5x8mm motor coupler'}
 ]},
-{id:'B',name:'전자부 (모터 + 컨트롤러 + 전원)',color:'#f0883e',items:[
-{n:13,name:'NEMA17 스테퍼 0.4Nm',spec:'XY축, 42mm',qty:'2',q:'NEMA17 stepper motor 0.4Nm 42mm'},
-{n:14,name:'NEMA17 스테퍼 0.2Nm',spec:'Z축, 경량 고속',qty:'1',q:'NEMA17 stepper motor 0.2Nm short body'},
-{n:15,name:'PCB 스핀들 200W ER11',spec:'10,000~30,000 RPM 브러시리스',qty:'1',q:'PCB drilling spindle motor 200W ER11 brushless 30000rpm'},
-{n:16,name:'스핀들 속도 컨트롤러',spec:'PWM 제어 RPM 조절',qty:'1',q:'brushless spindle speed controller PWM CNC'},
-{n:17,name:'GRBL CNC 보드 (MKS DLC32)',spec:'3축 ESP32 기반',qty:'1',q:'MKS DLC32 GRBL CNC controller board ESP32'},
-{n:18,name:'TMC2209 드라이버',spec:'저소음 1/256 마이크로스텝',qty:'3',q:'TMC2209 stepper driver silent'},
-{n:19,name:'24V 10A PSU',spec:'메인 전원, 스위칭',qty:'1',q:'24V 10A switching power supply meanwell'},
-{n:20,name:'리미트 스위치',spec:'마이크로 스위치 XYZ 양단',qty:'6',q:'micro limit switch CNC 3 axis endstop'},
-{n:21,name:'비상정지 + 배선',spec:'E-Stop 버튼 + 배선',qty:'lot',q:'emergency stop button CNC wiring kit'}
+{id:'B',color:'#f0883e',items:[
+{n:13,qty:'2',q:'NEMA17 stepper motor 0.4Nm 42mm'},
+{n:14,qty:'1',q:'NEMA17 stepper motor 0.2Nm short body'},
+{n:15,qty:'1',q:'PCB drilling spindle motor 200W ER11 brushless 30000rpm'},
+{n:16,qty:'1',q:'brushless spindle speed controller PWM CNC'},
+{n:17,qty:'1',q:'MKS DLC32 GRBL CNC controller board ESP32'},
+{n:18,qty:'3',q:'TMC2209 stepper driver silent'},
+{n:19,qty:'1',q:'24V 10A switching power supply meanwell'},
+{n:20,qty:'6',q:'micro limit switch CNC 3 axis endstop'},
+{n:21,qty:'lot',q:'emergency stop button CNC wiring kit'}
 ]},
-{id:'C',name:'워크홀딩 + 정렬',color:'#bc8cff',items:[
-{n:22,name:'희생판 MDF',spec:'200×300mm 5매',qty:'5',q:'MDF sacrificial board CNC spoilboard'},
-{n:23,name:'PCB 클램프 바',spec:'알루미늄 L형 고정용',qty:'1 set',q:'PCB clamp bar aluminum L-bracket CNC'},
-{n:24,name:'정밀 다웰핀 1.0mm',spec:'PCB 위치결정 반복 정밀도',qty:'lot',q:'precision dowel pin 1mm PCB alignment'},
-{n:25,name:'프레셔 풋 (스프링식)',spec:'2~4N PCB 들림/버 방지',qty:'1',q:'PCB drilling pressure foot spring CNC'},
-{n:26,name:'USB 현미경 카메라',spec:'5MP 정렬 확인용',qty:'1',q:'USB digital microscope 5MP PCB inspection'}
+{id:'C',color:'#bc8cff',items:[
+{n:22,qty:'5',q:'MDF sacrificial board CNC spoilboard'},
+{n:23,qty:'1 set',q:'PCB clamp bar aluminum L-bracket CNC'},
+{n:24,qty:'lot',q:'precision dowel pin 1mm PCB alignment'},
+{n:25,qty:'1',q:'PCB drilling pressure foot spring CNC'},
+{n:26,qty:'1',q:'USB digital microscope 5MP PCB inspection'}
 ]},
-{id:'D',name:'드릴 비트 + 콜렛',color:'#79c0ff',items:[
-{n:27,name:'∅0.6mm 카바이드 드릴',spec:'비아 홀, 30,000 RPM',qty:'10',q:'0.6mm carbide PCB drill bit micro via'},
-{n:28,name:'∅0.8mm 카바이드 드릴',spec:'IC 핀, 29,842 RPM',qty:'10',q:'0.8mm carbide micro drill bit PCB'},
-{n:29,name:'∅1.0mm 카바이드 드릴',spec:'표준 부품, 23,873 RPM',qty:'10',q:'1.0mm carbide drill bit PCB through hole'},
-{n:30,name:'∅1.2mm 카바이드 드릴',spec:'헤더 핀, 19,894 RPM',qty:'5',q:'1.2mm carbide PCB drill bit'},
-{n:31,name:'∅1.5mm 카바이드 드릴',spec:'대형 부품, 15,915 RPM',qty:'5',q:'1.5mm carbide drill bit PCB'},
-{n:32,name:'∅2.0mm 카바이드 드릴',spec:'마운트 홀, 11,937 RPM',qty:'5',q:'2.0mm carbide drill bit PCB mounting hole'},
-{n:33,name:'∅3.175mm (1/8") 카바이드 드릴',spec:'보드 고정홀, 7,519 RPM',qty:'3',q:'3.175mm 1/8 inch carbide drill bit PCB'},
-{n:34,name:'ER11 콜렛 세트',spec:'스핀들 장착용',qty:'1',q:'ER11 spring collet set CNC spindle'}
+{id:'D',color:'#79c0ff',items:[
+{n:27,qty:'10',q:'0.6mm carbide PCB drill bit micro via'},
+{n:28,qty:'10',q:'0.8mm carbide micro drill bit PCB'},
+{n:29,qty:'10',q:'1.0mm carbide drill bit PCB through hole'},
+{n:30,qty:'5',q:'1.2mm carbide PCB drill bit'},
+{n:31,qty:'5',q:'1.5mm carbide drill bit PCB'},
+{n:32,qty:'5',q:'2.0mm carbide drill bit PCB mounting hole'},
+{n:33,qty:'3',q:'3.175mm 1/8 inch carbide drill bit PCB'},
+{n:34,qty:'1',q:'ER11 spring collet set CNC spindle'}
 ]}
 ];
 
-let h='';
-C.forEach(cat=>{
-  h+=`<div class="cat"><div class="cat-badge" style="background:${cat.color}20;color:${cat.color}">${cat.id}</div><div class="cat-name" style="color:${cat.color}">${cat.name}</div><span class="cat-cnt">${cat.items.length}개</span></div><div class="grid">`;
-  cat.items.forEach(p=>{
-    const url='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(p.q);
-    h+=`<a class="card" href="${url}" target="_blank" rel="noopener"><div class="card-num" style="background:${cat.color}18;color:${cat.color}">${p.n}</div><div class="card-info"><div class="card-name">${p.name}</div><div class="card-spec">${p.spec}</div><div class="card-bottom"><span class="card-qty">x ${p.qty}</span><span class="card-search">Click → 이미지 검색</span></div></div></a>`;
+let currentLang='ko';
+
+function getLang(){
+  const p=new URLSearchParams(window.location.search).get('lang');
+  const s=localStorage.getItem('damwon_lang');
+  return p||s||'ko';
+}
+
+function applyLang(lang){
+  currentLang=lang;
+  document.documentElement.lang=lang;
+  document.title=T[lang].title;
+  document.querySelector('meta[name="description"]').content=T[lang].description;
+
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(T[lang][k]) el.textContent=T[lang][k];
   });
-  h+='</div>';
+
+  document.querySelectorAll('.lang-switch a').forEach(a=>{
+    a.classList.toggle('active',a.dataset.lang===lang);
+  });
+
+  localStorage.setItem('damwon_lang',lang);
+  renderCatalog(lang);
+}
+
+function renderCatalog(lang){
+  let h='';
+  C.forEach(cat=>{
+    const catName=cats[lang][cat.id];
+    h+=`<div class="cat"><div class="cat-badge" style="background:${cat.color}20;color:${cat.color}">${cat.id}</div><div class="cat-name" style="color:${cat.color}">${catName}</div><span class="cat-cnt">${cat.items.length}${T[lang].itemCount}</span></div><div class="grid">`;
+    cat.items.forEach(p=>{
+      const nameKey='p'+p.n+'n';
+      const specKey='p'+p.n+'s';
+      const pName=T[lang][nameKey];
+      const pSpec=T[lang][specKey];
+      const url='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(p.q);
+      h+=`<a class="card" href="${url}" target="_blank" rel="noopener"><div class="card-num" style="background:${cat.color}18;color:${cat.color}">${p.n}</div><div class="card-info"><div class="card-name">${pName}</div><div class="card-spec">${pSpec}</div><div class="card-bottom"><span class="card-qty">x ${p.qty}</span><span class="card-search">${T[lang].clickSearch}</span></div></div></a>`;
+    });
+    h+='</div>';
+  });
+  document.getElementById('app').innerHTML=h;
+}
+
+document.querySelectorAll('.lang-switch a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    applyLang(a.dataset.lang);
+  });
 });
-document.getElementById('app').innerHTML=h;
+
+window.addEventListener('DOMContentLoaded',()=>{
+  const lang=getLang();
+  applyLang(lang);
+});
+
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',()=>{
+    const lang=getLang();
+    applyLang(lang);
+  });
+}else{
+  const lang=getLang();
+  applyLang(lang);
+}
 </script>
 </body>
 </html>

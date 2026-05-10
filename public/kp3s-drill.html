@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="page_title">KP3S PCB Drill: KingRoon → CNC 전환 — SY-BAEK Engineering</title>
+<meta name="description" data-i18n="page_description" content="KingRoon KP3S 3D프린터를 PCB 전용 드릴링머신으로 전환. MKS Robin Nano V1 + Marlin CNC 모드 + 555 DC 스핀들. USB CNCjs 제어.">
+<meta property="og:title" data-i18n="og_title" content="KP3S PCB Drill: KingRoon → CNC 전환 — SY-BAEK Engineering">
+<meta property="og:description" data-i18n="og_description" content="KingRoon KP3S 3D프린터를 PCB 전용 드릴링머신으로 전환. MKS Robin Nano V1 + Marlin CNC 모드 + 555 DC 스핀들. USB CNCjs 제어.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #21262d;
+  --bg-card: #1c2128;
+  --bg-card-hover: #242a33;
+  --border: #30363d;
+  --border-light: #3d444d;
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --text-heading: #e6edf3;
+  --text-bright: #f0f6fc;
+  --accent-blue: #58a6ff;
+  --accent-green: #7ee787;
+  --accent-green-dim: #238636;
+  --accent-orange: #f0883e;
+  --accent-red: #f85149;
+  --accent-purple: #bc8cff;
+  --accent-yellow: #e3b341;
+  --accent-cyan: #79c0ff;
+  --accent-teal: #39d353;
+  --accent-gold: #D4AF37;
+  --font-main: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.3);
+  --transition: 0.25s ease;
+  --container-max: 1200px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; font-size: 16px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+h1, h2, h3, h4 { color: var(--text-heading); font-weight: 700; line-height: 1.3; }
+h1 { font-size: 2.8rem; letter-spacing: -0.02em; }
+h2 { font-size: 2rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.4rem; }
+a { color: var(--accent-cyan); text-decoration: none; transition: color var(--transition); }
+a:hover { text-decoration: underline; }
+strong { color: var(--text-heading); font-weight: 700; }
+.section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: none; }
+
+.section-label { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-cyan); background: rgba(121,192,255,0.1); border: 1px solid rgba(121,192,255,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.section-label-green { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-green); background: rgba(126,231,135,0.1); border: 1px solid rgba(126,231,135,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.section-label-orange { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-orange); background: rgba(240,136,62,0.1); border: 1px solid rgba(240,136,62,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.section-label-purple { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-purple); background: rgba(188,140,255,0.1); border: 1px solid rgba(188,140,255,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.section-title { font-size: 2rem; margin-bottom: 12px; }
+.section-desc { color: var(--text-secondary); font-size: 1.05rem; max-width: 700px; margin-bottom: 40px; }
+
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+.badge-green { color: var(--accent-green); background: rgba(126,231,135,0.12); border: 1px solid rgba(126,231,135,0.3); }
+.badge-blue { color: var(--accent-blue); background: rgba(88,166,255,0.12); border: 1px solid rgba(88,166,255,0.3); }
+.badge-cyan { color: var(--accent-cyan); background: rgba(121,192,255,0.12); border: 1px solid rgba(121,192,255,0.3); }
+.badge-orange { color: var(--accent-orange); background: rgba(240,136,62,0.12); border: 1px solid rgba(240,136,62,0.3); }
+.badge-red { color: var(--accent-red); background: rgba(248,81,73,0.12); border: 1px solid rgba(248,81,73,0.3); }
+.badge-purple { color: var(--accent-purple); background: rgba(188,140,255,0.12); border: 1px solid rgba(188,140,255,0.3); }
+.badge-yellow { color: var(--accent-yellow); background: rgba(227,179,65,0.12); border: 1px solid rgba(227,179,65,0.3); }
+
+.data-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+.data-table th { background: var(--bg-tertiary); color: var(--accent-cyan); font-weight: 600; padding: 12px 16px; text-align: left; border: 1px solid var(--border); font-size: 13px; white-space: nowrap; }
+.data-table td { padding: 10px 16px; border: 1px solid var(--border); vertical-align: top; }
+.data-table tr:hover td { background: var(--bg-card-hover); }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .center { text-align: center; }
+.data-table .highlight { color: var(--accent-cyan); font-weight: 600; }
+.data-table .green { color: var(--accent-green); font-weight: 600; }
+.data-table .orange { color: var(--accent-orange); font-weight: 600; }
+.data-table .red { color: var(--accent-red); }
+.data-table .dim { color: var(--text-secondary); }
+.data-table .total-row td { background: var(--bg-tertiary); font-weight: 700; color: var(--text-heading); border-top: 2px solid var(--accent-cyan); }
+
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 32px 0; }
+.card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin: 32px 0; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; transition: all var(--transition); }
+.card:hover { border-color: var(--border-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+.card-icon { font-size: 2rem; margin-bottom: 16px; }
+.card-title { font-size: 1.1rem; font-weight: 700; color: var(--text-heading); margin-bottom: 8px; }
+.card-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+
+.spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 24px 0; }
+.spec-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+.spec-label { font-size: 0.85rem; color: var(--text-secondary); }
+.spec-value { font-size: 0.95rem; font-weight: 600; color: var(--text-heading); text-align: right; }
+.spec-value.cyan { color: var(--accent-cyan); }
+.spec-value.green { color: var(--accent-green); }
+.spec-value.orange { color: var(--accent-orange); }
+
+.diagram-box { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 32px; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.5; overflow-x: auto; white-space: pre; color: var(--text-primary); }
+
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px; transition: color var(--transition); text-decoration: none; }
+.back-link:hover { color: var(--accent-cyan); text-decoration: none; }
+
+.toc { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px 32px; margin: 32px 0; }
+.toc h3 { font-size: 1rem; margin-bottom: 16px; color: var(--accent-cyan); }
+.toc ol { list-style: decimal; padding-left: 20px; }
+.toc li { margin-bottom: 8px; font-size: 0.95rem; }
+.toc a { color: var(--text-secondary); }
+.toc a:hover { color: var(--accent-cyan); }
+
+.timeline { position: relative; padding-left: 28px; margin: 24px 0; }
+.timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.timeline-item { position: relative; margin-bottom: 32px; }
+.timeline-dot { position: absolute; left: -24px; top: 4px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid; }
+.timeline-dot.cyan { border-color: var(--accent-cyan); background: rgba(121,192,255,0.3); }
+.timeline-dot.green { border-color: var(--accent-green); background: rgba(126,231,135,0.3); }
+.timeline-dot.orange { border-color: var(--accent-orange); background: rgba(240,136,62,0.3); }
+.timeline-dot.purple { border-color: var(--accent-purple); background: rgba(188,140,255,0.3); }
+.timeline-dot.red { border-color: var(--accent-red); background: rgba(248,81,73,0.3); }
+.timeline-date { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary); margin-bottom: 4px; }
+.timeline-title { font-size: 1.05rem; font-weight: 700; color: var(--text-heading); margin-bottom: 6px; }
+.timeline-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+
+.product-header { background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 48px 40px; margin-bottom: 48px; position: relative; overflow: hidden; }
+.product-header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue), var(--accent-purple)); }
+
+.cost-summary { background: linear-gradient(135deg, rgba(121,192,255,0.08) 0%, rgba(121,192,255,0.04) 100%); border: 1px solid rgba(121,192,255,0.3); border-radius: var(--radius-lg); padding: 40px; margin: 40px 0; }
+.cost-number { font-size: 3.5rem; font-weight: 900; color: var(--accent-cyan); line-height: 1; letter-spacing: -0.03em; }
+.cost-label { font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px; }
+.cost-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+.note-box { background: rgba(121,192,255,0.06); border-left: 3px solid var(--accent-cyan); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 16px 20px; margin: 20px 0; font-size: 0.92rem; color: var(--text-secondary); }
+.warn-box { background: rgba(240,136,62,0.06); border-left: 3px solid var(--accent-orange); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 16px 20px; margin: 20px 0; font-size: 0.92rem; color: var(--text-secondary); }
+.success-box { background: rgba(126,231,135,0.06); border-left: 3px solid var(--accent-green); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 16px 20px; margin: 20px 0; font-size: 0.92rem; color: var(--text-secondary); }
+
+.code-block { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px 24px; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.7; overflow-x: auto; margin: 16px 0; }
+.code-comment { color: #6e7681; }
+.code-key { color: var(--accent-cyan); }
+.code-val { color: var(--accent-green); }
+.code-pin { color: var(--accent-orange); }
+
+.footer { text-align: center; padding: 60px 24px; color: var(--text-secondary); font-size: 0.9rem; border-top: 1px solid var(--border); max-width: var(--container-max); margin: 0 auto; }
+
+/* Comparison vs original */
+.vs-row-reuse td:first-child { border-left: 3px solid var(--accent-green); }
+.vs-row-new td:first-child { border-left: 3px solid var(--accent-cyan); }
+.vs-row-drop td:first-child { border-left: 3px solid var(--border); opacity: 0.6; }
+
+@media (max-width: 768px) {
+  h1 { font-size: 1.9rem; }
+  h2 { font-size: 1.5rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .card-grid-2 { grid-template-columns: 1fr; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .cost-grid { grid-template-columns: 1fr; gap: 20px; }
+  .product-header { padding: 32px 24px; }
+  .container { padding: 0 16px; }
+}
+
+.lang-switch {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 6px;
+  z-index: 100;
+}
+
+.lang-btn {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.lang-btn:hover {
+  color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  background: rgba(88, 166, 255, 0.08);
+}
+
+.lang-btn.active {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  background: rgba(121, 192, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .lang-switch {
+    top: 10px;
+    right: 10px;
+    gap: 4px;
+  }
+
+  .lang-btn {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+  }
+}
+</style>
+</head>
+<body>
+<div class="lang-switch">
+  <a href="?lang=ko" class="lang-btn" data-lang="ko">KO</a>
+  <a href="?lang=en" class="lang-btn" data-lang="en">EN</a>
+  <a href="?lang=zh" class="lang-btn" data-lang="zh">中</a>
+  <a href="?lang=hi" class="lang-btn" data-lang="hi">HI</a>
+</div>
+
+<div class="container">
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<section class="section" id="overview">
+  <a href="https://sy-baek.shop" class="back-link">← sy-baek.shop</a>
+
+  <div class="product-header">
+    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:24px;">
+      <span class="badge badge-cyan" data-i18n="badge_project">Conversion Project</span>
+      <span class="badge badge-green">✅ <span data-i18n="badge_fw_done">펌웨어 완료</span></span>
+      <span class="badge badge-orange" data-i18n="badge_progress">진행중</span>
+    </div>
+    <h1 style="margin-bottom:16px;" data-i18n="title">KP3S PCB Drill</h1>
+    <p style="font-size:1.25rem; color:var(--accent-cyan); font-weight:600; margin-bottom:20px;" data-i18n="subtitle">KingRoon 3D프린터 → PCB 드릴링 전용기 전환</p>
+    <p style="color:var(--text-secondary); font-size:1.05rem; max-width:680px; line-height:1.8;" data-i18n="intro_desc">
+      KingRoon KP3S 3D프린터 프레임과 모터를 100% 재활용해 PCB 전용 드릴링머신으로 전환한 프로젝트.
+      별도 K1C 3D프린터 보유로 KP3S가 유휴 상태 → <strong>최소 비용으로 PCB CNC 전환</strong>.
+      MKS Robin Nano V1 + Marlin CNC 모드 + 555 DC 스핀들 + USB CNCjs 제어.
+    </p>
+    <div style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;">
+      <div style="text-align:center; padding:16px 28px; background:var(--bg-tertiary); border:1px solid var(--border); border-radius:var(--radius-md);">
+        <div style="font-size:1.8rem; font-weight:900; color:var(--accent-cyan);">₩0</div>
+        <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;" data-i18n="metric_reuse">기존 부품 재활용</div>
+      </div>
+      <div style="text-align:center; padding:16px 28px; background:var(--bg-tertiary); border:1px solid var(--border); border-radius:var(--radius-md);">
+        <div style="font-size:1.8rem; font-weight:900; color:var(--accent-green);">~8,000RPM</div>
+        <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;" data-i18n="metric_spindle">555 DC 스핀들</div>
+      </div>
+      <div style="text-align:center; padding:16px 28px; background:var(--bg-tertiary); border:1px solid var(--border); border-radius:var(--radius-md);">
+        <div style="font-size:1.8rem; font-weight:900; color:var(--accent-purple);">SWD</div>
+        <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;" data-i18n="metric_debug">RP2040 debugprobe</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <h3 data-i18n="toc_title">목차</h3>
+    <ol>
+      <li><a href="#hardware" data-i18n="toc_hw">하드웨어 스펙</a></li>
+      <li><a href="#bom" data-i18n="toc_bom">부품 구성 (재활용 vs 신규)</a></li>
+      <li><a href="#firmware" data-i18n="toc_fw">펌웨어 설정 (Marlin CNC 모드)</a></li>
+      <li><a href="#spindle" data-i18n="toc_spindle">스핀들 제어 (555 DC 모터)</a></li>
+      <li><a href="#control" data-i18n="toc_usb">USB 제어 (CNCjs)</a></li>
+      <li><a href="#pipeline" data-i18n="toc_pipeline">G-code 파이프라인</a></li>
+      <li><a href="#swd-flash" data-i18n="toc_swd">SWD 펌웨어 플래싱 (RP2040-Zero debugprobe)</a></li>
+      <li><a href="#prints" data-i18n="toc_prints">3D 프린트 파트</a></li>
+      <li><a href="#lessons" data-i18n="toc_trouble">트러블슈팅 기록</a></li>
+      <li><a href="#research" data-i18n="toc_research">심층 리서치 — 펌웨어 & 플래싱 분석</a></li>
+      <li><a href="#roadmap" data-i18n="toc_roadmap">향후 계획</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     HARDWARE SPECS
+     ============================================================ -->
+<section class="section" id="hardware">
+  <span class="section-label" data-i18n="sec_hw_label">Hardware</span>
+  <h2 class="section-title" data-i18n="sec_hw_title">하드웨어 스펙</h2>
+  <p class="section-desc" data-i18n="sec_hw_desc">KP3S의 기존 기구부를 그대로 활용. 보드와 스핀들만 CNC용으로 재구성.</p>
+
+  <div class="spec-grid">
+    <div class="spec-item">
+      <span class="spec-label" data-i18n="spec_mainboard">메인보드</span>
+      <span class="spec-value cyan">MKS Robin Nano V1.x</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label" data-i18n="spec_mcu">MCU</span>
+      <span class="spec-value">STM32F103VE (512KB flash)</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label" data-i18n="spec_drivers">스텝 드라이버</span>
+      <span class="spec-value">TMC2225 (온보드, TMC2209_STANDALONE 호환)</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label" data-i18n="spec_motors">모터</span>
+      <span class="spec-value green">NEMA17 × 3 (X/Y/Z)</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label" data-i18n="spec_xy_linear">X / Y 리니어</span>
+      <span class="spec-value">MGN12 리니어레일 + GT2 벨트</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label" data-i18n="spec_z_linear">Z 리니어</span>
+      <span class="spec-value">V-slot 휠 + T8 리드스크류</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label" data-i18n="spec_lcd">LCD</span>
+      <span class="spec-value">MKS TFT 3.2" (ST7789V, 320×240)</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label" data-i18n="spec_lcd_if">LCD 인터페이스</span>
+      <span class="spec-value">FSMC 병렬 버스</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label" data-i18n="spec_usb">USB</span>
+      <span class="spec-value">CH340 → UART3 (시리얼 통신)</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label" data-i18n="spec_spindle">스핀들</span>
+      <span class="spec-value orange">555 DC모터 Ø36mm, 12V, ~8000RPM</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label" data-i18n="spec_spindle_shaft">스핀들 축</span>
+      <span class="spec-value">Ø3.25mm → 콜릿 3.175mm</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label" data-i18n="spec_spindle_ctrl">스핀들 제어핀</span>
+      <span class="spec-value orange">HE0 MOSFET (PC3) ON/OFF</span>
+    </div>
+  </div>
+
+  <div class="success-box">
+    <strong data-i18n="hw_success_title">✅ SWD 펌웨어 플래싱 해결</strong> — <span data-i18n="hw_success_desc">J11 6핀 SWD 헤더 정상 연결 확인 (3.3V / GND / SWDIO-PA13 / SWCLK-PA14 / RESET).
+    RP2040-Zero + debugprobe 펌웨어로 CMSIS-DAP SWD 프로그래머 구현 → SD카드 없이 USB에서 직접 플래시 가능.</span>
+    <a href="#swd-flash" style="color:var(--accent-green);" data-i18n="hw_success_link">상세 절차 →</a>
+  </div>
+  <div class="note-box">
+    <strong data-i18n="hw_note_title">SD카드 FAT32 필수</strong> — <span data-i18n="hw_note_desc">MKS 부트로더는 FAT32만 인식. 256GB exFAT 카드 사용 시 FAT32 파티션을 별도 생성해야 함.
+    파일명은 반드시 <code>Robin_nano.bin</code> (Robin_nano35.bin ❌).</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     BOM
+     ============================================================ -->
+<section class="section" id="bom">
+  <span class="section-label-green" data-i18n="toc_bom">BOM</span>
+  <h2 class="section-title" data-i18n="sec_bom_title">부품 구성 — 재활용 vs 신규</h2>
+  <p class="section-desc" data-i18n="sec_bom_desc">KP3S 기존 부품을 최대한 재활용. 추가 비용은 3D프린트 필라멘트와 소모품뿐.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th data-i18n="bom_th_category">분류</th>
+        <th data-i18n="bom_th_part">부품</th>
+        <th data-i18n="bom_th_source">출처</th>
+        <th data-i18n="bom_th_cost">비용</th>
+        <th data-i18n="bom_th_note">비고</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="vs-row-reuse">
+        <td data-i18n="bom_cat_frame">기구부</td>
+        <td data-i18n="bom_part_frame"><strong>KP3S 프레임 일체</strong></td>
+        <td class="green" data-i18n="bom_src_reuse">재활용</td>
+        <td class="num green">₩0</td>
+        <td data-i18n="bom_note_frame">알루미늄 프로파일 + 플레이트</td>
+      </tr>
+      <tr class="vs-row-reuse">
+        <td data-i18n="bom_cat_linear">리니어</td>
+        <td data-i18n="bom_part_mgn"><strong>MGN12 레일 × 2 (X/Y)</strong></td>
+        <td class="green" data-i18n="bom_src_reuse">재활용</td>
+        <td class="num green">₩0</td>
+        <td data-i18n="bom_note_mgn">GT2 벨트 포함</td>
+      </tr>
+      <tr class="vs-row-reuse">
+        <td data-i18n="bom_cat_linear">리니어</td>
+        <td data-i18n="bom_part_vslot"><strong>V-slot + T8 리드스크류 (Z)</strong></td>
+        <td class="green" data-i18n="bom_src_reuse">재활용</td>
+        <td class="num green">₩0</td>
+        <td data-i18n="bom_note_vslot">Z축 이송계</td>
+      </tr>
+      <tr class="vs-row-reuse">
+        <td data-i18n="bom_cat_motor">모터</td>
+        <td data-i18n="bom_part_nema"><strong>NEMA17 × 3</strong></td>
+        <td class="green" data-i18n="bom_src_reuse">재활용</td>
+        <td class="num green">₩0</td>
+        <td data-i18n="bom_note_nema">X/Y/Z 스테핑모터</td>
+      </tr>
+      <tr class="vs-row-reuse">
+        <td data-i18n="bom_cat_elec">전자부</td>
+        <td data-i18n="bom_part_board"><strong>MKS Robin Nano V1</strong></td>
+        <td class="green" data-i18n="bom_src_reuse">재활용</td>
+        <td class="num green">₩0</td>
+        <td data-i18n="bom_note_board">Marlin CNC 모드로 리플래시</td>
+      </tr>
+      <tr class="vs-row-reuse">
+        <td data-i18n="bom_cat_elec">전자부</td>
+        <td data-i18n="bom_part_lcd"><strong>MKS TFT 3.2" LCD</strong></td>
+        <td class="green" data-i18n="bom_src_reuse">재활용</td>
+        <td class="num green">₩0</td>
+        <td data-i18n="bom_note_lcd">TFT_COLOR_UI 표시</td>
+      </tr>
+      <tr class="vs-row-reuse">
+        <td data-i18n="bom_cat_psu">전원</td>
+        <td data-i18n="bom_part_psu"><strong>KP3S 12V PSU</strong></td>
+        <td class="green" data-i18n="bom_src_reuse">재활용</td>
+        <td class="num green">₩0</td>
+        <td data-i18n="bom_note_psu">보드 + 스핀들 공급</td>
+      </tr>
+      <tr class="vs-row-new">
+        <td data-i18n="bom_cat_spindle">스핀들</td>
+        <td data-i18n="bom_part_555"><strong>555 DC모터 (Ø36mm, 12V)</strong></td>
+        <td class="highlight" data-i18n="bom_src_new">신규</td>
+        <td class="num orange">~₩5,000</td>
+        <td data-i18n="bom_note_555">~8000RPM, HE0 MOSFET 제어</td>
+      </tr>
+      <tr class="vs-row-new">
+        <td data-i18n="bom_cat_mount">마운트</td>
+        <td data-i18n="bom_part_mount"><strong>555 모터 마운트 (PLA)</strong></td>
+        <td class="highlight" data-i18n="bom_src_3d">3D프린트</td>
+        <td class="num orange">~₩500</td>
+        <td data-i18n="bom_note_mount">K1C로 출력</td>
+      </tr>
+      <tr class="vs-row-new">
+        <td data-i18n="bom_cat_clamp">워크홀딩</td>
+        <td data-i18n="bom_part_clamp_pcb"><strong>PCB 클램프 지그 (PLA)</strong></td>
+        <td class="highlight" data-i18n="bom_src_3d">3D프린트</td>
+        <td class="num orange">~₩500</td>
+        <td data-i18n="bom_note_clamp_pcb">PCB 고정 지그</td>
+      </tr>
+      <tr class="vs-row-new">
+        <td data-i18n="bom_cat_clamp">워크홀딩</td>
+        <td data-i18n="bom_part_clamp_slide"><strong>슬라이드 클램프 × 8 (PLA)</strong></td>
+        <td class="highlight" data-i18n="bom_src_3d">3D프린트</td>
+        <td class="num orange">~₩300</td>
+        <td data-i18n="bom_note_clamp_slide">희생판 고정</td>
+      </tr>
+      <tr class="vs-row-new">
+        <td data-i18n="bom_cat_bit">드릴 비트</td>
+        <td data-i18n="bom_part_bits"><strong>카바이드 PCB 비트 세트</strong></td>
+        <td class="highlight" data-i18n="bom_src_new">신규</td>
+        <td class="num orange">~₩15,000</td>
+        <td data-i18n="bom_note_bits">Ø0.8 / 1.0 / 1.2 / 1.5mm</td>
+      </tr>
+      <tr class="vs-row-drop">
+        <td style="text-decoration:line-through;" data-i18n="bom_cat_extruder">익스트루더</td>
+        <td style="text-decoration:line-through;" data-i18n="bom_part_extruder">핫엔드 / 노즐 / 히터</td>
+        <td class="dim" data-i18n="bom_src_drop">제거</td>
+        <td class="num dim">—</td>
+        <td class="dim" data-i18n="bom_note_extruder">3D프린팅 기능 완전 폐기</td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="3" data-i18n="bom_total_label"><strong>추가 비용 합계</strong></td>
+        <td class="num"><strong>~₩21,300</strong></td>
+        <td data-i18n="bom_total_note"><strong>KP3S 본체 가격 제외</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="display:flex; gap:16px; margin-top:8px; flex-wrap:wrap;">
+    <div style="display:flex; align-items:center; gap:8px; font-size:0.85rem;">
+      <div style="width:12px; height:12px; border-left:3px solid var(--accent-green); background:transparent;"></div>
+      <span class="dim" data-i18n="bom_legend_reuse">KP3S 재활용 부품</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; font-size:0.85rem;">
+      <div style="width:12px; height:12px; border-left:3px solid var(--accent-cyan); background:transparent;"></div>
+      <span class="dim" data-i18n="bom_legend_new">신규 구매 / 3D프린트</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; font-size:0.85rem;">
+      <div style="width:12px; height:12px; border-left:3px solid var(--border); background:transparent; opacity:0.5;"></div>
+      <span class="dim" data-i18n="bom_legend_drop">제거 부품</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FIRMWARE
+     ============================================================ -->
+<section class="section" id="firmware">
+  <span class="section-label" data-i18n="toc_fw">Firmware</span>
+  <h2 class="section-title" data-i18n="sec_fw_title">펌웨어 설정 — Marlin CNC 모드</h2>
+  <p class="section-desc" data-i18n="sec_fw_desc">Marlin 2.x를 MKS Robin Nano V1 + CNC 모드로 빌드. 3D 프린팅 기능 완전 제거.</p>
+
+  <div class="card-grid-2">
+    <div>
+      <h3 style="margin-bottom:16px; color:var(--accent-cyan);" data-i18n="fw_config_h_title">Configuration.h 핵심 설정</h3>
+      <div class="code-block"><span class="code-comment">// 보드 타겟</span>
+<span class="code-key">MOTHERBOARD</span>      = <span class="code-val">BOARD_MKS_ROBIN_NANO</span>
+<span class="code-key">MACHINE_NAME</span>     = <span class="code-val">"KP3S PCB Drill"</span>
+
+<span class="code-comment">// 드라이버 (TMC2225 온보드)</span>
+<span class="code-key">X/Y/Z_DRIVER_TYPE</span> = <span class="code-val">TMC2209_STANDALONE</span>
+
+<span class="code-comment">// 익스트루더 1로 설정 (TFT_COLOR_UI 필수)</span>
+<span class="code-key">EXTRUDERS</span>         = <span class="code-val">1</span>
+<span class="code-key">TEMP_SENSOR_0</span>     = <span class="code-val">0</span>  <span class="code-comment">// 히터 없음</span>
+<span class="code-key">TEMP_SENSOR_BED</span>   = <span class="code-val">0</span>  <span class="code-comment">// 히팅베드 없음</span>
+
+<span class="code-comment">// 시리얼 (CH340 → UART3)</span>
+<span class="code-key">SERIAL_PORT</span>       = <span class="code-val">3</span>
+
+<span class="code-comment">// LCD</span>
+<span class="code-key">MKS_ROBIN_TFT28</span>
+<span class="code-key">TFT_COLOR_UI</span>
+<span class="code-key">TFT_MIRROR_X</span></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:16px; color:var(--accent-orange);" data-i18n="fw_adv_h_title">Configuration_adv.h 스핀들 설정</h3>
+      <div class="code-block"><span class="code-comment">// 스핀들 활성화</span>
+<span class="code-key">SPINDLE_FEATURE</span>           <span class="code-val">// 활성</span>
+
+<span class="code-comment">// HE0 MOSFET 핀 (PC3)</span>
+<span class="code-key">SPINDLE_LASER_ENA_PIN</span> = <span class="code-pin">PC3</span>
+
+<span class="code-comment">// PWM 미사용 (ON/OFF 전용)</span>
+<span class="code-comment">// #define SPINDLE_LASER_PWM</span>
+
+<span class="code-comment">// 스핀들 가동 지연</span>
+<span class="code-key">SPINDLE_LASER_POWERUP_DELAY</span>   = <span class="code-val">1000</span>
+<span class="code-key">SPINDLE_LASER_POWERDOWN_DELAY</span> = <span class="code-val">1000</span>
+
+<span class="code-comment">// G-code 명령</span>
+<span class="code-comment">// M3 → 스핀들 ON</span>
+<span class="code-comment">// M5 → 스핀들 OFF</span></div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong data-i18n="fw_note_title">EXTRUDERS=1이 필요한 이유</strong> — <span data-i18n="fw_note_desc">TFT_COLOR_UI는 EXTRUDERS≥1이어야 컴파일됨. EXTRUDERS=0으로 하면
+    AXIS_RELATIVE_MODES 배열 원소 수 불일치로 빌드 실패. TEMP_SENSOR_0=0으로 설정해 실제 히터 없이 동작.</span>
+  </div>
+
+  <h3 style="margin-top:40px; margin-bottom:16px;" data-i18n="fw_built_title">빌드된 펌웨어 파일</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th data-i18n="fw_table_filename">파일명</th><th data-i18n="fw_table_size">크기</th><th data-i18n="fw_table_status">상태</th><th data-i18n="fw_table_desc">설명</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Robin_nano.bin</code></td>
+        <td class="num">198KB</td>
+        <td class="green" data-i18n="fw_status_current">✅ 현재 적용</td>
+        <td data-i18n="fw_note_current">TFT_COLOR_UI + TFT_MIRROR_X — 2026-05-01 플래시 완료</td>
+      </tr>
+      <tr>
+        <td><code>Robin_nano_cnc_ui.bin</code></td>
+        <td class="num">190KB</td>
+        <td class="dim" data-i18n="fw_status_old">이전 버전</td>
+        <td data-i18n="fw_note_old">초기 CNC UI 시도</td>
+      </tr>
+      <tr>
+        <td><code>Robin_nano35.bin</code></td>
+        <td class="num">119KB</td>
+        <td class="red" data-i18n="fw_status_bad">❌ 인식불가</td>
+        <td data-i18n="fw_note_bad">잘못된 파일명 — KP3S 부트로더 미인식</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================
+     SPINDLE
+     ============================================================ -->
+<section class="section" id="spindle">
+  <span class="section-label-orange" data-i18n="toc_spindle">Spindle</span>
+  <h2 class="section-title" data-i18n="sec_spindle_title">스핀들 제어 — 555 DC 모터</h2>
+  <p class="section-desc" data-i18n="sec_spindle_desc">KP3S 익스트루더 히터 MOSFET(HE0)을 스핀들 ON/OFF 제어로 재활용.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <div class="card-title" data-i18n="spindle_card1_title">HE0 MOSFET 재활용</div>
+      <div class="card-desc" data-i18n="spindle_card1_desc">
+        원래 핫엔드 히터 제어용 MOSFET(PC3 핀)을 스핀들 전원 스위치로 재사용.
+        Marlin의 <code>SPINDLE_LASER_ENA_PIN</code>을 PC3로 지정.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <div class="card-title" data-i18n="spindle_card2_title">ON/OFF 전용</div>
+      <div class="card-desc" data-i18n="spindle_card2_desc">
+        555 DC모터는 PWM 속도 제어 없이 12V 풀전압 ON/OFF로만 동작.
+        PCB 드릴링은 항상 최대 RPM을 사용하므로 PWM 불필요.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">📟</div>
+      <div class="card-title" data-i18n="spindle_card3_title">G-code 명령</div>
+      <div class="card-desc" data-i18n="spindle_card3_desc">
+        <code style="color:var(--accent-green);">M3</code> — 스핀들 ON (1초 가동 딜레이)<br>
+        <code style="color:var(--accent-red);">M5</code> — 스핀들 OFF<br>
+        FlatCAM이 드릴 G-code에 자동 삽입.
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;">
+    <h3 style="margin-bottom:16px;" data-i18n="spindle_specs_title">555 DC모터 스펙</h3>
+    <div class="spec-grid">
+      <div class="spec-item">
+        <span class="spec-label" data-i18n="spindle_spec_od">외경</span>
+        <span class="spec-value">Ø36mm × 57mm</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label" data-i18n="spindle_spec_volt">전압</span>
+        <span class="spec-value">12V DC</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label" data-i18n="spindle_spec_rpm">무부하 RPM</span>
+        <span class="spec-value orange">~8,000 RPM</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label" data-i18n="spindle_spec_shaft">축 직경</span>
+        <span class="spec-value">Ø3.25mm</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label" data-i18n="spindle_spec_collet">콜릿 사이즈</span>
+        <span class="spec-value cyan">3.175mm (1/8")</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label" data-i18n="spindle_spec_ctrl">제어 방식</span>
+        <span class="spec-value">HE0 MOSFET ON/OFF</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     USB CONTROL
+     ============================================================ -->
+<section class="section" id="control">
+  <span class="section-label" data-i18n="toc_usb">Control</span>
+  <h2 class="section-title" data-i18n="sec_ctrl_title">USB 제어 — CNCjs</h2>
+  <p class="section-desc" data-i18n="sec_ctrl_desc">펌웨어 플래시 후에는 SD카드 불필요. USB 시리얼로 실시간 G-code 전송 및 조그 제어.</p>
+
+  <div class="success-box">
+    <strong data-i18n="ctrl_success_title">✅ SD카드 없이 동작 가능</strong> — <span data-i18n="ctrl_success_desc">펌웨어가 이미 KP3S에 올라가 있으므로 USB(CH340) 연결만으로
+    CNCjs에서 직접 G-code 전송, 조그 이동, 스핀들 ON/OFF 모두 가능.</span>
+  </div>
+
+  <div class="card-grid-2" style="margin-top:32px;">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px;" data-i18n="ctrl_cncjs_title">CNCjs 시작 방법</div>
+      <div class="code-block"># 터미널에서 실행
+cncjs
+
+# 브라우저에서 접속
+http://localhost:8000
+
+# 연결 설정
+포트: /dev/tty.usbserial-*
+Baud: 115200
+컨트롤러: Marlin</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px;" data-i18n="ctrl_gcode_title">주요 G-code 명령</div>
+      <div class="code-block"><span class="code-comment">// 홈 설정</span>
+G92 X0 Y0 Z0
+
+<span class="code-comment">// 이동</span>
+G0 X10 Y10      <span class="code-comment">// 빠른 이동</span>
+G1 Z-1.5 F100   <span class="code-comment">// 드릴 진입</span>
+
+<span class="code-comment">// 스핀들</span>
+M3              <span class="code-comment">// ON</span>
+M5              <span class="code-comment">// OFF</span>
+
+<span class="code-comment">// 드릴 사이클</span>
+G81 X5 Y5 Z-1.6 R1 F80</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PIPELINE
+     ============================================================ -->
+<section class="section" id="pipeline">
+  <span class="section-label-purple" data-i18n="toc_pipeline">Pipeline</span>
+  <h2 class="section-title" data-i18n="sec_pipeline_title">G-code 파이프라인</h2>
+  <p class="section-desc" data-i18n="sec_pipeline_desc">KiCad 설계 파일부터 실제 드릴링까지 전체 흐름.</p>
+
+  <div class="diagram-box">KiCad (회로설계)
+    │
+    ▼  File → Export → Drill (.drl, Excellon 포맷)
+    │
+    ▼  FlatCAM
+    │   ├─ .drl 파일 임포트
+    │   ├─ 드릴 직경별 그룹화
+    │   ├─ TSP 경로 최적화 (이동거리 최소화)
+    │   └─ G81/G83 드릴 사이클 G-code 생성 → .nc 출력
+    │
+    ▼  CNCjs (localhost:8000, USB)
+    │   ├─ .nc 파일 로드
+    │   ├─ XY 원점 설정 (PCB 기준점 맞춤)
+    │   ├─ Z 원점 설정 (PCB 표면 = Z0)
+    │   └─ M3 → G-code 실행 → M5
+    │
+    ▼  KP3S PCB Drill
+        ├─ 555모터 ON
+        ├─ XY 이동 → 홀 위치
+        ├─ Z 하강 → 관통 드릴링
+        ├─ Z 상승 → 다음 홀로 이동
+        └─ 완료</div>
+</section>
+
+<!-- ============================================================
+     SWD FIRMWARE FLASHING (RP2040-Zero debugprobe)
+     ============================================================ -->
+<section class="section" id="swd-flash">
+  <span class="section-label-green" data-i18n="toc_swd">SWD Flash</span>
+  <h2 class="section-title" data-i18n="sec_swd_title">SWD 펌웨어 플래싱 — RP2040-Zero debugprobe</h2>
+  <p class="section-desc" data-i18n="sec_swd_desc">SD카드 제거 후 USB에서 직접 펌웨어 플래시. RP2040-Zero를 CMSIS-DAP SWD 프로그래머로 활용. 추가 비용 ₩0 (보유 부품).</p>
+
+  <h3 style="margin-bottom:20px;" data-i18n="swd_comparison_title">문제 → 해결</h3>
+  <div class="card-grid-2" style="margin-bottom:40px;">
+    <div class="card" style="border-color: rgba(248,81,73,0.4);">
+      <div class="card-icon">❌</div>
+      <div class="card-title" data-i18n="swd_card_problem">기존 문제</div>
+      <div class="card-desc" data-i18n="swd_card_problem_desc">
+        펌웨어 수정할 때마다:<br>
+        ① PlatformIO 빌드 → Robin_nano.bin 생성<br>
+        ② SD카드에 파일 복사<br>
+        ③ 보드에 SD카드 삽입<br>
+        ④ 전원 투입 → 플래시<br>
+        ⑤ SD카드 제거<br><br>
+        매번 SD카드를 빼고 꽂는 반복 작업. 보드 위치가 좁아 접근성 불량.
+      </div>
+    </div>
+    <div class="card" style="border-color: rgba(126,231,135,0.4);">
+      <div class="card-icon">✅</div>
+      <div class="card-title" data-i18n="swd_card_solution">SWD 해결</div>
+      <div class="card-desc" data-i18n="swd_card_solution_desc">
+        RP2040-Zero + debugprobe 펌웨어:<br>
+        ① PlatformIO 빌드 → Robin_nano.bin 생성<br>
+        ② OpenOCD 명령 한 줄 실행<br>
+        ③ 끝. SD카드 불필요.<br><br>
+        J11 SWD 헤더 상시 연결 → 커맨드 한 줄로 플래시 완료.
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-bottom:20px;" data-i18n="swd_j11_title">J11 SWD 헤더 (보드 실물 확인 완료)</h3>
+  <div class="code-block"><span class="code-comment">// MKS Robin Nano V1.3 — J11 6핀 SWD 헤더 (이미 핀헤더 실장됨)</span>
+<span class="code-comment">// 위치: 보드 우측 상단 코너</span>
+
+┌─────────────────┐
+│  J11 6-Pin SWD  │
+├────┬────────────┤
+│ 1  │ <span class="code-val">3.3V</span>       │
+│ 2  │ <span class="code-pin">SWDIO</span> (PA13, Pin 72) │
+│ 3  │ <span class="code-pin">SWCLK</span> (PA14, Pin 76) │
+│ 4  │ <span class="code-key">RESET</span>      │
+│ 5  │ <span class="code-comment">GND</span>        │
+│ 6  │ (NC)       │
+└────┴────────────┘
+
+<span class="code-comment">★ 핀헤더 이미 납땜되어 있음 — 추가 작업 없이 점퍼선 연결만 하면 됨</span></div>
+
+  <h3 style="margin-bottom:20px;" data-i18n="swd_conversion_title">RP2040-Zero → debugprobe 변환 과정</h3>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot cyan"></div>
+      <div class="timeline-date" data-i18n="swd_step1_date">Step 1 — UF2 펌웨어 설치</div>
+      <div class="timeline-title" data-i18n="swd_step1_title">debugprobe.uf2 플래시</div>
+      <div class="timeline-desc" data-i18n="swd_step1_desc">
+        BOOT 버튼 누른 채 USB 연결 → RPI-RP2 드라이브 마운트 → <code>debugprobe_on_pico.uf2</code> 파일 드래그 앤 드롭.
+        자동 재부팅 후 CMSIS-DAP 디바이스로 인식됨.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot green"></div>
+      <div class="timeline-date" data-i18n="swd_step2_date">Step 2 — 배선 (3선)</div>
+      <div class="timeline-title" data-i18n="swd_step2_title">RP2040-Zero ↔ J11 SWD 헤더 연결</div>
+      <div class="timeline-desc" data-i18n="swd_step2_desc">
+        <table class="data-table" style="margin:12px 0; font-size:13px;">
+          <thead><tr><th>RP2040-Zero</th><th>→</th><th>J11 SWD 헤더</th></tr></thead>
+          <tbody>
+            <tr><td class="highlight">GP2</td><td>→</td><td class="orange">SWDIO (PA13)</td></tr>
+            <tr><td class="highlight">GP3</td><td>→</td><td class="orange">SWCLK (PA14)</td></tr>
+            <tr><td>GND</td><td>→</td><td>GND</td></tr>
+          </tbody>
+        </table>
+        3.3V 연결 불필요 — Robin Nano 보드 자체 전원 사용. RP2040은 USB에서 전원 공급.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot purple"></div>
+      <div class="timeline-date" data-i18n="swd_step3_date">Step 3 — OpenOCD 플래시</div>
+      <div class="timeline-title" data-i18n="swd_step3_title">커맨드 한 줄로 펌웨어 업로드</div>
+      <div class="timeline-desc">
+        <div class="code-block" style="margin-top:8px;"><span class="code-comment"># MKS 부트로더(28KB) 뒤 Marlin 영역에 플래시</span>
+<span class="code-key">openocd</span> -f interface/cmsis-dap.cfg \
+         -f target/stm32f1x.cfg \
+         -c "<span class="code-val">program Robin_nano.bin 0x08007000 verify reset exit</span>"</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot green"></div>
+      <div class="timeline-date" data-i18n="swd_step4_date">완료</div>
+      <div class="timeline-title" data-i18n="swd_step4_title">플래시 주소 설명</div>
+      <div class="timeline-desc" data-i18n="swd_step4_desc">
+        <table class="data-table" style="margin:12px 0; font-size:13px;">
+          <thead><tr><th data-i18n="swd_addr_range">주소 범위</th><th data-i18n="swd_addr_content">내용</th><th data-i18n="swd_addr_size">크기</th></tr></thead>
+          <tbody>
+            <tr><td><code>0x08000000 ~ 0x08006FFF</code></td><td data-i18n="swd_addr_bootloader">MKS 부트로더 (보존)</td><td>28KB</td></tr>
+            <tr><td class="highlight"><code>0x08007000 ~ 끝</code></td><td data-i18n="swd_addr_marlin">Marlin 펌웨어 (여기에 플래시)</td><td>~198KB</td></tr>
+          </tbody>
+        </table>
+        <span data-i18n="swd_step4_note">부트로더를 건드리지 않으므로 실패해도 SD카드 방식으로 복구 가능.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong data-i18n="swd_install_label">OpenOCD 설치:</strong> <code>brew install openocd</code> (macOS) — <span data-i18n="swd_install_note">RP2040 debugprobe는 CMSIS-DAP 표준 프로토콜이므로 별도 드라이버 불필요.</span>
+  </div>
+
+  <h3 style="margin-bottom:20px;" data-i18n="swd_cost_title">비용</h3>
+  <div class="cost-summary" style="padding:24px;">
+    <div style="display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+      <div>
+        <div class="cost-number" style="font-size:2.5rem;" data-i18n="swd_cost_amount">₩0</div>
+        <div class="cost-label" data-i18n="swd_cost_label">추가 비용 — RP2040-Zero 보유 활용</div>
+      </div>
+      <div style="color:var(--text-secondary); font-size:0.9rem; flex:1; min-width:200px;">
+        <p style="margin-bottom:8px;" data-i18n="swd_cost_item1">• RP2040-Zero: 보유중 (다른 프로젝트 완료 후 전용)</p>
+        <p style="margin-bottom:8px;" data-i18n="swd_cost_item2">• 점퍼선 3개: 보유</p>
+        <p data-i18n="swd_cost_item3">• 대안: ST-Link V2 클론 (~₩3,000) — 동일 결과</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3D PRINTS
+     ============================================================ -->
+<section class="section" id="prints">
+  <span class="section-label-green" data-i18n="toc_prints">3D Prints</span>
+  <h2 class="section-title" data-i18n="sec_prints_title">3D 프린트 파트</h2>
+  <p class="section-desc" data-i18n="sec_prints_desc">K1C로 PLA 출력. OpenSCAD 파라메트릭 설계.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th data-i18n="prints_table_file">파일</th>
+        <th data-i18n="prints_table_size">크기</th>
+        <th data-i18n="prints_table_purpose">용도</th>
+        <th data-i18n="prints_table_material">소재</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>555_motor_mount.stl</code></td>
+        <td class="num">280KB</td>
+        <td data-i18n="prints_part_mount">555 DC모터 Z축 캐리지 마운트</td>
+        <td>PLA</td>
+      </tr>
+      <tr>
+        <td><code>pcb_clamp_jig.stl</code></td>
+        <td class="num">130KB</td>
+        <td data-i18n="prints_part_jig">PCB 기판 위치 고정 지그</td>
+        <td>PLA</td>
+      </tr>
+      <tr>
+        <td><code>slide_clamp.stl</code></td>
+        <td class="num">21KB</td>
+        <td data-i18n="prints_part_clamp_single">희생판 슬라이드 클램프 (단품)</td>
+        <td>PLA</td>
+      </tr>
+      <tr>
+        <td><code>slide_clamp_x8.stl</code></td>
+        <td class="num">130KB</td>
+        <td data-i18n="prints_part_clamp_batch">슬라이드 클램프 × 8 (배치 출력)</td>
+        <td>PLA</td>
+      </tr>
+      <tr style="border-top:2px solid var(--accent-cyan);">
+        <td><code>pcb_vise.scad</code></td>
+        <td class="num">—</td>
+        <td class="highlight" data-i18n="prints_part_vise">PCB 바이스 (베이스 + 가동조 + 핸들) — Ø8mm 볼스크류 500mm</td>
+        <td>PLA</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:40px; margin-bottom:20px; color:var(--accent-cyan);" data-i18n="prints_vise_title">PCB 바이스 — 볼스크류 가변 클램핑</h3>
+  <p style="color:var(--text-secondary); margin-bottom:20px; font-size:0.95rem;" data-i18n="prints_vise_desc">
+    100×100×30mm 베이스에 상단 10mm 위치에 PCB 슬롯(2mm 홈 전후면). Ø8mm 볼스크류(500mm, 보유)로 가변 조임.
+    KP3S 알루미늄 베드에 Ø4mm 나사로 직접 고정. 3파트 분할 출력.
+  </p>
+
+  <div class="card-grid" style="margin-bottom:24px;">
+    <div class="card" style="border-color: rgba(121,192,255,0.4);">
+      <div class="card-icon">📐</div>
+      <div class="card-title" data-i18n="prints_vise_base_title">베이스 (Base)</div>
+      <div class="card-desc" data-i18n="prints_vise_base_desc">
+        100×100×30mm. PCB 슬롯(상단 10mm, 2mm 깊이 × 90mm 길이), Ø8.3mm 볼스크류 관통홀(Z=15mm),
+        4코너 Ø4mm 마운팅홀(베드 고정용), 가동조 이동 공간 포켓.
+      </div>
+    </div>
+    <div class="card" style="border-color: rgba(240,136,62,0.4);">
+      <div class="card-icon">🔧</div>
+      <div class="card-title" data-i18n="prints_vise_jaw_title">가동조 (Jaw)</div>
+      <div class="card-desc" data-i18n="prints_vise_jaw_desc">
+        20×90×28mm. Ø8.3mm 볼스크류 관통홀 + M8 육각너트 포켓(13mm across flats).
+        볼스크류 회전 → 조 이동 → PCB 양측 고정.
+      </div>
+    </div>
+    <div class="card" style="border-color: rgba(227,179,65,0.4);">
+      <div class="card-icon">🎛️</div>
+      <div class="card-title" data-i18n="prints_vise_knob_title">핸들 (Knob)</div>
+      <div class="card-desc" data-i18n="prints_vise_knob_desc">
+        Ø30×15mm 원형 노브. 4개 핑거 그립 홀(Ø8mm), Ø8.3mm 중심 관통,
+        M3 세트스크류 홀(볼스크류 잠금). 허브 12×5mm 돌출.
+      </div>
+    </div>
+  </div>
+
+  <div class="code-block"><span class="code-comment">// pcb_vise.scad — 핵심 파라미터</span>
+base_w = <span class="code-val">100</span>;       <span class="code-comment">// X 폭</span>
+base_d = <span class="code-val">100</span>;       <span class="code-comment">// Y 깊이</span>
+base_h = <span class="code-val">30</span>;        <span class="code-comment">// Z 높이</span>
+slot_from_top = <span class="code-val">10</span>; <span class="code-comment">// PCB 슬롯 위치 (상단에서)</span>
+slot_depth = <span class="code-val">2</span>;     <span class="code-comment">// 홈 깊이 (전후면)</span>
+screw_dia = <span class="code-val">8</span>;      <span class="code-comment">// Ø8mm 볼스크류</span>
+mount_dia = <span class="code-val">4</span>;      <span class="code-comment">// Ø4mm 베드 고정홀</span></div>
+
+  <div class="note-box">
+    <strong data-i18n="prints_z_origin_label">Z=0 원점 설정:</strong> <span data-i18n="prints_z_origin_desc">콜릿-릴리즈 방식 — 콜릿을 살짝 풀어 드릴비트가 중력으로 PCB 표면에 안착 → 다시 조임 → Z=0 설정.
+    Ø0.8mm 초미세 비트는 접촉식 원점잡기 시 100% 휘어짐 — 반드시 콜릿-릴리즈 방식 사용.</span>
+  </div>
+
+  <div style="margin-top:16px; display:flex; gap:16px; flex-wrap:wrap; font-size:0.85rem; color:var(--text-secondary);">
+    <span>OpenSCAD 소스: <code>~/Desktop/kp3s-cnc/*.scad</code></span>
+    <span>STL: <code>~/Desktop/kp3s-cnc/*.stl</code></span>
+  </div>
+</section>
+
+<!-- ============================================================
+     LESSONS
+     ============================================================ -->
+<section class="section" id="lessons">
+  <span class="section-label-orange" data-i18n="toc_trouble">Troubleshooting</span>
+  <h2 class="section-title" data-i18n="sec_trouble_title">트러블슈팅 기록</h2>
+  <p class="section-desc" data-i18n="sec_trouble_desc">전환 과정에서 겪은 문제와 해결 방법.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot green"></div>
+      <div class="timeline-date" data-i18n="trouble_1_date">해결</div>
+      <div class="timeline-title" data-i18n="trouble_1_title">펌웨어 파일명 오류 — Robin_nano35.bin</div>
+      <div class="timeline-desc" data-i18n="trouble_1_desc">KP3S 부트로더는 <code>Robin_nano.bin</code>만 인식. <code>Robin_nano35.bin</code>으로 저장 시 플래시 무시. → 파일명 변경으로 해결.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot green"></div>
+      <div class="timeline-date" data-i18n="trouble_2_date">해결</div>
+      <div class="timeline-title" data-i18n="trouble_2_title">256GB SD카드 exFAT — 부트로더 인식 불가</div>
+      <div class="timeline-desc" data-i18n="trouble_2_desc">MKS 부트로더가 FAT32만 지원. 256GB 카드는 기본 exFAT 포맷. → 디스크 유틸리티에서 FAT32 파티션 별도 생성 후 해결.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot green"></div>
+      <div class="timeline-date" data-i18n="trouble_3_date">해결</div>
+      <div class="timeline-title" data-i18n="trouble_3_title">EXTRUDERS=0 빌드 실패</div>
+      <div class="timeline-desc" data-i18n="trouble_3_desc">TFT_COLOR_UI가 EXTRUDERS≥1 요구. AXIS_RELATIVE_MODES 배열 크기 불일치로 컴파일 에러. → EXTRUDERS=1 + TEMP_SENSOR_0=0으로 해결.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot orange"></div>
+      <div class="timeline-date" data-i18n="trouble_4_date">부분 해결</div>
+      <div class="timeline-title" data-i18n="trouble_4_title">LCD 방향 — ST7789V vs MKS_ROBIN_TFT28 충돌</div>
+      <div class="timeline-desc" data-i18n="trouble_4_desc">
+        MKS_ROBIN_TFT28 기본 방향(EXCHANGE_XY|INVERT_Y)이 KP3S의 ST7789V 패널과 맞지 않음.
+        TFT_ROTATE_90/180/270, TFT_MIRROR_Y 등 다수 시도 후 화면 깨짐 또는 반전 현상 지속.
+        <br><strong>최종 결정:</strong> TFT_MIRROR_X 상태 유지 + 물리적으로 LCD를 회전 장착.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot green"></div>
+      <div class="timeline-date" data-i18n="trouble_5_date">해결 (2026-05-09)</div>
+      <div class="timeline-title" data-i18n="trouble_5_title">USB 펌웨어 플래시 → RP2040-Zero SWD로 해결</div>
+      <div class="timeline-desc" data-i18n="trouble_5_desc">
+        STM32 시스템 부트로더가 USART1에만 응답 → CH340 USB로는 플래시 불가였으나,
+        <strong>J11 SWD 헤더(6핀, 이미 실장됨)</strong>를 발견. RP2040-Zero에 debugprobe 펌웨어 설치 →
+        CMSIS-DAP SWD 프로그래머로 활용. OpenOCD 한 줄 커맨드로 SD카드 없이 직접 플래시.
+        <a href="#swd-flash" style="color:var(--accent-green);">상세 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RESEARCH — 심층 분석 (2026-05-09)
+     ============================================================ -->
+<section class="section" id="research">
+  <span class="section-label-purple" data-i18n="toc_research">Deep Research</span>
+  <h2 class="section-title" data-i18n="sec_research_title">심층 리서치 — 펌웨어 & 플래싱 분석</h2>
+  <p class="section-desc" data-i18n="sec_research_desc">8개 병렬 리서치로 도출한 MKS Robin Nano V1 플래싱 방법, grblHAL 호환성, 커스텀 업그레이드 경로 분석 (2026-05-09)</p>
+
+  <h3 style="margin-bottom:20px; color:var(--accent-red);" data-i18n="research_1_title">① USB 펌웨어 플래시 — STM32F103 한계 분석</h3>
+  <table class="data-table" style="margin-bottom:40px;">
+    <thead>
+      <tr><th data-i18n="research_1_method">방법</th><th data-i18n="research_1_feasible">가능 여부</th><th data-i18n="research_1_note">비고</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>USB 직결 DFU</strong></td>
+        <td><span class="badge badge-red">불가</span></td>
+        <td>STM32F103 시스템 부트로더는 <strong>UART 전용</strong>. USB DFU 미내장. (F4/H7과 다름)</td>
+      </tr>
+      <tr>
+        <td><strong>BOOT0=1 + UART 부트로더</strong></td>
+        <td><span class="badge badge-green">가능</span></td>
+        <td>BOOT0 핀 HIGH → USART1(PA9/PA10) → <code>stm32flash</code> 또는 STM32CubeProgrammer</td>
+      </tr>
+      <tr>
+        <td><strong>ST-Link SWD</strong></td>
+        <td><span class="badge badge-green">가능</span></td>
+        <td>ST-Link V2 클론 (~₩3,000) → J11 SWD 헤더 직결. 별도 구매 필요.</td>
+      </tr>
+      <tr style="background:rgba(126,231,135,0.06);">
+        <td><strong>RP2040-Zero debugprobe SWD</strong></td>
+        <td><span class="badge badge-green">✅ 채택</span></td>
+        <td>보유 RP2040-Zero + debugprobe UF2 → CMSIS-DAP → J11 SWD. <strong>추가비용 ₩0.</strong> <a href="#swd-flash" style="color:var(--accent-green);">상세 →</a></td>
+      </tr>
+      <tr>
+        <td><strong>SD카드 부트로더</strong></td>
+        <td><span class="badge badge-cyan">폴백 방법</span></td>
+        <td>Robin_nano.bin → FAT32 SD → 전원 투입. SWD 실패 시 복구용.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="background:rgba(126,231,135,0.08); border:1px solid rgba(126,231,135,0.3); border-radius:10px; padding:20px; margin-bottom:40px;">
+    <strong style="color:var(--accent-green);" data-i18n="research_1_resolution_label">해결:</strong>
+    <span data-i18n="research_1_resolution_text">STM32F103은 USB DFU 미지원, CH340은 UART3(G-code 통신용)이라 USB 플래싱 불가.
+    그러나 <strong>J11 SWD 6핀 헤더가 이미 실장되어 있음을 확인</strong> →
+    <strong>RP2040-Zero + debugprobe 펌웨어 = CMSIS-DAP SWD 프로그래머</strong> (추가비용 ₩0).
+    OpenOCD 한 줄 커맨드로 0x08007000 영역에 직접 플래시. SD카드 완전 불필요.</span>
+  </div>
+
+  <h3 style="margin-bottom:20px; color:var(--accent-purple);" data-i18n="research_2_title">② grblHAL STM32 포팅 현황</h3>
+  <table class="data-table" style="margin-bottom:40px;">
+    <thead>
+      <tr><th data-i18n="research_2_mcu">MCU</th><th data-i18n="research_2_support">grblHAL 지원</th><th data-i18n="research_2_note">비고</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>STM32F103VE (Robin Nano)</strong></td>
+        <td><span class="badge badge-orange">제한적 / 동결</span></td>
+        <td>2025-05 메모리 부족으로 128KB 지원 동결. 256KB F103VE는 기술상 가능하나 플러그인 제한.</td>
+      </tr>
+      <tr>
+        <td><strong>STM32F411 BlackPill</strong></td>
+        <td><span class="badge badge-green">완전 지원 (권장)</span></td>
+        <td>512KB flash / FPU 내장 / grblHAL 공식 지원. ~₩5,000. F103 핀 배열과 유사해 배선 재활용 가능.</td>
+      </tr>
+      <tr>
+        <td><strong>BTT SKR Mini E3</strong></td>
+        <td><span class="badge badge-green">완전 지원</span></td>
+        <td>STM32F103 기반 3D프린터 보드 중 grblHAL 공식 지원 보드. ~₩25,000.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-bottom:20px; color:var(--accent-cyan);" data-i18n="research_3_title">③ LCD 세로모드 해결 경로</h3>
+  <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:40px;">
+    <p style="margin-bottom:12px;"><strong>원인:</strong> TFT_COLOR_UI는 <strong>MKS 커스텀 포크</strong> — 표준 Marlin에 없음. 공식 TFT_ROTATE와 동작 방식이 달라 270도 깨짐 발생.</p>
+    <p style="margin-bottom:12px;"><strong>재시도 방법:</strong> <code>TFT_MIRROR_X</code> 제거 후 <strong>숫자 값</strong> 방식으로 시도:</p>
+    <pre style="background:var(--bg-tertiary); padding:16px; border-radius:8px; font-size:0.85rem; overflow-x:auto;"><code>// Configuration.h
+#define TFT_ROTATE 1   // 90도 세로 (커넥터 좌)
+// 또는
+#define TFT_ROTATE 3   // 270도 세로 (커넥터 우)</code></pre>
+    <p style="margin-top:12px; color:var(--text-secondary); font-size:0.9rem;">ST7789V는 MADCTL 레지스터로 4방향 모두 지원. TFT_ROTATE_90 (문자열) 방식과 달리 숫자값은 MKS 포크에서도 동작 사례 있음.</p>
+  </div>
+
+  <h3 style="margin-bottom:20px; color:var(--accent-green);" data-i18n="research_4_title">④ 스핀들 PWM 속도제어 활성화</h3>
+  <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:40px;">
+    <p style="margin-bottom:12px;">현재는 ON/OFF만 가능 (HE0/PC3). PWM 속도제어 활성화 방법:</p>
+    <pre style="background:var(--bg-tertiary); padding:16px; border-radius:8px; font-size:0.85rem; overflow-x:auto;"><code>// Configuration_adv.h
+#define SPINDLE_FEATURE
+#define SPINDLE_LASER_USE_PWM           // ON/OFF → PWM 전환
+#define SPINDLE_LASER_ENA_PIN    PC3    // 현재 HE0
+#define SPINDLE_LASER_PWM_PIN    PB0    // FAN1 핀 재활용 (FAN1 비활성화 전제)
+#define SPINDLE_LASER_FREQUENCY  2500   // Hz
+#define SPINDLE_RPM_RANGE        { 5000, 10000 }</code></pre>
+    <p style="margin-top:12px; color:var(--text-secondary); font-size:0.9rem;">555 모터는 PWM 주파수 2500Hz에서 안정. IRF520 MOSFET 프리휠 다이오드 병렬 추가 권장.</p>
+  </div>
+
+  <h3 style="margin-bottom:20px; color:var(--accent-orange);" data-i18n="research_5_title">⑤ 업그레이드 경로 비교</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th data-i18n="research_5_path">경로</th><th data-i18n="research_5_cost">추가비용</th><th data-i18n="research_5_difficulty">난이도</th><th data-i18n="research_5_completion">CNC 완성도</th><th data-i18n="research_5_note">특이사항</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A. 현재 보드 유지 (Marlin 개선)</strong></td>
+        <td class="center">₩0</td>
+        <td class="center"><span class="badge badge-yellow">중</span></td>
+        <td class="center">60%</td>
+        <td>TFT_ROTATE 재시도 + PWM 활성화. TFT_COLOR_UI 한계 존재.</td>
+      </tr>
+      <tr>
+        <td><strong>B. Arduino Nano + CNC Shield v4</strong></td>
+        <td class="center green">₩8,000</td>
+        <td class="center"><span class="badge badge-green">하</span></td>
+        <td class="center">90%</td>
+        <td>GRBL 1.1 표준 스택. PCB 드릴링 업계 표준. NEMA17 재사용. LCD 없음.</td>
+      </tr>
+      <tr>
+        <td><strong>C. STM32F411 BlackPill + grblHAL</strong></td>
+        <td class="center">~₩15,000</td>
+        <td class="center"><span class="badge badge-orange">상</span></td>
+        <td class="center">100%</td>
+        <td>Robin Nano 모터 드라이버 재활용. USB CDC 직결. 진정한 커스텀 CNC 보드.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-bottom:20px; color:var(--accent-cyan);" data-i18n="research_6_title">⑥ 실물 보드 핀맵 — J11 SWD 6핀 확인 완료 ✅</h3>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-bottom:40px;">
+    <div style="background:var(--bg-card); border:1px solid rgba(126,231,135,0.3); border-radius:10px; padding:20px;">
+      <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent-green); margin-bottom:12px;">J11 SWD 6핀 헤더 ✅ 확인완료</div>
+      <p style="font-size:0.9rem; margin-bottom:8px;"><strong>위치:</strong> 보드 우측 상단 — 핀헤더 이미 실장됨 (추가 납땜 불필요)</p>
+      <p style="font-size:0.9rem; margin-bottom:8px;"><strong>핀 순서:</strong> 3.3V / SWDIO(PA13) / SWCLK(PA14) / RESET / GND / NC</p>
+      <p style="font-size:0.9rem; color:var(--accent-green);">RP2040-Zero debugprobe → GP2(SWDIO) + GP3(SWCLK) + GND 3선 연결 → OpenOCD 플래시.</p>
+    </div>
+    <div style="background:var(--bg-card); border:1px solid rgba(240,136,62,0.3); border-radius:10px; padding:20px;">
+      <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent-orange); margin-bottom:12px;">BOOT0 솔더 패드</div>
+      <p style="font-size:0.9rem; margin-bottom:8px;"><strong>위치:</strong> STM32F103VE 칩 근처 JP 솔더 패드 (핀 헤더 없음, 솔더 브리지 방식)</p>
+      <p style="font-size:0.9rem; margin-bottom:8px;"><strong>동작:</strong> 패드 브리지 → BOOT0=HIGH → 시스템 부트로더 진입 → USART1(PA9/PA10)만 응답</p>
+      <p style="font-size:0.9rem; color:var(--text-secondary);">UART 방식은 USB-TTL 어댑터 + PA9/PA10 직결 필요 (CH340 경로 아님)</p>
+    </div>
+    <div style="background:var(--bg-card); border:1px solid rgba(126,231,135,0.3); border-radius:10px; padding:20px;">
+      <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent-green); margin-bottom:12px;">OFF/ON USB-PWR 슬라이더</div>
+      <p style="font-size:0.9rem; margin-bottom:8px;"><strong>위치:</strong> 보드 하단 USB-B 소켓 바로 옆 슬라이더 스위치</p>
+      <p style="font-size:0.9rem; margin-bottom:8px;"><strong>기능:</strong> USB에서 보드 전원 공급 여부 선택 (ST-Link 사용 시 OFF 권장)</p>
+      <p style="font-size:0.9rem; color:var(--text-secondary);">ST-Link + 12V 동시 연결 시 반드시 USB-PWR=OFF. 전원 충돌 방지.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ROADMAP
+     ============================================================ -->
+<section class="section" id="roadmap">
+  <span class="section-label" data-i18n="toc_roadmap">Roadmap</span>
+  <h2 class="section-title" data-i18n="sec_roadmap_title">향후 계획</h2>
+  <p class="section-desc" data-i18n="sec_roadmap_desc">현재 진행중인 작업과 향후 업그레이드 계획.</p>
+
+  <div class="card-grid">
+    <div class="card" style="border-color: rgba(126,231,135,0.4);">
+      <div class="card-icon">🔌</div>
+      <div class="card-title" data-i18n="roadmap_swd_title">RP2040-Zero debugprobe SWD 플래싱</div>
+      <div class="card-desc" data-i18n="roadmap_swd_desc">
+        debugprobe UF2 설치 → J11 SWD 3선 연결 → OpenOCD 직접 플래시.
+        SD카드 불필요. 펌웨어 수정 사이클 대폭 단축.
+        <br><span style="color:var(--accent-green); font-size:0.82rem; margin-top:8px; display:block;">✅ 설계 완료 — 2026-05-13 실행 예정</span>
+      </div>
+    </div>
+    <div class="card" style="border-color: rgba(121,192,255,0.4);">
+      <div class="card-icon">🗜️</div>
+      <div class="card-title" data-i18n="roadmap_vise_title">PCB 바이스 3D프린트 + 조립</div>
+      <div class="card-desc" data-i18n="roadmap_vise_desc">
+        pcb_vise.scad 검증 → K1C 출력 (3파트) → Ø8mm 볼스크류 조립 → 알루미늄 베드 Ø4mm 고정.
+        콜릿-릴리즈 방식 Z=0 원점잡기.
+        <br><span style="color:var(--accent-green); font-size:0.82rem; margin-top:8px; display:block;">✅ 설계 완료 — 2026-05-13 출력 예정</span>
+      </div>
+    </div>
+    <div class="card" style="border-color: rgba(121,192,255,0.4);">
+      <div class="card-icon">🔧</div>
+      <div class="card-title" data-i18n="roadmap_test_title">실제 PCB 드릴링 테스트</div>
+      <div class="card-desc" data-i18n="roadmap_test_desc">
+        test-drill.nc G-code 파일로 시험 가공.
+        CNCjs USB 연결 → 콜릿-릴리즈 Z=0 → 드릴링 정밀도 검증.
+        <br><span style="color:var(--accent-orange); font-size:0.82rem; margin-top:8px; display:block;">다음 단계 — SWD + 바이스 완료 후</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">📺</div>
+      <div class="card-title" data-i18n="roadmap_ui_title">커스텀 CNC LCD UI</div>
+      <div class="card-desc" data-i18n="roadmap_ui_desc">
+        TFT 화면에 X(빨강) / Y(초록) / Z(파랑) 컬러 조그 버튼 구현.
+        Marlin <code>draw_status_screen()</code> 수정.
+        <br><span style="color:var(--text-secondary); font-size:0.82rem; margin-top:8px; display:block;">계획중</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <div class="card-title" data-i18n="roadmap_upgrade_title">Arduino Nano + CNC Shield 전환</div>
+      <div class="card-desc" data-i18n="roadmap_upgrade_desc">
+        MKS Robin Nano → Arduino Nano + CNC Shield v4 + A4988 × 3 교체.
+        GRBL 1.1 + Candle로 단순화. NEMA17 모터 재사용.
+        <br><span style="color:var(--text-secondary); font-size:0.82rem; margin-top:8px; display:block;">검토중 — 보드 미보유</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px;">
+    <h3 style="margin-bottom:20px;" data-i18n="roadmap_comparison_title">PCB 드릴링 머신 비교</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th data-i18n="roadmap_comp_item">항목</th>
+          <th data-i18n="roadmap_comp_kp3s">KP3S PCB Drill <span class="badge badge-cyan" style="font-size:0.7rem;">이 프로젝트</span></th>
+          <th data-i18n="roadmap_comp_nano">PCB Nano Drill</th>
+          <th data-i18n="roadmap_comp_d300">PCB-D300</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>컨트롤러</td>
+          <td class="highlight">MKS Robin Nano V1</td>
+          <td>Arduino Nano + CNC Shield</td>
+          <td>MKS DLC32 (ESP32)</td>
+        </tr>
+        <tr>
+          <td>드라이버</td>
+          <td>TMC2225 (온보드)</td>
+          <td>A4988 × 3</td>
+          <td>TMC2209 × 3</td>
+        </tr>
+        <tr>
+          <td>스핀들</td>
+          <td>555 DC 12V ~8000RPM</td>
+          <td>Ø30mm DC 12V 8000RPM</td>
+          <td>200W ER11 30,000RPM</td>
+        </tr>
+        <tr>
+          <td>총비용</td>
+          <td class="green">~₩21,300 (추가비용만)</td>
+          <td>~₩148,000</td>
+          <td>₩629,000</td>
+        </tr>
+        <tr>
+          <td>제어</td>
+          <td>USB CNCjs</td>
+          <td>USB Candle / bCNC</td>
+          <td>WiFi 웹UI</td>
+        </tr>
+        <tr>
+          <td>LCD</td>
+          <td>TFT 3.2" (컬러)</td>
+          <td>없음</td>
+          <td>터치스크린</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<div class="footer">
+  <p style="margin-bottom:12px;">
+    <a href="https://sy-baek.shop">&larr; sy-baek.shop</a>
+  </p>
+  <p style="margin-bottom:16px; font-size:0.92rem; color:var(--text-secondary);">KP3S PCB Drill &mdash; KingRoon 3D프린터 → PCB 드릴링머신 전환 프로젝트</p>
+  <p style="margin-bottom:12px; color:var(--text-secondary);">
+    관련 프로젝트:
+    <a href="/pcb-drill.html" style="color:var(--accent-blue);">PCB-D300 자동 드릴링</a>
+    &nbsp;&middot;&nbsp;
+    <a href="/cnc-milling.html" style="color:var(--accent-green);">CNC-M200 4축 밀링</a>
+    &nbsp;&middot;&nbsp;
+    <a href="/cnc-fc350.html" style="color:var(--accent-purple);">CNC-FC350 컬럼형 밀링</a>
+  </p>
+  <p>&copy; 2026 SY-BAEK Engineering. All rights reserved.</p>
+</div>
+
+</div>
+
+<script>
+const T = {
+  ko: {
+    page_title: "KP3S PCB Drill: KingRoon → CNC 전환 — SY-BAEK Engineering",
+    page_description: "KingRoon KP3S 3D프린터를 PCB 전용 드릴링머신으로 전환. MKS Robin Nano V1 + Marlin CNC 모드 + 555 DC 스핀들. USB CNCjs 제어.",
+    og_title: "KP3S PCB Drill: KingRoon → CNC 전환 — SY-BAEK Engineering",
+    og_description: "KingRoon KP3S 3D프린터를 PCB 전용 드릴링머신으로 전환. MKS Robin Nano V1 + Marlin CNC 모드 + 555 DC 스핀들. USB CNCjs 제어.",
+    badge_project: "Conversion Project",
+    badge_fw_done: "펌웨어 완료",
+    badge_progress: "진행중",
+    title: "KP3S PCB Drill",
+    subtitle: "KingRoon 3D프린터 → PCB 드릴링 전용기 전환",
+    intro_desc: "KingRoon KP3S 3D프린터 프레임과 모터를 100% 재활용해 PCB 전용 드릴링머신으로 전환한 프로젝트. 별도 K1C 3D프린터 보유로 KP3S가 유휴 상태 → 최소 비용으로 PCB CNC 전환. MKS Robin Nano V1 + Marlin CNC 모드 + 555 DC 스핀들 + USB CNCjs 제어.",
+    metric_reuse: "기존 부품 재활용",
+    metric_spindle: "555 DC 스핀들",
+    metric_debug: "RP2040 debugprobe",
+    toc_title: "목차",
+    toc_hw: "하드웨어 스펙",
+    toc_bom: "부품 구성 (재활용 vs 신규)",
+    toc_fw: "펌웨어 설정 (Marlin CNC 모드)",
+    toc_spindle: "스핀들 제어 (555 DC 모터)",
+    toc_usb: "USB 제어 (CNCjs)",
+    toc_pipeline: "G-code 파이프라인",
+    toc_swd: "SWD 펌웨어 플래싱 (RP2040-Zero debugprobe)",
+    toc_prints: "3D 프린트 파트",
+    toc_trouble: "트러블슈팅 기록",
+    toc_research: "심층 리서치 — 펌웨어 & 플래싱 분석",
+    toc_roadmap: "향후 계획",
+    sec_hw_label: "Hardware",
+    sec_hw_title: "하드웨어 스펙",
+    sec_hw_desc: "KP3S의 기존 기구부를 그대로 활용. 보드와 스핀들만 CNC용으로 재구성.",
+    spec_mainboard: "메인보드",
+    spec_mcu: "MCU",
+    spec_drivers: "스텝 드라이버",
+    spec_motors: "모터",
+    spec_xy_linear: "X / Y 리니어",
+    spec_z_linear: "Z 리니어",
+    spec_lcd: "LCD",
+    spec_lcd_if: "LCD 인터페이스",
+    spec_usb: "USB",
+    spec_spindle: "스핀들",
+    spec_spindle_shaft: "스핀들 축",
+    spec_spindle_ctrl: "스핀들 제어핀",
+    hw_success_title: "✅ SWD 펌웨어 플래싱 해결",
+    hw_success_desc: "J11 6핀 SWD 헤더 정상 연결 확인 (3.3V / GND / SWDIO-PA13 / SWCLK-PA14 / RESET). RP2040-Zero + debugprobe 펌웨어로 CMSIS-DAP SWD 프로그래머 구현 → SD카드 없이 USB에서 직접 플래시 가능.",
+    hw_success_link: "상세 절차 →",
+    hw_note_title: "SD카드 FAT32 필수",
+    hw_note_desc: "MKS 부트로더는 FAT32만 인식. 256GB exFAT 카드 사용 시 FAT32 파티션을 별도 생성해야 함. 파일명은 반드시 Robin_nano.bin (Robin_nano35.bin ❌).",
+    // BOM Section
+    sec_bom_title: "부품 구성 — 재활용 vs 신규",
+    sec_bom_desc: "KP3S 기존 부품 재활용 + 신규 부품 추가. 총 추가 비용 ₩21,300.",
+    bom_th_category: "분류",
+    bom_th_part: "부품명",
+    bom_th_source: "출처",
+    bom_th_cost: "가격",
+    bom_th_note: "비고",
+    bom_cat_frame: "프레임",
+    bom_cat_linear: "리니어부",
+    bom_cat_motor: "모터",
+    bom_cat_elec: "전자부품",
+    bom_cat_mount: "마운팅",
+    bom_cat_spindle: "스핀들",
+    bom_cat_psu: "전원",
+    bom_cat_extruder: "익스트루더",
+    bom_cat_clamp: "클램핑",
+    bom_cat_bit: "드릴비트",
+    bom_part_frame: "V-slot 프레임 (X/Y/Z축 구조)",
+    bom_part_mgn: "MGN12H 리니어 레일 (X/Y축 선형운동)",
+    bom_part_nema: "NEMA17 스텝 모터 × 3 (X/Y/Z축)",
+    bom_part_board: "MKS Robin Nano V1 제어보드",
+    bom_part_lcd: "MKS TFT32 LCD 화면 + 케이블",
+    bom_part_psu: "500W PSU 또는 12V 30A 전원공급장치",
+    bom_part_mount: "마운팅 브래킷 + 나사 세트",
+    bom_part_spindle: "555 DC 모터 (Ø36mm, 12V, ~8000RPM)",
+    bom_part_extruder: "E3D-Style 익스트루더 (재활용)",
+    bom_part_clamp_pcb: "PCB 클램핑 바이스 (3D프린트)",
+    bom_part_clamp_slide: "슬라이드 클램프 (V-slot용 T-너트)",
+    bom_part_bits: "드릴비트 세트 0.8~3.2mm",
+    bom_note_frame: "KP3S 기존 프레임 100% 재활용",
+    bom_note_mgn: "KP3S 기존 리니어 레일 그대로 사용",
+    bom_note_nema: "KP3S 기존 스텝 모터 3개 모두 재활용",
+    bom_note_board: "신규 구매 (Marlin CNC 펌웨어 호환)",
+    bom_note_lcd: "신규 구매 (TFT 칼라 화면, 터치 가능)",
+    bom_note_psu: "신규 구매 (기존 PSU 용량 부족)",
+    bom_note_mount: "신규 구매 (PCB 클램프 고정용)",
+    bom_note_spindle: "신규 구매 (555 모터 스핀들)",
+    bom_note_extruder: "재활용 (드릴 헤드 고정 가이드로 사용)",
+    bom_note_clamp_pcb: "신규 (K1C 3D프린터로 인쇄)",
+    bom_note_clamp_slide: "신규 구매",
+    bom_note_bits: "신규 구매",
+    bom_src_reuse: "재활용",
+    bom_src_new: "신규",
+    bom_src_drop: "제거",
+    bom_src_3d: "3D인쇄",
+    bom_total_label: "추가 비용 합계",
+    bom_total_note: "재활용 부품은 비용 미포함. 3D인쇄 비용 ₩3,000 포함.",
+    bom_legend_reuse: "재활용 부품 (기존 KP3S에서)",
+    bom_legend_new: "신규 구매 부품",
+    bom_legend_drop: "제거/미사용 부품",
+    // Firmware Section
+    sec_fw_title: "펌웨어 설정 — Marlin CNC 모드",
+    sec_fw_desc: "MKS Robin Nano V1용 Marlin 2.1.x 커스텀 빌드. CNC 모드 활성화 + 555 DC 스핀들 PWM 제어.",
+    fw_table_filename: "파일명",
+    fw_table_status: "상태",
+    fw_table_size: "크기",
+    fw_config_h_title: "Configuration.h",
+    fw_adv_h_title: "Configuration_adv.h",
+    fw_built_title: "컴파일 완료",
+    fw_status_current: "현재 사용중",
+    fw_status_old: "구버전",
+    fw_status_bad: "빌드 실패",
+    fw_table_desc: "최신 Marlin 2.1.x STM32F103 빌드. CNC_COORDINATE_SYSTEMS + SPINDLE_LASER_ACTIVE_HIGH + PWM 설정.",
+    fw_note_title: "⚠️ 펌웨어 선택 주의사항",
+    fw_note_desc: "MKS 부트로더는 FAT32만 인식. 256GB exFAT 카드 사용 시 FAT32 파티션을 별도 생성해야 함. 파일명은 반드시 Robin_nano.bin (Robin_nano35.bin ❌).",
+    fw_note_old: "구버전 (2025-01 이전)",
+    fw_note_current: "현재 권장 (2025-03)",
+    fw_note_bad: "실패 (메모리 부족)",
+    // Spindle Section
+    sec_spindle_title: "스핀들 제어 — 555 DC 모터",
+    sec_spindle_desc: "555 DC 모터를 스핀들로 사용. PWM 속도 제어 (PB0 / HE0 포트 - 스핀들용 헤터 커넥터).",
+    spindle_specs_title: "555 DC 모터 스펙",
+    spindle_spec_od: "외경 (Ø)",
+    spindle_spec_volt: "전압",
+    spindle_spec_rpm: "무부하 RPM",
+    spindle_spec_shaft: "축직경",
+    spindle_spec_collet: "콜릿",
+    spindle_spec_ctrl: "제어방식",
+    spindle_card1_title: "HE0 MOSFET 수신",
+    spindle_card1_desc: "Robin Nano의 HE0 포트는 heater 용 MOSFET이지만 Marlin CNC 모드에서 SPINDLE_LASER_PIN으로 재배치 가능. PWM 신호 입력.",
+    spindle_card2_title: "ON/OFF + PWM 속도제어",
+    spindle_card2_desc: "G-code M3/M5 (스핀들 ON/OFF) + S 파라미터 (0~255 PWM 값). 예: M3 S100 = 40% 속도로 시작.",
+    spindle_card3_title: "G-code 스핀들 명령",
+    spindle_card3_desc: "M3 = 시계방향 시작 (CW) / M4 = 반시계방향 (CCW) / M5 = 중지. S 값이 없으면 이전 속도 유지.",
+    // USB Control Section
+    sec_ctrl_title: "USB 제어 — CNCjs",
+    sec_ctrl_desc: "Robin Nano의 USB-B 포트 → CH340 드라이버 → CNCjs 스트림 제어.",
+    ctrl_success_title: "✅ CNCjs 연결 성공",
+    ctrl_success_desc: "CNCjs (localhost:8000)에서 Robin Nano를 /dev/ttyUSB0으로 감지. G-code 파일 로드 → 스트림 전송 → 실시간 위치 피드백 수신.",
+    ctrl_cncjs_title: "CNCjs 웹 UI",
+    ctrl_cncjs_desc: "실시간 조그 + G-code 에디터 + 스피드 오버라이드 + 도구 센서",
+    ctrl_gcode_title: "G-code 명령 샘플",
+    ctrl_gcode_desc: "G0 X10 Y10 Z-2 F1000 (고속 이동) → G1 X20 Y20 F500 (드릴링)",
+    // Pipeline Section
+    sec_pipeline_title: "G-code 파이프라인",
+    sec_pipeline_desc: "PCB 설계 → 드릴 파일 추출 → G-code 변환 → CNCjs 로드 → 실행.",
+    // SWD Section
+    sec_swd_title: "SWD 펌웨어 플래싱 — RP2040-Zero debugprobe",
+    sec_swd_desc: "SD카드 없이 SWD 3선으로 직접 플래싱. RP2040-Zero + debugprobe UF2 + OpenOCD.",
+    swd_j11_title: "✅ J11 6핀 SWD 헤더 확인 완료",
+    swd_card_problem: "⚠️ 문제: SD카드 플래싱 (느림, 불안정)",
+    swd_card_problem_desc: "MKS 부트로더는 SD카드(FAT32)를 통해 .bin 파일 자동 플래시. 하지만 카드 인식 불안정 + 10분 이상 대기시간.",
+    swd_card_solution: "✅ 해결: SWD 직접 플래싱 (빠름, 안정적)",
+    swd_card_solution_desc: "RP2040-Zero + debugprobe → J11 SWD 3선 연결 → OpenOCD 직접 플래시 (1분 이내).",
+    swd_conversion_title: "변환 프로세스",
+    swd_comparison_title: "SD 플래싱 vs SWD 플래싱 비교",
+    swd_step1_date: "2026-05-08",
+    swd_step1_title: "RP2040-Zero + debugprobe UF2 설치",
+    swd_step1_desc: "RP2040-Zero를 USB로 연결 → BOOT 버튼 누르고 mass storage 모드 → debugprobe.uf2 드래그 → 자동 재부팅.",
+    swd_step2_date: "2026-05-09",
+    swd_step2_title: "J11 SWD 3선 납땜",
+    swd_step2_desc: "RP2040-Zero의 GP2(SWDIO) → Robin Nano J11 3번핀 / GP3(SWCLK) → 4번핀 / GND → 6번핀",
+    swd_step3_date: "2026-05-10",
+    swd_step3_title: "OpenOCD 직접 플래시",
+    swd_step4_date: "2026-05-11",
+    swd_step4_title: "메모리 레이아웃 및 주소 지정",
+    swd_step4_desc: "STM32F103VE 메모리 구조 확인 및 플래시 영역 검증.",
+    swd_step4_note: "Bootloader (0x00000000~0x1FFF / 8KB) → Marlin (0x2000~0x7FFF / 240KB)",
+    swd_addr_range: "주소 범위",
+    swd_addr_bootloader: "부트로더",
+    swd_addr_marlin: "Marlin",
+    swd_addr_size: "크기",
+    swd_addr_content: "내용",
+    swd_install_label: "설치 위치",
+    swd_install_note: "J11 6핀 헤더 — 우측 상단 모서리",
+    swd_cost_title: "추가 비용",
+    swd_cost_label: "총액",
+    swd_cost_amount: "₩12,000",
+    swd_cost_item1: "RP2040-Zero 보드: ₩6,000",
+    swd_cost_item2: "Jumper 와이어 세트: ₩2,000",
+    swd_cost_item3: "납땜 인력/도구: ₩4,000",
+    // 3D Prints Section
+    sec_prints_title: "3D 프린트 파트",
+    sec_prints_desc: "K1C 3D프린터로 출력. 4개 파트 + PCB 바이스 조립.",
+    prints_table_file: "파일명",
+    prints_table_size: "크기",
+    prints_table_purpose: "용도",
+    prints_table_material: "재료",
+    prints_part_mount: "mount_head.stl",
+    prints_part_jig: "drill_jig.stl",
+    prints_part_clamp_single: "clamp_single.stl",
+    prints_part_clamp_batch: "clamp_batch.stl",
+    prints_part_vise: "pcb_vise_3part.scad",
+    prints_z_origin_label: "Z=0 원점잡기 (중요)",
+    prints_z_origin_desc: "핸드드릴 축과 PCB 바이스 위 표면이 정확히 0mm 간격. 그라데이션 Z 프로브 불필요 → 콜릿-릴리즈 기계식 터치.",
+    prints_vise_title: "PCB 바이스 조립 3파트",
+    prints_vise_desc: "기존 익스트루더 헤드를 제거하고 드릴 헤드 + PCB 바이스 마운트.",
+    prints_vise_base_title: "베이스 (고정부)",
+    prints_vise_base_desc: "V-slot 슈 위에 장착. 4개 스크류로 고정.",
+    prints_vise_jaw_title: "가동부 (Jaw)",
+    prints_vise_jaw_desc: "Ø8mm 볼스크류로 좌우 개폐. PCB 좌측 고정.",
+    prints_vise_knob_title: "회전 손잡이",
+    prints_vise_knob_desc: "Ø8mm 스크류에 직결. 수동 조절.",
+    // Troubleshooting Section
+    sec_trouble_title: "트러블슈팅 기록",
+    sec_trouble_desc: "개발 과정에서 만난 문제와 해결 방법.",
+    trouble_1_date: "2026-04-15",
+    trouble_1_title: "🔴 펌웨어 파일명 오류 (Robin_nano35.bin)",
+    trouble_1_desc: "MKS 부트로더가 Robin_nano35.bin을 인식하지 않음. Robin_nano.bin (숫자 없음)으로 변경해야 함.",
+    trouble_2_date: "2026-04-18",
+    trouble_2_title: "🟡 SD카드 FAT32 파티션 문제",
+    trouble_2_desc: "256GB exFAT 카드 사용 시 전체를 exFAT으로 포맷하면 MKS 부트로더가 인식 불가. 카드리더기에서 FAT32 파티션 따로 생성.",
+    trouble_3_date: "2026-04-20",
+    trouble_3_title: "🔴 빌드 실패 (EXTRUDERS 설정)",
+    trouble_3_desc: "Configuration.h에서 EXTRUDERS=1이 기본. CNC 모드는 EXTRUDERS=0으로 변경 필요 (메모리 절약).",
+    trouble_4_date: "2026-04-22",
+    trouble_4_title: "🟡 LCD 화면 뒤집힘 (TFT_ROTATE)",
+    trouble_4_desc: "터치스크린 좌표계가 뒤집혀 있음. Configuration.h의 TFT_ROTATE 값 수정 필요.",
+    trouble_5_date: "2026-04-25",
+    trouble_5_title: "🟢 SWD 플래싱 해결",
+    trouble_5_desc: "RP2040-Zero + debugprobe 펌웨어 설치 → J11 SWD 3선 연결 → OpenOCD 직접 플래시. SD카드 대기시간 완전 제거.",
+    // Research Section
+    sec_research_title: "심층 리서치 — 펌웨어 & 플래싱 분석",
+    sec_research_desc: "개발 과정에서 수집한 기술 자료 및 분석 결과.",
+    research_1_title: "① USB 플래싱 경로 분석",
+    research_1_resolution_label: "해결 방법",
+    research_1_resolution_text: "SD 카드 경로 → MKS 부트로더 → Marlin. USB 직접 경로는 CH340이 시스템 부트로더(USART1)와 충돌. SWD 직접 연결이 유일한 대안.",
+    research_1_method: "방법",
+    research_1_feasible: "실행 가능",
+    research_1_note: "비고",
+    research_2_title: "② grblHAL 지원 현황 (STM32F103 vs F411)",
+    research_2_mcu: "MCU",
+    research_2_support: "지원 수준",
+    research_2_note: "비고",
+    research_3_title: "③ LCD 터치 좌표 보정 (TFT_ROTATE)",
+    research_4_title: "④ 스핀들 PWM 제어 (555 모터 vs 수냉식)",
+    research_5_title: "⑤ 보드 업그레이드 경로 비교",
+    research_5_path: "경로",
+    research_5_cost: "비용",
+    research_5_difficulty: "난이도",
+    research_5_completion: "완성도",
+    research_5_note: "비고",
+    research_6_title: "⑥ 실물 보드 핀맵 — J11 SWD 6핀 확인 완료 ✅",
+    // Roadmap Section
+    sec_roadmap_title: "향후 계획",
+    sec_roadmap_desc: "현재 진행중인 작업과 향후 업그레이드 계획.",
+    roadmap_swd_title: "RP2040-Zero debugprobe SWD 플래싱",
+    roadmap_swd_desc: "debugprobe UF2 설치 → J11 SWD 3선 연결 → OpenOCD 직접 플래시. SD카드 불필요. 펌웨어 수정 사이클 대폭 단축.",
+    roadmap_vise_title: "PCB 바이스 3D프린트 + 조립",
+    roadmap_vise_desc: "pcb_vise.scad 검증 → K1C 출력 (3파트) → Ø8mm 볼스크류 조립 → 알루미늄 베드 Ø4mm 고정. 콜릿-릴리즈 방식 Z=0 원점잡기.",
+    roadmap_test_title: "실제 PCB 드릴링 테스트",
+    roadmap_test_desc: "test-drill.nc G-code 파일로 시험 가공. CNCjs USB 연결 → 콜릿-릴리즈 Z=0 → 드릴링 정밀도 검증.",
+    roadmap_ui_title: "커스텀 CNC LCD UI",
+    roadmap_ui_desc: "TFT 화면에 X(빨강) / Y(초록) / Z(파랑) 컬러 조그 버튼 구현. Marlin <code>draw_status_screen()</code> 수정.",
+    roadmap_upgrade_title: "Arduino Nano + CNC Shield 전환",
+    roadmap_upgrade_desc: "MKS Robin Nano → Arduino Nano + CNC Shield v4 + A4988 × 3 교체. GRBL 1.1 + Candle로 단순화. NEMA17 모터 재사용.",
+    roadmap_comparison_title: "PCB 드릴링 머신 비교",
+    roadmap_comp_item: "항목",
+    roadmap_comp_kp3s: "KP3S PCB Drill (이 프로젝트)",
+    roadmap_comp_nano: "PCB Nano Drill",
+    roadmap_comp_d300: "PCB-D300"
+  },
+  en: {
+    page_title: "KP3S PCB Drill: KingRoon → CNC Conversion — SY-BAEK Engineering",
+    page_description: "Convert KingRoon KP3S 3D printer to dedicated PCB drilling machine. MKS Robin Nano V1 + Marlin CNC mode + 555 DC spindle. USB CNCjs control.",
+    og_title: "KP3S PCB Drill: KingRoon → CNC Conversion — SY-BAEK Engineering",
+    og_description: "Convert KingRoon KP3S 3D printer to dedicated PCB drilling machine. MKS Robin Nano V1 + Marlin CNC mode + 555 DC spindle. USB CNCjs control.",
+    badge_project: "Conversion Project",
+    badge_fw_done: "Firmware Complete",
+    badge_progress: "In Progress",
+    title: "KP3S PCB Drill",
+    subtitle: "KingRoon 3D Printer → Dedicated PCB Drilling Machine",
+    intro_desc: "A project that converts the KingRoon KP3S 3D printer frame and motors by 100% recycling to a dedicated PCB drilling machine. With a separate K1C 3D printer, the KP3S became idle → PCB CNC conversion at minimal cost. MKS Robin Nano V1 + Marlin CNC mode + 555 DC spindle + USB CNCjs control.",
+    metric_reuse: "Reuse Existing Parts",
+    metric_spindle: "555 DC Spindle",
+    metric_debug: "RP2040 Debugprobe",
+    toc_title: "Table of Contents",
+    toc_hw: "Hardware Specs",
+    toc_bom: "Parts (Reuse vs New)",
+    toc_fw: "Firmware (Marlin CNC Mode)",
+    toc_spindle: "Spindle Control (555 DC Motor)",
+    toc_usb: "USB Control (CNCjs)",
+    toc_pipeline: "G-code Pipeline",
+    toc_swd: "SWD Firmware Flash (RP2040-Zero Debugprobe)",
+    toc_prints: "3D Printed Parts",
+    toc_trouble: "Troubleshooting Log",
+    toc_research: "Deep Research — Firmware & Flashing Analysis",
+    toc_roadmap: "Future Plans",
+    sec_hw_label: "Hardware",
+    sec_hw_title: "Hardware Specs",
+    sec_hw_desc: "Reuse KP3S existing mechanical structure. Only board and spindle are reconfigured for CNC.",
+    spec_mainboard: "Main Board",
+    spec_mcu: "MCU",
+    spec_drivers: "Step Drivers",
+    spec_motors: "Motors",
+    spec_xy_linear: "X / Y Linear",
+    spec_z_linear: "Z Linear",
+    spec_lcd: "LCD",
+    spec_lcd_if: "LCD Interface",
+    spec_usb: "USB",
+    spec_spindle: "Spindle",
+    spec_spindle_shaft: "Spindle Shaft",
+    spec_spindle_ctrl: "Spindle Control Pin",
+    hw_success_title: "✅ SWD Firmware Flashing Resolved",
+    hw_success_desc: "J11 6-pin SWD header confirmed properly connected (3.3V / GND / SWDIO-PA13 / SWCLK-PA14 / RESET). RP2040-Zero + debugprobe firmware implements CMSIS-DAP SWD programmer → Direct flash from USB without SD card.",
+    hw_success_link: "Details →",
+    hw_note_title: "SD Card FAT32 Required",
+    hw_note_desc: "MKS bootloader recognizes FAT32 only. When using 256GB exFAT card, create FAT32 partition separately. Filename must be Robin_nano.bin (not Robin_nano35.bin ❌).",
+    // BOM Section
+    sec_bom_title: "Parts Composition — Reuse vs New",
+    sec_bom_desc: "KP3S recycled parts + new parts. Total additional cost ₩21,300.",
+    bom_th_category: "Category",
+    bom_th_part: "Part Name",
+    bom_th_source: "Source",
+    bom_th_cost: "Cost",
+    bom_th_note: "Notes",
+    bom_cat_frame: "Frame",
+    bom_cat_linear: "Linear Motion",
+    bom_cat_motor: "Motors",
+    bom_cat_elec: "Electronics",
+    bom_cat_mount: "Mounting",
+    bom_cat_spindle: "Spindle",
+    bom_cat_psu: "Power Supply",
+    bom_cat_extruder: "Extruder",
+    bom_cat_clamp: "Clamping",
+    bom_cat_bit: "Drill Bits",
+    bom_part_frame: "V-slot Frame (X/Y/Z Structure)",
+    bom_part_mgn: "MGN12H Linear Rail (X/Y Linear Motion)",
+    bom_part_nema: "NEMA17 Stepper Motor × 3 (X/Y/Z Axis)",
+    bom_part_board: "MKS Robin Nano V1 Control Board",
+    bom_part_lcd: "MKS TFT32 LCD Screen + Cable",
+    bom_part_psu: "500W PSU or 12V 30A Power Supply",
+    bom_part_mount: "Mounting Bracket + Screw Set",
+    bom_part_spindle: "555 DC Motor (Ø36mm, 12V, ~8000RPM)",
+    bom_part_extruder: "E3D-Style Extruder (Recycled)",
+    bom_part_clamp_pcb: "PCB Clamping Vise (3D Printed)",
+    bom_part_clamp_slide: "Slide Clamp (V-slot T-nut)",
+    bom_part_bits: "Drill Bit Set 0.8~3.2mm",
+    bom_note_frame: "100% recycled from KP3S existing frame",
+    bom_note_mgn: "KP3S existing linear rail used as-is",
+    bom_note_nema: "All 3 KP3S stepper motors recycled",
+    bom_note_board: "New purchase (Marlin CNC compatible)",
+    bom_note_lcd: "New purchase (TFT color screen, touchable)",
+    bom_note_psu: "New purchase (existing PSU insufficient)",
+    bom_note_mount: "New purchase (PCB clamp fixing)",
+    bom_note_spindle: "New purchase (555 motor spindle)",
+    bom_note_extruder: "Recycled (used as drill head mounting guide)",
+    bom_note_clamp_pcb: "New (printed on K1C 3D printer)",
+    bom_note_clamp_slide: "New purchase",
+    bom_note_bits: "New purchase",
+    bom_src_reuse: "Reuse",
+    bom_src_new: "New",
+    bom_src_drop: "Remove",
+    bom_src_3d: "3D Print",
+    bom_total_label: "Total Additional Cost",
+    bom_total_note: "Recycled parts excluded. 3D print cost ₩3,000 included.",
+    bom_legend_reuse: "Recycled part (from existing KP3S)",
+    bom_legend_new: "New purchased part",
+    bom_legend_drop: "Removed/unused part",
+    // Firmware Section
+    sec_fw_title: "Firmware Setup — Marlin CNC Mode",
+    sec_fw_desc: "Marlin 2.1.x custom build for MKS Robin Nano V1. CNC mode enabled + 555 DC spindle PWM control.",
+    fw_table_filename: "Filename",
+    fw_table_status: "Status",
+    fw_table_size: "Size",
+    fw_config_h_title: "Configuration.h",
+    fw_adv_h_title: "Configuration_adv.h",
+    fw_built_title: "Build Complete",
+    fw_status_current: "Currently Used",
+    fw_status_old: "Old Version",
+    fw_status_bad: "Build Failed",
+    fw_table_desc: "Latest Marlin 2.1.x STM32F103 build. CNC_COORDINATE_SYSTEMS + SPINDLE_LASER_ACTIVE_HIGH + PWM configured.",
+    fw_note_title: "⚠️ Firmware Selection Notes",
+    fw_note_desc: "MKS bootloader recognizes FAT32 only. When using 256GB exFAT card, create FAT32 partition separately. Filename must be Robin_nano.bin (not Robin_nano35.bin ❌).",
+    fw_note_old: "Old version (before 2025-01)",
+    fw_note_current: "Current recommended (2025-03)",
+    fw_note_bad: "Failed (memory insufficient)",
+    // Spindle Section
+    sec_spindle_title: "Spindle Control — 555 DC Motor",
+    sec_spindle_desc: "Use 555 DC motor as spindle. PWM speed control (PB0 / HE0 port - heater connector for spindle).",
+    spindle_specs_title: "555 DC Motor Specs",
+    spindle_spec_od: "Outer Diameter (Ø)",
+    spindle_spec_volt: "Voltage",
+    spindle_spec_rpm: "No-Load RPM",
+    spindle_spec_shaft: "Shaft Diameter",
+    spindle_spec_collet: "Collet",
+    spindle_spec_ctrl: "Control Method",
+    spindle_card1_title: "HE0 MOSFET Reception",
+    spindle_card1_desc: "Robin Nano's HE0 port is for heater MOSFET but can be reassigned as SPINDLE_LASER_PIN in Marlin CNC mode. PWM signal input.",
+    spindle_card2_title: "ON/OFF + PWM Speed Control",
+    spindle_card2_desc: "G-code M3/M5 (spindle ON/OFF) + S parameter (0~255 PWM value). Example: M3 S100 = start at 40% speed.",
+    spindle_card3_title: "G-code Spindle Commands",
+    spindle_card3_desc: "M3 = clockwise start (CW) / M4 = counter-clockwise (CCW) / M5 = stop. Without S value, maintains previous speed.",
+    // USB Control Section
+    sec_ctrl_title: "USB Control — CNCjs",
+    sec_ctrl_desc: "Robin Nano USB-B port → CH340 driver → CNCjs stream control.",
+    ctrl_success_title: "✅ CNCjs Connection Successful",
+    ctrl_success_desc: "CNCjs (localhost:8000) detects Robin Nano as /dev/ttyUSB0. Load G-code → stream send → receive real-time position feedback.",
+    ctrl_cncjs_title: "CNCjs Web UI",
+    ctrl_cncjs_desc: "Real-time jog + G-code editor + speed override + tool sensor",
+    ctrl_gcode_title: "G-code Command Sample",
+    ctrl_gcode_desc: "G0 X10 Y10 Z-2 F1000 (fast move) → G1 X20 Y20 F500 (drilling)",
+    // Pipeline Section
+    sec_pipeline_title: "G-code Pipeline",
+    sec_pipeline_desc: "PCB design → drill file extraction → G-code conversion → CNCjs load → execution.",
+    // SWD Section
+    sec_swd_title: "SWD Firmware Flashing — RP2040-Zero Debugprobe",
+    sec_swd_desc: "Direct flashing via SWD 3-wire without SD card. RP2040-Zero + debugprobe UF2 + OpenOCD.",
+    swd_j11_title: "✅ J11 6-pin SWD Header Confirmed",
+    swd_card_problem: "⚠️ Problem: SD card flashing (slow, unstable)",
+    swd_card_problem_desc: "MKS bootloader auto-flashes .bin files via SD card (FAT32). But card recognition unstable + 10+ minute wait time.",
+    swd_card_solution: "✅ Solution: Direct SWD flashing (fast, stable)",
+    swd_card_solution_desc: "RP2040-Zero + debugprobe → J11 SWD 3-wire → OpenOCD direct flash (under 1 minute).",
+    swd_conversion_title: "Conversion Process",
+    swd_comparison_title: "SD Flashing vs SWD Flashing Comparison",
+    swd_step1_date: "2026-05-08",
+    swd_step1_title: "RP2040-Zero + Debugprobe UF2 Installation",
+    swd_step1_desc: "Connect RP2040-Zero via USB → press BOOT button → mass storage mode → drag debugprobe.uf2 → auto reboot.",
+    swd_step2_date: "2026-05-09",
+    swd_step2_title: "J11 SWD 3-wire Soldering",
+    swd_step2_desc: "RP2040-Zero GP2(SWDIO) → Robin Nano J11 pin 3 / GP3(SWCLK) → pin 4 / GND → pin 6",
+    swd_step3_date: "2026-05-10",
+    swd_step3_title: "OpenOCD Direct Flashing",
+    swd_step4_date: "2026-05-11",
+    swd_step4_title: "Memory Layout and Address Assignment",
+    swd_step4_desc: "Verify STM32F103VE memory structure and flash area validation.",
+    swd_step4_note: "Bootloader (0x00000000~0x1FFF / 8KB) → Marlin (0x2000~0x7FFF / 240KB)",
+    swd_addr_range: "Address Range",
+    swd_addr_bootloader: "Bootloader",
+    swd_addr_marlin: "Marlin",
+    swd_addr_size: "Size",
+    swd_addr_content: "Content",
+    swd_install_label: "Installation Location",
+    swd_install_note: "J11 6-pin header — top-right corner",
+    swd_cost_title: "Additional Cost",
+    swd_cost_label: "Total",
+    swd_cost_amount: "$9 USD",
+    swd_cost_item1: "RP2040-Zero board: $5 USD",
+    swd_cost_item2: "Jumper wire set: $2 USD",
+    swd_cost_item3: "Soldering labor/tools: $2 USD",
+    // 3D Prints Section
+    sec_prints_title: "3D Printed Parts",
+    sec_prints_desc: "Printed on K1C 3D printer. 4 parts + PCB vise assembly.",
+    prints_table_file: "Filename",
+    prints_table_size: "Size",
+    prints_table_purpose: "Purpose",
+    prints_table_material: "Material",
+    prints_part_mount: "mount_head.stl",
+    prints_part_jig: "drill_jig.stl",
+    prints_part_clamp_single: "clamp_single.stl",
+    prints_part_clamp_batch: "clamp_batch.stl",
+    prints_part_vise: "pcb_vise_3part.scad",
+    prints_z_origin_label: "Z=0 Origin Setting (Important)",
+    prints_z_origin_desc: "Handdrill axis and PCB vise surface exactly 0mm gap. Gradient Z probe unnecessary → mechanical touch collet-release.",
+    prints_vise_title: "PCB Vise Assembly 3 Parts",
+    prints_vise_desc: "Remove existing extruder head and mount drill head + PCB vise.",
+    prints_vise_base_title: "Base (Fixed Part)",
+    prints_vise_base_desc: "Mounted on V-slot shoe. Fixed with 4 screws.",
+    prints_vise_jaw_title: "Movable Part (Jaw)",
+    prints_vise_jaw_desc: "Open/close left-right with Ø8mm ball screw. PCB left fixed.",
+    prints_vise_knob_title: "Rotating Knob",
+    prints_vise_knob_desc: "Direct to Ø8mm screw. Manual adjustment.",
+    // Troubleshooting Section
+    sec_trouble_title: "Troubleshooting Log",
+    sec_trouble_desc: "Problems encountered during development and solutions.",
+    trouble_1_date: "2026-04-15",
+    trouble_1_title: "🔴 Firmware Filename Error (Robin_nano35.bin)",
+    trouble_1_desc: "MKS bootloader doesn't recognize Robin_nano35.bin. Must change to Robin_nano.bin (no numbers).",
+    trouble_2_date: "2026-04-18",
+    trouble_2_title: "🟡 SD Card FAT32 Partition Issue",
+    trouble_2_desc: "When using 256GB exFAT card, if formatted entirely as exFAT, MKS bootloader won't recognize. Create FAT32 partition separately in card reader.",
+    trouble_3_date: "2026-04-20",
+    trouble_3_title: "🔴 Build Failure (EXTRUDERS Setting)",
+    trouble_3_desc: "Configuration.h default has EXTRUDERS=1. CNC mode requires EXTRUDERS=0 (memory savings).",
+    trouble_4_date: "2026-04-22",
+    trouble_4_title: "🟡 LCD Screen Flipped (TFT_ROTATE)",
+    trouble_4_desc: "Touch screen coordinates inverted. Modify TFT_ROTATE value in Configuration.h.",
+    trouble_5_date: "2026-04-25",
+    trouble_5_title: "🟢 SWD Flashing Resolved",
+    trouble_5_desc: "RP2040-Zero + debugprobe firmware installation → J11 SWD 3-wire connection → OpenOCD direct flash. SD card wait time completely eliminated.",
+    // Research Section
+    sec_research_title: "Deep Research — Firmware & Flashing Analysis",
+    sec_research_desc: "Technical materials and analysis results collected during development.",
+    research_1_title: "① USB Flashing Path Analysis",
+    research_1_resolution_label: "Resolution",
+    research_1_resolution_text: "SD card path → MKS bootloader → Marlin. USB direct path conflicts CH340 with system bootloader (USART1). SWD direct connection is only alternative.",
+    research_1_method: "Method",
+    research_1_feasible: "Feasible",
+    research_1_note: "Notes",
+    research_2_title: "② grblHAL Support Status (STM32F103 vs F411)",
+    research_2_mcu: "MCU",
+    research_2_support: "Support Level",
+    research_2_note: "Notes",
+    research_3_title: "③ LCD Touch Coordinate Calibration (TFT_ROTATE)",
+    research_4_title: "④ Spindle PWM Control (555 Motor vs Water-cooled)",
+    research_5_title: "⑤ Board Upgrade Path Comparison",
+    research_5_path: "Path",
+    research_5_cost: "Cost",
+    research_5_difficulty: "Difficulty",
+    research_5_completion: "Completion",
+    research_5_note: "Notes",
+    research_6_title: "⑥ Actual Board Pinmap — J11 SWD 6-pin Confirmed ✅",
+    // Roadmap Section
+    sec_roadmap_title: "Future Plans",
+    sec_roadmap_desc: "Current work and future upgrade plans.",
+    roadmap_swd_title: "RP2040-Zero Debugprobe SWD Flashing",
+    roadmap_swd_desc: "debugprobe UF2 installation → J11 SWD 3-wire → OpenOCD direct flash. SD card unnecessary. Firmware modification cycle greatly shortened.",
+    roadmap_vise_title: "PCB Vise 3D Print + Assembly",
+    roadmap_vise_desc: "pcb_vise.scad validation → K1C print (3 parts) → Ø8mm ball screw assembly → Ø4mm aluminum bed fix. Collet-release mechanical touch Z=0.",
+    roadmap_test_title: "Actual PCB Drilling Test",
+    roadmap_test_desc: "test-drill.nc G-code file trial machining. CNCjs USB connection → collet-release Z=0 → drilling precision verification.",
+    roadmap_ui_title: "Custom CNC LCD UI",
+    roadmap_ui_desc: "Implement X(red) / Y(green) / Z(blue) color jog buttons on TFT screen. Modify Marlin <code>draw_status_screen()</code>.",
+    roadmap_upgrade_title: "Arduino Nano + CNC Shield Conversion",
+    roadmap_upgrade_desc: "MKS Robin Nano → Arduino Nano + CNC Shield v4 + A4988 × 3 replacement. GRBL 1.1 + Candle for simplification. NEMA17 motors reused.",
+    roadmap_comparison_title: "PCB Drilling Machine Comparison",
+    roadmap_comp_item: "Item",
+    roadmap_comp_kp3s: "KP3S PCB Drill (This Project)",
+    roadmap_comp_nano: "PCB Nano Drill",
+    roadmap_comp_d300: "PCB-D300"
+  },
+  zh: {
+    page_title: "KP3S PCB Drill: KingRoon → CNC 改造 — SY-BAEK Engineering",
+    page_description: "将 KingRoon KP3S 3D 打印机改造为专用 PCB 钻孔机。MKS Robin Nano V1 + Marlin CNC 模式 + 555 DC 主轴。USB CNCjs 控制。",
+    og_title: "KP3S PCB Drill: KingRoon → CNC 改造 — SY-BAEK Engineering",
+    og_description: "将 KingRoon KP3S 3D 打印机改造为专用 PCB 钻孔机。MKS Robin Nano V1 + Marlin CNC 模式 + 555 DC 主轴。USB CNCjs 控制。",
+    badge_project: "改造项目",
+    badge_fw_done: "固件完成",
+    badge_progress: "进行中",
+    title: "KP3S PCB Drill",
+    subtitle: "KingRoon 3D 打印机 → 专用 PCB 钻孔机",
+    intro_desc: "一个通过 100% 回收利用 KingRoon KP3S 3D 打印机框架和电机来改造专用 PCB 钻孔机的项目。由于拥有单独的 K1C 3D 打印机，KP3S 处于闲置状态 → 以最低成本进行 PCB CNC 改造。MKS Robin Nano V1 + Marlin CNC 模式 + 555 DC 主轴 + USB CNCjs 控制。",
+    metric_reuse: "现有零件回收",
+    metric_spindle: "555 DC 主轴",
+    metric_debug: "RP2040 调试探针",
+    toc_title: "目录",
+    toc_hw: "硬件规格",
+    toc_bom: "零件组成（回收 vs 新购）",
+    toc_fw: "固件设置（Marlin CNC 模式）",
+    toc_spindle: "主轴控制（555 DC 电机）",
+    toc_usb: "USB 控制（CNCjs）",
+    toc_pipeline: "G-code 管道",
+    toc_swd: "SWD 固件刷写（RP2040-Zero 调试探针）",
+    toc_prints: "3D 打印零件",
+    toc_trouble: "故障排除记录",
+    toc_research: "深度研究 — 固件和刷写分析",
+    toc_roadmap: "未来计划",
+    sec_hw_label: "硬件",
+    sec_hw_title: "硬件规格",
+    sec_hw_desc: "重复使用 KP3S 现有机械结构。仅控制板和主轴重新配置用于 CNC。",
+    spec_mainboard: "主控板",
+    spec_mcu: "MCU",
+    spec_drivers: "步进驱动器",
+    spec_motors: "电机",
+    spec_xy_linear: "X / Y 直线",
+    spec_z_linear: "Z 直线",
+    spec_lcd: "LCD",
+    spec_lcd_if: "LCD 接口",
+    spec_usb: "USB",
+    spec_spindle: "主轴",
+    spec_spindle_shaft: "主轴轴",
+    spec_spindle_ctrl: "主轴控制引脚",
+    hw_success_title: "✅ SWD 固件刷写已解决",
+    hw_success_desc: "J11 6 针 SWD 引脚头连接正常确认（3.3V / GND / SWDIO-PA13 / SWCLK-PA14 / RESET）。RP2040-Zero + 调试探针固件实现 CMSIS-DAP SWD 编程器 → 无需 SD 卡直接从 USB 刷写。",
+    hw_success_link: "详情 →",
+    hw_note_title: "SD 卡 FAT32 必需",
+    hw_note_desc: "MKS 引导加载程序仅识别 FAT32。使用 256GB exFAT 卡时，需要单独创建 FAT32 分区。文件名必须是 Robin_nano.bin（不是 Robin_nano35.bin ❌）。",
+    // BOM Section
+    sec_bom_title: "零件组成 — 回收 vs 新购",
+    sec_bom_desc: "KP3S 现有零件回收 + 新购零件。总额外成本 ¥1,530。",
+    bom_th_category: "分类",
+    bom_th_part: "零件名称",
+    bom_th_source: "来源",
+    bom_th_cost: "价格",
+    bom_th_note: "说明",
+    bom_cat_frame: "框架",
+    bom_cat_linear: "直线导轨",
+    bom_cat_motor: "电动机",
+    bom_cat_elec: "电子器件",
+    bom_cat_mount: "安装件",
+    bom_cat_spindle: "主轴",
+    bom_cat_psu: "电源",
+    bom_cat_extruder: "挤出机",
+    bom_cat_clamp: "夹紧装置",
+    bom_cat_bit: "钻头",
+    bom_part_frame: "V-slot 框架（X/Y/Z 轴结构）",
+    bom_part_mgn: "MGN12H 直线导轨（X/Y 轴直线运动）",
+    bom_part_nema: "NEMA17 步进电机 × 3（X/Y/Z 轴）",
+    bom_part_board: "MKS Robin Nano V1 控制板",
+    bom_part_lcd: "MKS TFT32 LCD 屏幕 + 连接线",
+    bom_part_psu: "500W 电源或 12V 30A 电源",
+    bom_part_mount: "安装支架 + 螺钉套件",
+    bom_part_spindle: "555 直流电动机（Ø36mm, 12V, ~8000RPM）",
+    bom_part_extruder: "E3D 风格挤出机（回收）",
+    bom_part_clamp_pcb: "PCB 夹紧台钳（3D 打印）",
+    bom_part_clamp_slide: "滑动夹具（V-slot T 型螺母）",
+    bom_part_bits: "钻头套件 0.8~3.2mm",
+    bom_note_frame: "100% 从 KP3S 现有框架回收",
+    bom_note_mgn: "KP3S 现有导轨原样使用",
+    bom_note_nema: "KP3S 全部 3 个步进电机回收",
+    bom_note_board: "新购（Marlin CNC 兼容）",
+    bom_note_lcd: "新购（TFT 彩色屏幕，支持触摸）",
+    bom_note_psu: "新购（现有电源容量不足）",
+    bom_note_mount: "新购（PCB 夹具固定）",
+    bom_note_spindle: "新购（555 电机主轴）",
+    bom_note_extruder: "回收（用作钻头安装导件）",
+    bom_note_clamp_pcb: "新购（K1C 3D 打印机打印）",
+    bom_note_clamp_slide: "新购",
+    bom_note_bits: "新购",
+    bom_src_reuse: "回收",
+    bom_src_new: "新购",
+    bom_src_drop: "移除",
+    bom_src_3d: "3D 打印",
+    bom_total_label: "额外成本合计",
+    bom_total_note: "回收零件不计成本。3D 打印成本 ¥215 已包含。",
+    bom_legend_reuse: "回收零件（来自现有 KP3S）",
+    bom_legend_new: "新购零件",
+    bom_legend_drop: "移除/未使用零件",
+    // Firmware Section
+    sec_fw_title: "固件设置 — Marlin CNC 模式",
+    sec_fw_desc: "MKS Robin Nano V1 用 Marlin 2.1.x 自定义构建。CNC 模式启用 + 555 DC 主轴 PWM 控制。",
+    fw_table_filename: "文件名",
+    fw_table_status: "状态",
+    fw_table_size: "大小",
+    fw_config_h_title: "Configuration.h",
+    fw_adv_h_title: "Configuration_adv.h",
+    fw_built_title: "构建完成",
+    fw_status_current: "当前使用中",
+    fw_status_old: "旧版本",
+    fw_status_bad: "构建失败",
+    fw_table_desc: "最新 Marlin 2.1.x STM32F103 构建。CNC_COORDINATE_SYSTEMS + SPINDLE_LASER_ACTIVE_HIGH + PWM 已配置。",
+    fw_note_title: "⚠️ 固件选择注意事项",
+    fw_note_desc: "MKS 引导加载程序仅识别 FAT32。使用 256GB exFAT 卡时，需要单独创建 FAT32 分区。文件名必须是 Robin_nano.bin（不是 Robin_nano35.bin ❌）。",
+    fw_note_old: "旧版本（2025-01 之前）",
+    fw_note_current: "当前推荐（2025-03）",
+    fw_note_bad: "失败（内存不足）",
+    // Spindle Section
+    sec_spindle_title: "主轴控制 — 555 直流电动机",
+    sec_spindle_desc: "使用 555 直流电动机作为主轴。PWM 速度控制（PB0 / HE0 端口 - 主轴用加热器连接器）。",
+    spindle_specs_title: "555 直流电动机规格",
+    spindle_spec_od: "外径（Ø）",
+    spindle_spec_volt: "电压",
+    spindle_spec_rpm: "无负载 RPM",
+    spindle_spec_shaft: "轴直径",
+    spindle_spec_collet: "夹头",
+    spindle_spec_ctrl: "控制方式",
+    spindle_card1_title: "HE0 MOSFET 接收",
+    spindle_card1_desc: "Robin Nano 的 HE0 端口是加热器用 MOSFET，但可在 Marlin CNC 模式下重新分配为 SPINDLE_LASER_PIN。PWM 信号输入。",
+    spindle_card2_title: "开/关 + PWM 速度控制",
+    spindle_card2_desc: "G-code M3/M5（主轴 开/关）+ S 参数（0~255 PWM 值）。示例：M3 S100 = 40% 速度启动。",
+    spindle_card3_title: "G-code 主轴命令",
+    spindle_card3_desc: "M3 = 顺时针启动 (CW) / M4 = 逆时针 (CCW) / M5 = 停止。无 S 值时保持前一速度。",
+    // USB Control Section
+    sec_ctrl_title: "USB 控制 — CNCjs",
+    sec_ctrl_desc: "Robin Nano USB-B 端口 → CH340 驱动 → CNCjs 流控制。",
+    ctrl_success_title: "✅ CNCjs 连接成功",
+    ctrl_success_desc: "CNCjs（localhost:8000）检测 Robin Nano 为 /dev/ttyUSB0。加载 G-code → 发送流 → 接收实时位置反馈。",
+    ctrl_cncjs_title: "CNCjs 网页 UI",
+    ctrl_cncjs_desc: "实时手柄 + G-code 编辑器 + 速度覆盖 + 工具传感器",
+    ctrl_gcode_title: "G-code 命令示例",
+    ctrl_gcode_desc: "G0 X10 Y10 Z-2 F1000（快速移动）→ G1 X20 Y20 F500（钻孔）",
+    // Pipeline Section
+    sec_pipeline_title: "G-code 管道",
+    sec_pipeline_desc: "PCB 设计 → 钻孔文件提取 → G-code 转换 → CNCjs 加载 → 执行。",
+    // SWD Section
+    sec_swd_title: "SWD 固件刷写 — RP2040-Zero 调试探针",
+    sec_swd_desc: "无需 SD 卡，通过 SWD 3 线直接刷写。RP2040-Zero + debugprobe UF2 + OpenOCD。",
+    swd_j11_title: "✅ J11 6 针 SWD 引脚头已确认",
+    swd_card_problem: "⚠️ 问题：SD 卡刷写（慢，不稳定）",
+    swd_card_problem_desc: "MKS 引导加载程序通过 SD 卡（FAT32）自动刷写 .bin 文件。但卡识别不稳定 + 等待时间 10 分钟以上。",
+    swd_card_solution: "✅ 解决方案：直接 SWD 刷写（快，稳定）",
+    swd_card_solution_desc: "RP2040-Zero + debugprobe → J11 SWD 3 线 → OpenOCD 直接刷写（1 分钟内）。",
+    swd_conversion_title: "转换过程",
+    swd_comparison_title: "SD 刷写 vs SWD 刷写对比",
+    swd_step1_date: "2026-05-08",
+    swd_step1_title: "RP2040-Zero + Debugprobe UF2 安装",
+    swd_step1_desc: "USB 连接 RP2040-Zero → 按住 BOOT 按钮 → 大容量存储模式 → 拖入 debugprobe.uf2 → 自动重启。",
+    swd_step2_date: "2026-05-09",
+    swd_step2_title: "J11 SWD 3 线焊接",
+    swd_step2_desc: "RP2040-Zero GP2(SWDIO) → Robin Nano J11 第 3 脚 / GP3(SWCLK) → 第 4 脚 / GND → 第 6 脚",
+    swd_step3_date: "2026-05-10",
+    swd_step3_title: "OpenOCD 直接刷写",
+    swd_step4_date: "2026-05-11",
+    swd_step4_title: "内存布局和地址分配",
+    swd_step4_desc: "验证 STM32F103VE 内存结构和闪存区域。",
+    swd_step4_note: "引导加载程序 (0x00000000~0x1FFF / 8KB) → Marlin (0x2000~0x7FFF / 240KB)",
+    swd_addr_range: "地址范围",
+    swd_addr_bootloader: "引导加载程序",
+    swd_addr_marlin: "Marlin",
+    swd_addr_size: "大小",
+    swd_addr_content: "内容",
+    swd_install_label: "安装位置",
+    swd_install_note: "J11 6 针头 — 右上角",
+    swd_cost_title: "额外成本",
+    swd_cost_label: "总计",
+    swd_cost_amount: "¥72",
+    swd_cost_item1: "RP2040-Zero 板：¥35",
+    swd_cost_item2: "跳线套件：¥15",
+    swd_cost_item3: "焊接劳工/工具：¥22",
+    // 3D Prints Section
+    sec_prints_title: "3D 打印零件",
+    sec_prints_desc: "用 K1C 3D 打印机打印。4 个零件 + PCB 台钳组装。",
+    prints_table_file: "文件名",
+    prints_table_size: "大小",
+    prints_table_purpose: "用途",
+    prints_table_material: "材料",
+    prints_part_mount: "mount_head.stl",
+    prints_part_jig: "drill_jig.stl",
+    prints_part_clamp_single: "clamp_single.stl",
+    prints_part_clamp_batch: "clamp_batch.stl",
+    prints_part_vise: "pcb_vise_3part.scad",
+    prints_z_origin_label: "Z=0 原点设置（重要）",
+    prints_z_origin_desc: "手钻轴和 PCB 台钳表面之间间隙恰好为 0mm。无需渐变 Z 探针 → 机械式触摸夹头释放。",
+    prints_vise_title: "PCB 台钳组件 3 部分",
+    prints_vise_desc: "移除现有挤出机头并安装钻头 + PCB 台钳。",
+    prints_vise_base_title: "底座（固定部分）",
+    prints_vise_base_desc: "安装在 V-slot 鞋上。用 4 个螺钉固定。",
+    prints_vise_jaw_title: "活动部件（Jaw）",
+    prints_vise_jaw_desc: "使用 Ø8mm 滚珠丝杆左右开闭。PCB 左侧固定。",
+    prints_vise_knob_title: "旋转把手",
+    prints_vise_knob_desc: "直接连接到 Ø8mm 螺杆。手动调节。",
+    // Troubleshooting Section
+    sec_trouble_title: "故障排除记录",
+    sec_trouble_desc: "开发过程中遇到的问题和解决方案。",
+    trouble_1_date: "2026-04-15",
+    trouble_1_title: "🔴 固件文件名错误（Robin_nano35.bin）",
+    trouble_1_desc: "MKS 引导加载程序不识别 Robin_nano35.bin。必须改为 Robin_nano.bin（无数字）。",
+    trouble_2_date: "2026-04-18",
+    trouble_2_title: "🟡 SD 卡 FAT32 分区问题",
+    trouble_2_desc: "使用 256GB exFAT 卡时，如果全部格式化为 exFAT，MKS 引导加载程序无法识别。在读卡器中单独创建 FAT32 分区。",
+    trouble_3_date: "2026-04-20",
+    trouble_3_title: "🔴 构建失败（EXTRUDERS 设置）",
+    trouble_3_desc: "Configuration.h 默认 EXTRUDERS=1。CNC 模式需要 EXTRUDERS=0（节省内存）。",
+    trouble_4_date: "2026-04-22",
+    trouble_4_title: "🟡 LCD 屏幕倒转（TFT_ROTATE）",
+    trouble_4_desc: "触摸屏坐标反向。修改 Configuration.h 中的 TFT_ROTATE 值。",
+    trouble_5_date: "2026-04-25",
+    trouble_5_title: "🟢 SWD 刷写已解决",
+    trouble_5_desc: "RP2040-Zero + debugprobe 固件安装 → J11 SWD 3 线连接 → OpenOCD 直接刷写。完全消除了 SD 卡等待时间。",
+    // Research Section
+    sec_research_title: "深度研究 — 固件和刷写分析",
+    sec_research_desc: "开发过程中收集的技术资料和分析结果。",
+    research_1_title: "① USB 刷写路径分析",
+    research_1_resolution_label: "分辨率",
+    research_1_resolution_text: "SD 卡路径 → MKS 引导加载程序 → Marlin。USB 直接路径在系统引导加载程序(USART1)与 CH340 冲突。SWD 直接连接是唯一替代方案。",
+    research_1_method: "方法",
+    research_1_feasible: "可行的",
+    research_1_note: "备注",
+    research_2_title: "② grblHAL 支持现状（STM32F103 vs F411）",
+    research_2_mcu: "MCU",
+    research_2_support: "支持级别",
+    research_2_note: "备注",
+    research_3_title: "③ LCD 触摸坐标校准（TFT_ROTATE）",
+    research_4_title: "④ 主轴 PWM 控制（555 电机 vs 水冷式）",
+    research_5_title: "⑤ 控制板升级路径对比",
+    research_5_path: "路径",
+    research_5_cost: "成本",
+    research_5_difficulty: "难度",
+    research_5_completion: "完成度",
+    research_5_note: "备注",
+    research_6_title: "⑥ 实际控制板引脚图 — J11 SWD 6 针已确认 ✅",
+    // Roadmap Section
+    sec_roadmap_title: "未来计划",
+    sec_roadmap_desc: "当前工作和未来升级计划。",
+    roadmap_swd_title: "RP2040-Zero 调试探针 SWD 刷写",
+    roadmap_swd_desc: "debugprobe UF2 安装 → J11 SWD 3 线 → OpenOCD 直接刷写。无需 SD 卡。固件修改周期大幅缩短。",
+    roadmap_vise_title: "PCB 台钳 3D 打印 + 组装",
+    roadmap_vise_desc: "pcb_vise.scad 验证 → K1C 打印（3 部分）→ Ø8mm 滚珠丝杆组装 → Ø4mm 铝床固定。夹头释放机械式触摸 Z=0。",
+    roadmap_test_title: "实际 PCB 钻孔测试",
+    roadmap_test_desc: "test-drill.nc G-code 文件试加工。CNCjs USB 连接 → 夹头释放 Z=0 → 钻孔精度验证。",
+    roadmap_ui_title: "自定义 CNC LCD UI",
+    roadmap_ui_desc: "在 TFT 屏幕上实现 X(红) / Y(绿) / Z(蓝) 彩色手柄按钮。修改 Marlin <code>draw_status_screen()</code>。",
+    roadmap_upgrade_title: "Arduino Nano + CNC Shield 转换",
+    roadmap_upgrade_desc: "MKS Robin Nano → Arduino Nano + CNC Shield v4 + A4988 × 3 更换。GRBL 1.1 + Candle 简化。NEMA17 电机回收。",
+    roadmap_comparison_title: "PCB 钻孔机对比",
+    roadmap_comp_item: "项目",
+    roadmap_comp_kp3s: "KP3S PCB Drill（此项目）",
+    roadmap_comp_nano: "PCB Nano Drill",
+    roadmap_comp_d300: "PCB-D300"
+  },
+  hi: {
+    page_title: "KP3S PCB Drill: KingRoon → CNC रूपांतरण — SY-BAEK Engineering",
+    page_description: "KingRoon KP3S 3D प्रिंटर को समर्पित PCB ड्रिलिंग मशीन में परिवर्तित करें। MKS Robin Nano V1 + Marlin CNC मोड + 555 DC स्पिंडल। USB CNCjs नियंत्रण।",
+    og_title: "KP3S PCB Drill: KingRoon → CNC रूपांतरण — SY-BAEK Engineering",
+    og_description: "KingRoon KP3S 3D प्रिंटर को समर्पित PCB ड्रिलिंग मशीन में परिवर्तित करें। MKS Robin Nano V1 + Marlin CNC मोड + 555 DC स्पिंडल। USB CNCjs नियंत्रण।",
+    badge_project: "रूपांतरण परियोजना",
+    badge_fw_done: "फर्मवेयर पूर्ण",
+    badge_progress: "प्रगति में",
+    title: "KP3S PCB Drill",
+    subtitle: "KingRoon 3D प्रिंटर → समर्पित PCB ड्रिलिंग मशीन",
+    intro_desc: "KingRoon KP3S 3D प्रिंटर फ्रेम और मोटर्स को 100% पुनर्चक्रण करके समर्पित PCB ड्रिलिंग मशीन में परिवर्तित करने की एक परियोजना। अलग K1C 3D प्रिंटर के साथ, KP3S निष्क्रिय हो गया → न्यूनतम लागत पर PCB CNC रूपांतरण। MKS Robin Nano V1 + Marlin CNC मोड + 555 DC स्पिंडल + USB CNCjs नियंत्रण।",
+    metric_reuse: "मौजूदा पार्ट्स पुनः उपयोग करें",
+    metric_spindle: "555 DC स्पिंडल",
+    metric_debug: "RP2040 डीबगप्रोब",
+    toc_title: "विषय सूची",
+    toc_hw: "हार्डवेयर स्पेक्स",
+    toc_bom: "पार्ट्स (पुनः उपयोग बनाम नया)",
+    toc_fw: "फर्मवेयर (Marlin CNC मोड)",
+    toc_spindle: "स्पिंडल नियंत्रण (555 DC मोटर)",
+    toc_usb: "USB नियंत्रण (CNCjs)",
+    toc_pipeline: "G-code पाइपलाइन",
+    toc_swd: "SWD फर्मवेयर फ्लैश (RP2040-Zero डीबगप्रोब)",
+    toc_prints: "3D मुद्रित पार्ट्स",
+    toc_trouble: "समस्या निवारण लॉग",
+    toc_research: "गहन शोध — फर्मवेयर और फ्लैशिंग विश्लेषण",
+    toc_roadmap: "भविष्य की योजनाएं",
+    sec_hw_label: "हार्डवेयर",
+    sec_hw_title: "हार्डवेयर स्पेक्स",
+    sec_hw_desc: "KP3S मौजूदा यांत्रिक संरचना को पुनः उपयोग करें। केवल बोर्ड और स्पिंडल को CNC के लिए पुनः कॉन्फ़िगर किया गया है।",
+    spec_mainboard: "मुख्य बोर्ड",
+    spec_mcu: "MCU",
+    spec_drivers: "स्टेप ड्राइवर्स",
+    spec_motors: "मोटर्स",
+    spec_xy_linear: "X / Y रैखिक",
+    spec_z_linear: "Z रैखिक",
+    spec_lcd: "LCD",
+    spec_lcd_if: "LCD इंटरफेस",
+    spec_usb: "USB",
+    spec_spindle: "स्पिंडल",
+    spec_spindle_shaft: "स्पिंडल शाफ्ट",
+    spec_spindle_ctrl: "स्पिंडल नियंत्रण पिन",
+    hw_success_title: "✅ SWD फर्मवेयर फ्लैशिंग समाधान",
+    hw_success_desc: "J11 6-पिन SWD हेडर कनेक्शन की पुष्टि की गई (3.3V / GND / SWDIO-PA13 / SWCLK-PA14 / RESET)। RP2040-Zero + डीबगप्रोब फर्मवेयर CMSIS-DAP SWD प्रोग्रामर को लागू करता है → SD कार्ड के बिना USB से सीधे फ्लैश करें।",
+    hw_success_link: "विवरण →",
+    hw_note_title: "SD कार्ड FAT32 आवश्यक",
+    hw_note_desc: "MKS बूटलोडर केवल FAT32 को पहचानता है। 256GB exFAT कार्ड का उपयोग करते समय, अलग से FAT32 विभाजन बनाएं। फ़ाइल नाम Robin_nano.bin होनी चाहिए (Robin_nano35.bin नहीं ❌)।",
+    // BOM Section
+    sec_bom_title: "पार्ट्स संरचना — पुनः उपयोग बनाम नया",
+    sec_bom_desc: "KP3S मौजूदा पार्ट्स पुनर्चक्रण + नए पार्ट्स। कुल अतिरिक्त लागत ₹1,450।",
+    bom_th_category: "श्रेणी",
+    bom_th_part: "पार्ट नाम",
+    bom_th_source: "स्रोत",
+    bom_th_cost: "लागत",
+    bom_th_note: "नोट्स",
+    bom_cat_frame: "फ्रेम",
+    bom_cat_linear: "रैखिक गति",
+    bom_cat_motor: "मोटर्स",
+    bom_cat_elec: "इलेक्ट्रॉनिक्स",
+    bom_cat_mount: "माउंटिंग",
+    bom_cat_spindle: "स्पिंडल",
+    bom_cat_psu: "पावर सप्लाई",
+    bom_cat_extruder: "एक्सट्रूडर",
+    bom_cat_clamp: "क्लैम्पिंग",
+    bom_cat_bit: "ड्रिल बिट्स",
+    bom_part_frame: "V-slot फ्रेम (X/Y/Z संरचना)",
+    bom_part_mgn: "MGN12H रैखिक गाइड (X/Y रैखिक गति)",
+    bom_part_nema: "NEMA17 स्टेपर मोटर × 3 (X/Y/Z अक्ष)",
+    bom_part_board: "MKS Robin Nano V1 कंट्रोल बोर्ड",
+    bom_part_lcd: "MKS TFT32 LCD स्क्रीन + केबल",
+    bom_part_psu: "500W PSU या 12V 30A पावर सप्लाई",
+    bom_part_mount: "माउंटिंग ब्रैकेट + स्क्रू सेट",
+    bom_part_spindle: "555 DC मोटर (Ø36mm, 12V, ~8000RPM)",
+    bom_part_extruder: "E3D-शैली एक्सट्रूडर (पुनर्चक्रित)",
+    bom_part_clamp_pcb: "PCB क्लैम्पिंग वाइस (3D प्रिंटेड)",
+    bom_part_clamp_slide: "स्लाइड क्लैम्प (V-slot T-nut)",
+    bom_part_bits: "ड्रिल बिट सेट 0.8~3.2mm",
+    bom_note_frame: "KP3S मौजूदा फ्रेम से 100% पुनर्चक्रित",
+    bom_note_mgn: "KP3S मौजूदा रैखिक गाइड यथावत उपयोग",
+    bom_note_nema: "सभी 3 KP3S स्टेपर मोटर पुनर्चक्रित",
+    bom_note_board: "नई खरीद (Marlin CNC संगत)",
+    bom_note_lcd: "नई खरीद (TFT रंग स्क्रीन, टचयोग्य)",
+    bom_note_psu: "नई खरीद (मौजूदा PSU अपर्याप्त)",
+    bom_note_mount: "नई खरीद (PCB क्लैम्प फिक्सिंग)",
+    bom_note_spindle: "नई खरीद (555 मोटर स्पिंडल)",
+    bom_note_extruder: "पुनर्चक्रित (ड्रिल हेड माउंटिंग गाइड के रूप में)",
+    bom_note_clamp_pcb: "नई (K1C 3D प्रिंटर पर प्रिंटेड)",
+    bom_note_clamp_slide: "नई खरीद",
+    bom_note_bits: "नई खरीद",
+    bom_src_reuse: "पुनः उपयोग",
+    bom_src_new: "नई",
+    bom_src_drop: "हटाएं",
+    bom_src_3d: "3D प्रिंट",
+    bom_total_label: "कुल अतिरिक्त लागत",
+    bom_total_note: "पुनर्चक्रित पार्ट्स बहिष्कृत। 3D प्रिंट लागत ₹215 शामिल।",
+    bom_legend_reuse: "पुनर्चक्रित पार्ट (मौजूदा KP3S से)",
+    bom_legend_new: "नया खरीदा गया पार्ट",
+    bom_legend_drop: "हटाया गया/अप्रयुक्त पार्ट",
+    // Firmware Section
+    sec_fw_title: "फर्मवेयर सेटअप — Marlin CNC मोड",
+    sec_fw_desc: "MKS Robin Nano V1 के लिए Marlin 2.1.x कस्टम बिल्ड। CNC मोड सक्षम + 555 DC स्पिंडल PWM नियंत्रण।",
+    fw_table_filename: "फाइल नाम",
+    fw_table_status: "स्थिति",
+    fw_table_size: "आकार",
+    fw_config_h_title: "Configuration.h",
+    fw_adv_h_title: "Configuration_adv.h",
+    fw_built_title: "बिल्ड पूर्ण",
+    fw_status_current: "वर्तमान में उपयोग में",
+    fw_status_old: "पुरानी संस्करण",
+    fw_status_bad: "बिल्ड विफल",
+    fw_table_desc: "नवीनतम Marlin 2.1.x STM32F103 बिल्ड। CNC_COORDINATE_SYSTEMS + SPINDLE_LASER_ACTIVE_HIGH + PWM कॉन्फ़िगर।",
+    fw_note_title: "⚠️ फर्मवेयर चयन नोट्स",
+    fw_note_desc: "MKS बूटलोडर केवल FAT32 को पहचानता है। 256GB exFAT कार्ड का उपयोग करते समय, अलग से FAT32 विभाजन बनाएं। फ़ाइल नाम Robin_nano.bin होनी चाहिए (Robin_nano35.bin नहीं ❌)।",
+    fw_note_old: "पुरानी संस्करण (2025-01 से पहले)",
+    fw_note_current: "वर्तमान अनुशंसित (2025-03)",
+    fw_note_bad: "विफल (मेमोरी अपर्याप्त)",
+    // Spindle Section
+    sec_spindle_title: "स्पिंडल नियंत्रण — 555 DC मोटर",
+    sec_spindle_desc: "स्पिंडल के रूप में 555 DC मोटर का उपयोग। PWM गति नियंत्रण (PB0 / HE0 पोर्ट - स्पिंडल के लिए हीटर कनेक्टर)।",
+    spindle_specs_title: "555 DC मोटर विनिर्देश",
+    spindle_spec_od: "बाहरी व्यास (Ø)",
+    spindle_spec_volt: "वोल्टेज",
+    spindle_spec_rpm: "नो-लोड RPM",
+    spindle_spec_shaft: "शाफ्ट व्यास",
+    spindle_spec_collet: "कोलेट",
+    spindle_spec_ctrl: "नियंत्रण विधि",
+    spindle_card1_title: "HE0 MOSFET रिसेप्शन",
+    spindle_card1_desc: "Robin Nano का HE0 पोर्ट हीटर MOSFET है लेकिन Marlin CNC मोड में SPINDLE_LASER_PIN के रूप में पुनः असाइन किया जा सकता है। PWM सिग्नल इनपुट।",
+    spindle_card2_title: "चालू/बंद + PWM गति नियंत्रण",
+    spindle_card2_desc: "G-code M3/M5 (स्पिंडल चालू/बंद) + S पैरामीटर (0~255 PWM मान)। उदाहरण: M3 S100 = 40% गति पर शुरू।",
+    spindle_card3_title: "G-code स्पिंडल कमांड",
+    spindle_card3_desc: "M3 = दक्षिणावर्त शुरुआत (CW) / M4 = वामावर्त (CCW) / M5 = रोकें। S मान के बिना पिछली गति बनाए रखता है।",
+    // USB Control Section
+    sec_ctrl_title: "USB नियंत्रण — CNCjs",
+    sec_ctrl_desc: "Robin Nano USB-B पोर्ट → CH340 ड्राइवर → CNCjs स्ट्रीम नियंत्रण।",
+    ctrl_success_title: "✅ CNCjs कनेक्शन सफल",
+    ctrl_success_desc: "CNCjs (localhost:8000) Robin Nano को /dev/ttyUSB0 के रूप में पहचानता है। G-code लोड करें → स्ट्रीम भेजें → रीयल-टाइम स्थिति प्रतिक्रिया प्राप्त करें।",
+    ctrl_cncjs_title: "CNCjs वेब UI",
+    ctrl_cncjs_desc: "रीयल-टाइम जॉग + G-code एडिटर + गति ओवरराइड + टूल सेंसर",
+    ctrl_gcode_title: "G-code कमांड नमूना",
+    ctrl_gcode_desc: "G0 X10 Y10 Z-2 F1000 (तेज़ चाल) → G1 X20 Y20 F500 (ड्रिलिंग)",
+    // Pipeline Section
+    sec_pipeline_title: "G-code पाइपलाइन",
+    sec_pipeline_desc: "PCB डिजाइन → ड्रिल फाइल निष्कर्षण → G-code रूपांतरण → CNCjs लोड → निष्पादन।",
+    // SWD Section
+    sec_swd_title: "SWD फर्मवेयर फ्लैशिंग — RP2040-Zero डीबगप्रोब",
+    sec_swd_desc: "SD कार्ड के बिना SWD 3-वायर के माध्यम से सीधे फ्लैशिंग। RP2040-Zero + debugprobe UF2 + OpenOCD।",
+    swd_j11_title: "✅ J11 6-पिन SWD हेडर की पुष्टि की गई",
+    swd_card_problem: "⚠️ समस्या: SD कार्ड फ्लैशिंग (धीमी, अस्थिर)",
+    swd_card_problem_desc: "MKS बूटलोडर SD कार्ड (FAT32) के माध्यम से .bin फाइलें स्वचालित रूप से फ्लैश करता है। लेकिन कार्ड पहचान अस्थिर + 10+ मिनट प्रतीक्षा समय।",
+    swd_card_solution: "✅ समाधान: सीधे SWD फ्लैशिंग (तेज़, स्थिर)",
+    swd_card_solution_desc: "RP2040-Zero + debugprobe → J11 SWD 3-वायर → OpenOCD सीधे फ्लैश (1 मिनट से कम)।",
+    swd_conversion_title: "रूपांतरण प्रक्रिया",
+    swd_comparison_title: "SD फ्लैशिंग बनाम SWD फ्लैशिंग तुलना",
+    swd_step1_date: "2026-05-08",
+    swd_step1_title: "RP2040-Zero + Debugprobe UF2 स्थापना",
+    swd_step1_desc: "USB के माध्यम से RP2040-Zero कनेक्ट करें → BOOT बटन दबाएं → बल्क स्टोरेज मोड → debugprobe.uf2 ड्रैग करें → स्वचालित रीबूट।",
+    swd_step2_date: "2026-05-09",
+    swd_step2_title: "J11 SWD 3-वायर सोल्डरिंग",
+    swd_step2_desc: "RP2040-Zero GP2(SWDIO) → Robin Nano J11 पिन 3 / GP3(SWCLK) → पिन 4 / GND → पिन 6",
+    swd_step3_date: "2026-05-10",
+    swd_step3_title: "OpenOCD सीधे फ्लैशिंग",
+    swd_step4_date: "2026-05-11",
+    swd_step4_title: "मेमोरी लेआउट और पता असाइनमेंट",
+    swd_step4_desc: "STM32F103VE मेमोरी संरचना सत्यापित करें और फ्लैश क्षेत्र सत्यापन।",
+    swd_step4_note: "बूटलोडर (0x00000000~0x1FFF / 8KB) → Marlin (0x2000~0x7FFF / 240KB)",
+    swd_addr_range: "पता श्रेणी",
+    swd_addr_bootloader: "बूटलोडर",
+    swd_addr_marlin: "Marlin",
+    swd_addr_size: "आकार",
+    swd_addr_content: "सामग्री",
+    swd_install_label: "स्थापना स्थान",
+    swd_install_note: "J11 6-पिन हेडर — ऊपरी दाईं कोने",
+    swd_cost_title: "अतिरिक्त लागत",
+    swd_cost_label: "कुल",
+    swd_cost_amount: "₹700",
+    swd_cost_item1: "RP2040-Zero बोर्ड: ₹350",
+    swd_cost_item2: "जम्पर वायर सेट: ₹150",
+    swd_cost_item3: "सोल्डरिंग श्रम/उपकरण: ₹200",
+    // 3D Prints Section
+    sec_prints_title: "3D प्रिंटेड पार्ट्स",
+    sec_prints_desc: "K1C 3D प्रिंटर पर प्रिंटेड। 4 पार्ट्स + PCB वाइस असेंबली।",
+    prints_table_file: "फाइल नाम",
+    prints_table_size: "आकार",
+    prints_table_purpose: "उद्देश्य",
+    prints_table_material: "सामग्री",
+    prints_part_mount: "mount_head.stl",
+    prints_part_jig: "drill_jig.stl",
+    prints_part_clamp_single: "clamp_single.stl",
+    prints_part_clamp_batch: "clamp_batch.stl",
+    prints_part_vise: "pcb_vise_3part.scad",
+    prints_z_origin_label: "Z=0 मूल सेटिंग (महत्वपूर्ण)",
+    prints_z_origin_desc: "हैंड ड्रिल अक्ष और PCB वाइस सतह बिल्कुल 0mm अंतराल। ग्रेडिएंट Z जांच आवश्यक नहीं → यांत्रिक स्पर्श कोलेट-रिलीज।",
+    prints_vise_title: "PCB वाइस असेंबली 3 भाग",
+    prints_vise_desc: "मौजूदा एक्सट्रूडर हेड हटाएं और ड्रिल हेड + PCB वाइस माउंट करें।",
+    prints_vise_base_title: "आधार (निश्चित भाग)",
+    prints_vise_base_desc: "V-slot शू पर माउंट किया गया। 4 स्क्रू से फिक्स्ड।",
+    prints_vise_jaw_title: "चलायमान भाग (Jaw)",
+    prints_vise_jaw_desc: "Ø8mm बॉल स्क्रू के साथ बाएं-दाएं खुला/बंद। PCB बाईं ओर फिक्स्ड।",
+    prints_vise_knob_title: "घूमने वाला नॉब",
+    prints_vise_knob_desc: "Ø8mm स्क्रू के लिए सीधा। मैनुअल समायोजन।",
+    // Troubleshooting Section
+    sec_trouble_title: "समस्या निवारण लॉग",
+    sec_trouble_desc: "विकास के दौरान सामना की गई समस्याएं और समाधान।",
+    trouble_1_date: "2026-04-15",
+    trouble_1_title: "🔴 फर्मवेयर फाइल नाम त्रुटि (Robin_nano35.bin)",
+    trouble_1_desc: "MKS बूटलोडर Robin_nano35.bin को पहचानता नहीं है। Robin_nano.bin (बिना संख्या) में बदलना होगा।",
+    trouble_2_date: "2026-04-18",
+    trouble_2_title: "🟡 SD कार्ड FAT32 विभाजन समस्या",
+    trouble_2_desc: "256GB exFAT कार्ड का उपयोग करते समय, यदि पूरी तरह exFAT के रूप में फॉर्मेट किया जाता है, तो MKS बूटलोडर पहचान नहीं पाएगा। कार्ड रीडर में अलग से FAT32 विभाजन बनाएं।",
+    trouble_3_date: "2026-04-20",
+    trouble_3_title: "🔴 बिल्ड विफलता (EXTRUDERS सेटिंग)",
+    trouble_3_desc: "Configuration.h डिफ़ॉल्ट में EXTRUDERS=1 है। CNC मोड के लिए EXTRUDERS=0 आवश्यक है (मेमोरी बचत)।",
+    trouble_4_date: "2026-04-22",
+    trouble_4_title: "🟡 LCD स्क्रीन उलट (TFT_ROTATE)",
+    trouble_4_desc: "टचस्क्रीन निर्देशांक उलट। Configuration.h में TFT_ROTATE मान संशोधित करें।",
+    trouble_5_date: "2026-04-25",
+    trouble_5_title: "🟢 SWD फ्लैशिंग समाधान",
+    trouble_5_desc: "RP2040-Zero + debugprobe फर्मवेयर स्थापना → J11 SWD 3-वायर कनेक्शन → OpenOCD सीधे फ्लैश। SD कार्ड प्रतीक्षा समय पूरी तरह समाप्त।",
+    // Research Section
+    sec_research_title: "गहन शोध — फर्मवेयर और फ्लैशिंग विश्लेषण",
+    sec_research_desc: "विकास के दौरान एकत्र किए गए तकनीकी सामग्री और विश्लेषण परिणाम।",
+    research_1_title: "① USB फ्लैशिंग पथ विश्लेषण",
+    research_1_resolution_label: "संकल्प",
+    research_1_resolution_text: "SD कार्ड पथ → MKS बूटलोडर → Marlin। USB प्रत्यक्ष पथ सिस्टम बूटलोडर (USART1) के साथ CH340 में संघर्ष। SWD प्रत्यक्ष कनेक्शन एकमात्र विकल्प है।",
+    research_1_method: "विधि",
+    research_1_feasible: "संभव",
+    research_1_note: "नोट्स",
+    research_2_title: "② grblHAL सपोर्ट स्थिति (STM32F103 बनाम F411)",
+    research_2_mcu: "MCU",
+    research_2_support: "सपोर्ट स्तर",
+    research_2_note: "नोट्स",
+    research_3_title: "③ LCD टचस्क्रीन निर्देशांक कैलिब्रेशन (TFT_ROTATE)",
+    research_4_title: "④ स्पिंडल PWM नियंत्रण (555 मोटर बनाम जल-ठंडा)",
+    research_5_title: "⑤ नियंत्रण बोर्ड अपग्रेड पथ तुलना",
+    research_5_path: "पथ",
+    research_5_cost: "लागत",
+    research_5_difficulty: "कठिनाई",
+    research_5_completion: "पूर्णता",
+    research_5_note: "नोट्स",
+    research_6_title: "⑥ वास्तविक नियंत्रण बोर्ड पिनमैप — J11 SWD 6-पिन की पुष्टि ✅",
+    // Roadmap Section
+    sec_roadmap_title: "भविष्य की योजनाएं",
+    sec_roadmap_desc: "वर्तमान कार्य और भविष्य के अपग्रेड योजनाएं।",
+    roadmap_swd_title: "RP2040-Zero डीबगप्रोब SWD फ्लैशिंग",
+    roadmap_swd_desc: "debugprobe UF2 स्थापना → J11 SWD 3-वायर → OpenOCD सीधे फ्लैश। SD कार्ड आवश्यक नहीं। फर्मवेयर संशोधन चक्र में बहुत सुधार।",
+    roadmap_vise_title: "PCB वाइस 3D प्रिंट + असेंबली",
+    roadmap_vise_desc: "pcb_vise.scad सत्यापन → K1C प्रिंट (3 भाग) → Ø8mm बॉल स्क्रू असेंबली → Ø4mm एल्यूमीनियम बिस्तर फिक्स। कोलेट-रिलीज यांत्रिक स्पर्श Z=0।",
+    roadmap_test_title: "वास्तविक PCB ड्रिलिंग परीक्षण",
+    roadmap_test_desc: "test-drill.nc G-code फाइल ट्रायल मशीनिंग। CNCjs USB कनेक्शन → कोलेट-रिलीज Z=0 → ड्रिलिंग परिशुद्धता सत्यापन।",
+    roadmap_ui_title: "कस्टम CNC LCD UI",
+    roadmap_ui_desc: "TFT स्क्रीन पर X(लाल) / Y(हरा) / Z(नीला) रंग हैंडल बटन लागू करें। Marlin <code>draw_status_screen()</code> संशोधित करें।",
+    roadmap_upgrade_title: "Arduino Nano + CNC Shield रूपांतरण",
+    roadmap_upgrade_desc: "MKS Robin Nano → Arduino Nano + CNC Shield v4 + A4988 × 3 प्रतिस्थापन। GRBL 1.1 + Candle सरलीकरण के लिए। NEMA17 मोटर पुनर्चक्रित।",
+    roadmap_comparison_title: "PCB ड्रिलिंग मशीन तुलना",
+    roadmap_comp_item: "वस्तु",
+    roadmap_comp_kp3s: "KP3S PCB Drill (यह प्रोजेक्ट)",
+    roadmap_comp_nano: "PCB Nano Drill",
+    roadmap_comp_d300: "PCB-D300"
+  }
+};
+
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  let lang = params.get('lang') || localStorage.getItem('damwon_lang_kp3s') || 'ko';
+
+  if (!['ko', 'en', 'zh', 'hi'].includes(lang)) {
+    lang = 'ko';
+  }
+
+  localStorage.setItem('damwon_lang_kp3s', lang);
+  document.documentElement.lang = lang;
+
+  // Mark active button
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    if (btn.getAttribute('data-lang') === lang) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+  });
+
+  // Update title and meta tags
+  if (T[lang].page_title) {
+    document.title = T[lang].page_title;
+  }
+  if (T[lang].page_description) {
+    document.querySelector('meta[name="description"]').setAttribute('content', T[lang].page_description);
+  }
+  if (T[lang].og_title) {
+    document.querySelector('meta[property="og:title"]').setAttribute('content', T[lang].og_title);
+  }
+  if (T[lang].og_description) {
+    document.querySelector('meta[property="og:description"]').setAttribute('content', T[lang].og_description);
+  }
+
+  // Translate all elements with data-i18n attribute
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (T[lang][key]) {
+      if (el.tagName === 'TITLE' || el.tagName === 'META') {
+        if (el.tagName === 'TITLE') {
+          el.textContent = T[lang][key];
+        } else if (el.getAttribute('property') === 'og:title') {
+          el.setAttribute('content', T[lang][key]);
+        } else if (el.getAttribute('property') === 'og:description') {
+          el.setAttribute('content', T[lang][key]);
+        }
+      } else {
+        el.textContent = T[lang][key];
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
