@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ST7567 NTP Clock — Arduino Nano 33 IoT — SY-BAEK Engineering</title>
+<meta name="description" content="Arduino Nano 33 IoT + ST7567 128x64 LCD NTP 시계. WiFi 자동재연결, 양력/음력 표시, 12시간 포맷.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #21262d;
+  --bg-card: #1c2128;
+  --bg-card-hover: #242a33;
+  --border: #30363d;
+  --border-light: #3d444d;
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --text-heading: #e6edf3;
+  --text-bright: #f0f6fc;
+  --accent-blue: #58a6ff;
+  --accent-green: #7ee787;
+  --accent-orange: #f0883e;
+  --accent-purple: #bc8cff;
+  --accent-cyan: #79c0ff;
+  --font-main: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --transition: 0.25s ease;
+  --container-max: 1200px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-main); background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; font-size: 16px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+h1, h2, h3, h4 { color: var(--text-heading); font-weight: 700; line-height: 1.3; }
+h1 { font-size: 2.8rem; letter-spacing: -0.02em; }
+h2 { font-size: 2rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.4rem; }
+a { color: var(--accent-blue); text-decoration: none; transition: color var(--transition); }
+a:hover { text-decoration: underline; }
+strong { color: var(--text-heading); font-weight: 700; }
+.section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: none; }
+.section-label { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-blue); background: rgba(88,166,255,0.1); border: 1px solid rgba(88,166,255,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.section-label-green { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-green); background: rgba(126,231,135,0.1); border: 1px solid rgba(126,231,135,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.section-label-orange { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-orange); background: rgba(240,136,62,0.1); border: 1px solid rgba(240,136,62,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.section-label-purple { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-purple); background: rgba(188,140,255,0.1); border: 1px solid rgba(188,140,255,0.25); padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+.section-title { font-size: 2rem; margin-bottom: 12px; }
+.section-desc { color: var(--text-secondary); font-size: 1.05rem; max-width: 700px; margin-bottom: 40px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+.badge-green { color: var(--accent-green); background: rgba(126,231,135,0.12); border: 1px solid rgba(126,231,135,0.3); }
+.badge-blue { color: var(--accent-blue); background: rgba(88,166,255,0.12); border: 1px solid rgba(88,166,255,0.3); }
+.badge-orange { color: var(--accent-orange); background: rgba(240,136,62,0.12); border: 1px solid rgba(240,136,62,0.3); }
+.data-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+.data-table th { background: var(--bg-tertiary); color: var(--accent-blue); font-weight: 600; padding: 12px 16px; text-align: left; border: 1px solid var(--border); font-size: 13px; white-space: nowrap; }
+.data-table td { padding: 10px 16px; border: 1px solid var(--border); vertical-align: top; }
+.data-table tr:hover td { background: var(--bg-card-hover); }
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 32px 0; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; transition: all var(--transition); }
+.card:hover { border-color: var(--accent-blue); box-shadow: 0 0 20px rgba(88,166,255,0.1); transform: translateY(-2px); }
+.card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.card p { color: var(--text-secondary); font-size: 0.9rem; }
+.card .card-val { font-size: 1.8rem; font-weight: 900; margin: 8px 0; }
+.spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+.spec-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+.spec-label { color: var(--text-secondary); font-size: 0.9rem; }
+.spec-value { color: var(--text-heading); font-weight: 600; font-size: 0.95rem; }
+.hero { padding: 100px 0 60px; text-align: center; }
+.hero h1 { margin-bottom: 16px; }
+.hero p { color: var(--text-secondary); font-size: 1.2rem; max-width: 600px; margin: 0 auto; }
+.hero .badges { display: flex; gap: 12px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+code { background: var(--bg-tertiary); padding: 2px 8px; border-radius: 4px; font-size: 0.85em; color: var(--accent-cyan); }
+pre { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; overflow-x: auto; margin: 16px 0; font-size: 13px; line-height: 1.6; }
+.nav-back { position: fixed; top: 20px; left: 20px; z-index: 100; }
+.nav-back a { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 0.85rem; padding: 8px 16px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 20px; transition: all var(--transition); }
+.nav-back a:hover { color: var(--accent-blue); border-color: var(--accent-blue); text-decoration: none; }
+.pin-diagram { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 24px; margin: 24px 0; font-family: monospace; font-size: 14px; line-height: 1.8; white-space: pre; overflow-x: auto; color: var(--accent-green); }
+.display-mock { background: #1a1a2e; border: 3px solid #333; border-radius: 8px; padding: 16px; margin: 24px auto; max-width: 384px; font-family: monospace; line-height: 1.6; }
+.display-mock .top { color: #7ee787; font-size: 13px; border-bottom: 1px dashed #444; padding-bottom: 8px; margin-bottom: 8px; }
+.display-mock .bottom { color: #58a6ff; font-size: 28px; font-weight: 900; }
+.display-mock .ampm { color: #f0883e; font-size: 16px; font-weight: 700; }
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .hero { padding: 60px 0 40px; }
+}
+</style>
+</head>
+<body>
+
+<div class="nav-back"><a href="/">&#8592; Home</a></div>
+
+<div class="hero">
+  <div class="container">
+    <h1>ST7567 NTP Clock</h1>
+    <p>Arduino Nano 33 IoT + ST7567 128x64 LCD<br>WiFi NTP 시계 (양력 + 음력)</p>
+    <div class="badges">
+      <span class="badge badge-green">Complete</span>
+      <span class="badge badge-blue">Arduino Nano 33 IoT</span>
+      <span class="badge badge-orange">ST7567 128x64</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<section class="section">
+  <span class="section-label">DISPLAY</span>
+  <h2 class="section-title">LCD 출력 레이아웃</h2>
+  <p class="section-desc">128x64 픽셀을 상/하 2분할하여 정보와 시각을 분리 표시합니다.</p>
+
+  <div class="display-mock">
+    <div class="top">IP:192.168.0.15
+2026.05.10 (SAT)
+2026.04.13</div>
+    <div><span class="ampm">PM</span> <span class="bottom">3:25</span></div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>상단 3줄</h3>
+      <p>6x13B 볼드 폰트<br>IP 주소 / 양력 날짜+요일 / 음력 날짜</p>
+    </div>
+    <div class="card">
+      <h3>하단 시각</h3>
+      <p>timB24 대형 숫자<br>12시간 AM/PM + HH:MM</p>
+    </div>
+    <div class="card">
+      <h3>콜론 깜빡임</h3>
+      <p>drawBox 3x3 x2<br>600ms ON / 400ms OFF<br>고정 위치 (시분 안 흔들림)</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <span class="section-label-green">HARDWARE</span>
+  <h2 class="section-title">하드웨어 구성</h2>
+  <p class="section-desc">Arduino Nano 33 IoT의 내장 WiFi(NINA W102)로 NTP 시간 동기화, SW SPI로 LCD 구동.</p>
+
+  <div class="spec-grid">
+    <div class="spec-item"><span class="spec-label">MCU</span><span class="spec-value">SAMD21G18A (Cortex-M0+)</span></div>
+    <div class="spec-item"><span class="spec-label">WiFi</span><span class="spec-value">NINA W102 (2.4GHz)</span></div>
+    <div class="spec-item"><span class="spec-label">LCD</span><span class="spec-value">ST7567 128x64 (1.8")</span></div>
+    <div class="spec-item"><span class="spec-label">Interface</span><span class="spec-value">SW SPI (5-wire)</span></div>
+    <div class="spec-item"><span class="spec-label">Contrast</span><span class="spec-value">15 / 64</span></div>
+    <div class="spec-item"><span class="spec-label">Logic Level</span><span class="spec-value">3.3V</span></div>
+  </div>
+
+  <h3 style="margin-top:40px;">Pin Wiring</h3>
+  <div class="pin-diagram">Nano 33 IoT          ST7567 LCD
+─────────────        ──────────
+D3  (SDI)     ────→  SDA (Data)
+D4  (SCK)     ────→  SCL (Clock)
+D5  (DC)      ────→  A0  (Data/Cmd)
+D6  (CS)      ────→  CS  (Chip Select)
+D7  (RST)     ────→  RST (Reset)
+D8  (BL)      ────→  LED (Backlight, Active LOW)
+3V3           ────→  VCC
+GND           ────→  GND</div>
+</section>
+
+<section class="section">
+  <span class="section-label-orange">FEATURES</span>
+  <h2 class="section-title">주요 기능</h2>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>기능</th><th>구현</th><th>비고</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>NTP 시간 동기화</td><td>pool.ntp.org, KST (UTC+9)</td><td>forceUpdate 즉시 동기화</td></tr>
+      <tr><td>WiFi 자동재연결</td><td>30초 주기, 최대 10회 시도</td><td>disconnect → begin 사이클</td></tr>
+      <tr><td>12시간 포맷</td><td>AM/PM + 1~12시</td><td>9x15B 폰트</td></tr>
+      <tr><td>양력 날짜</td><td>YYYY.MM.DD (DAY)</td><td>3자 요일 영문</td></tr>
+      <tr><td>음력 날짜</td><td>YYYY.MM.DD</td><td>2024~2028 근사 테이블</td></tr>
+      <tr><td>콜론 깜빡임</td><td>drawBox 3x3, 600/400ms</td><td>시/분 고정 위치</td></tr>
+      <tr><td>백라이트</td><td>D8 LOW = ON</td><td>Active LOW 제어</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section">
+  <span class="section-label-purple">SOFTWARE</span>
+  <h2 class="section-title">소프트웨어</h2>
+  <p class="section-desc">U8g2 라이브러리 기반, Full Buffer 모드. 음력 변환은 구정(Lunar New Year) 기준 근사 알고리즘.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>라이브러리</th><th>용도</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>WiFiNINA</td><td>WiFi 연결 관리</td></tr>
+      <tr><td>NTPClient</td><td>NTP 시간 동기화</td></tr>
+      <tr><td>U8g2lib</td><td>LCD 그래픽 드라이버</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:32px;">U8g2 Constructor</h3>
+  <pre><code>U8G2_ST7567_OS12864_F_4W_SW_SPI u8g2(U8G2_R2, 4, 3, 6, 5, 7);
+// R2 = 180° rotation, clock=D4, data=D3, cs=D6, dc=D5, reset=D7</code></pre>
+
+  <h3 style="margin-top:32px;">폰트 구성</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th>용도</th><th>폰트</th><th>크기</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>상단 3줄 (IP/날짜/음력)</td><td>u8g2_font_6x13B_tr</td><td>6x13 Bold</td></tr>
+      <tr><td>AM/PM</td><td>u8g2_font_9x15B_tr</td><td>9x15 Bold</td></tr>
+      <tr><td>시:분</td><td>u8g2_font_timB24_tn</td><td>Times Bold 24px</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:32px;">Flash / RAM 사용량</h3>
+  <div class="spec-grid">
+    <div class="spec-item"><span class="spec-label">Program Storage</span><span class="spec-value">47KB / 256KB (18%)</span></div>
+    <div class="spec-item"><span class="spec-label">Dynamic Memory</span><span class="spec-value">6.1KB / 32KB (18%)</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <span class="section-label">SOURCE</span>
+  <h2 class="section-title">GitHub</h2>
+  <p class="section-desc">전체 소스코드 및 회로도는 GitHub에서 확인할 수 있습니다.</p>
+  <a href="https://github.com/ebaek200/ST7567-NTP-Clock" target="_blank" style="font-size:1.1rem;font-weight:600;">github.com/ebaek200/ST7567-NTP-Clock &#8599;</a>
+</section>
+
+</div>
+
+<footer style="text-align:center; padding:40px 0; color:var(--text-secondary); font-size:0.85rem; border-top:1px solid var(--border);">
+  SY-BAEK Engineering &copy; 2026
+</footer>
+
+</body>
+</html>
